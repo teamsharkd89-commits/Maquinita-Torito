@@ -22,24 +22,32 @@ jobs:
           java-version: 17
       - name: Instalar dependencias
         run: npm install
+      - name: Decodificar llave de firma estable
+        run: |
+          base64 -d resources/signing-key.b64 > "$RUNNER_TEMP/maquinita.keystore"
+          echo "MAQUINITA_KEYSTORE_PATH=$RUNNER_TEMP/maquinita.keystore" >> "$GITHUB_ENV"
       - name: Generar proyecto Android (Capacitor)
         run: |
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
           node scripts/prepare-android.mjs
-      - name: Compilar APK
+      - name: Compilar APK firmado (release)
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleRelease
+      - name: Verificar firma
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
       - name: Publicar release en GitHub
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          cp android/app/build/outputs/apk/debug/app-debug.apk "Maquinita-Torito-v$VERSION.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "Maquinita-Torito-v$VERSION.apk"
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             gh release upload "v$VERSION" "Maquinita-Torito-v$VERSION.apk" --clobber
           else
             gh release create "v$VERSION" "Maquinita-Torito-v$VERSION.apk" \
               --title "Maquinita Torito v$VERSION" \
-              --notes "APK instalable de Maquinita Torito. Descarga el .apk, ábrelo en tu Android y acepta instalar. La app avisa sola cuando haya versión nueva."
+              --notes "APK instalable de Maquinita Torito. Descarga el .apk, ábrelo en tu Android y acepta instalar. La app avisa sola cuando haya versión nueva. Nota: si ya tenías una versión anterior instalada y Android marca conflicto de paquete, desinstala la anterior una sola vez e instala esta; las siguientes actualizaciones ya entran solas."
           fi
