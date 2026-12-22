@@ -1,8 +1,8 @@
 {
   "name": "maquinita-torito",
-  "version": "1.0.4",
+  "version": "2.0.0",
   "private": true,
-  "description": "Maquinita Torito — juego de un botón, laza toros y jala rápido. Solo puntos.",
+  "description": "Toro Mania — laza toros, gana dinero, mejora tu cuerda y completa la granja.",
   "scripts": {
     "sync": "cap sync android",
     "prepare-android": "node scripts/prepare-android.mjs"

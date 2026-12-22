@@ -54,6 +54,15 @@ if (!styles.includes("windowFullscreen")) {
   writeFileSync(stylesPath, styles);
 }
 
+// Nombre visible de la app: Toro Mania (mismo package id)
+const stringsPath = "android/app/src/main/res/values/strings.xml";
+if (existsSync(stringsPath)) {
+  let strings = readFileSync(stringsPath, "utf8");
+  strings = strings.replace(/(<string name="app_name">)[^<]*(<\/string>)/, "$1Toro Mania$2")
+                   .replace(/(<string name="title_activity_main">)[^<]*(<\/string>)/, "$1Toro Mania$2");
+  writeFileSync(stringsPath, strings);
+}
+
 // Íconos en todas las densidades
 const sizes = { "mipmap-mdpi": 48, "mipmap-hdpi": 72, "mipmap-xhdpi": 96, "mipmap-xxhdpi": 144, "mipmap-xxxhdpi": 192 };
 for (const [dir, size] of Object.entries(sizes)) {

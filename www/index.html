@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Maquinita Torito</title>
+<title>Toro Mania</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
@@ -333,6 +333,71 @@
   }
   .shop-note b{ color:var(--gold); }
 
+
+  /* ---------- Toro Mania: cuerda, sniper, tienda, actualización ---------- */
+  .roperow{ display:flex; align-items:center; gap:8px; margin-top:5px; }
+  .rope-lbl{ font-size:10.5px; font-weight:800; letter-spacing:1.4px; color:var(--gold-soft); min-width:52px; text-align:right; }
+  .ropetrack{ flex:1; height:11px; border-radius:999px; overflow:hidden; background:rgba(0,0,0,.55); border:1.5px solid rgba(255,226,154,.55); }
+  #ropeFill{ height:100%; width:100%; transform-origin:left center; background:linear-gradient(90deg,#3fae4a,#8ee63f); border-radius:999px; }
+  #ropePct{ min-width:40px; font-size:13px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; }
+  .pullwrap.idle .roperow{ visibility:hidden; }
+  #sniperBtn{
+    position:absolute; right:10px; bottom:104px; z-index:4;
+    width:66px; height:74px; border-radius:18px; cursor:pointer;
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-family:inherit; color:var(--cream);
+    background:linear-gradient(180deg, rgba(46,74,52,.96), rgba(24,44,30,.98));
+    border:2px solid #7fd6a2; padding:4px 2px;
+    box-shadow:0 4px 0 rgba(0,0,0,.55), 0 0 16px rgba(80,220,140,.35), inset 0 0 0 2px rgba(255,255,255,.12);
+  }
+  #sniperBtn.show{ display:inline-flex; }
+  #sniperBtn:active{ transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.55); }
+  #sniperBtn svg{ width:36px; height:36px; display:block; }
+  #sniperBtn .sniper-lbl{ font-size:11.5px; font-weight:800; letter-spacing:1.2px; color:#b8f2cd; line-height:1; }
+  #sniperBtn .badge{
+    position:absolute; top:-8px; right:-6px; min-width:30px; height:24px; padding:0 6px;
+    border-radius:999px; background:linear-gradient(180deg,#ffe29a,var(--gold) 60%,#e8a812);
+    border:2px solid #8a5a00; color:#4a2400; font-size:12.5px; font-weight:800; line-height:20px; text-align:center;
+  }
+  #sniperBtn.noammo{ filter:grayscale(.55) brightness(.8); box-shadow:0 4px 0 rgba(0,0,0,.55); }
+  #shopSheet{ justify-content:flex-start; }
+  .shop-items{ width:min(520px,100%); display:flex; flex-direction:column; gap:13px; }
+  .shop-card{
+    border-radius:16px; padding:14px 16px 15px; color:#4a2400; text-align:left;
+    background:linear-gradient(180deg,#f3d9a4,#e5bd7d 62%,#d9a45e);
+    border:3px solid #6b3f1a;
+    box-shadow:inset 0 0 0 2px rgba(255,243,214,.55), 0 5px 12px rgba(0,0,0,.35);
+  }
+  .shop-card h3{ margin:0; font-family:"Rye",serif; font-weight:400; font-size:20px; letter-spacing:.6px; color:#5c2e08; }
+  .shop-card .shop-desc{ margin:5px 0 0; font-size:15px; font-weight:700; line-height:1.38; }
+  .shop-card .shop-desc b{ color:#7c1d14; }
+  .rope-swatch{ margin:11px 2px 3px; height:0; border-radius:99px; }
+  .shop-now{ display:inline-block; margin-top:8px; padding:2px 11px; border-radius:999px; background:rgba(90,52,24,.85); color:#ffe29a; font-size:13px; font-weight:800; letter-spacing:.4px; }
+  .buy-row{ display:flex; gap:9px; margin-top:12px; flex-wrap:wrap; }
+  .buy-btn{
+    flex:1; min-width:128px; font-family:inherit; font-size:16.5px; font-weight:800; letter-spacing:.3px;
+    color:#fff; background:linear-gradient(180deg,#57b84f,#2e8b3a 58%,#1f6b2a);
+    border:3px solid #14501e; border-radius:999px; padding:11px 14px; cursor:pointer; min-height:52px;
+    box-shadow:0 4px 0 #14501e, 0 7px 14px rgba(0,0,0,.35);
+  }
+  .buy-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #14501e; }
+  .buy-btn:disabled{ background:linear-gradient(180deg,#9a8a76,#7a6a56); border-color:#57493a; box-shadow:0 4px 0 #57493a; cursor:default; opacity:.85; }
+  .buy-btn small{ display:block; font-size:12px; font-weight:800; opacity:.92; }
+  .update-box{ margin-top:14px; padding-top:11px; border-top:2px dashed rgba(255,226,154,.4); }
+  .version-line{ display:block; font-size:12px; font-weight:800; letter-spacing:2px; color:var(--gold-soft); margin-bottom:7px; }
+  .update-btn{
+    font-family:inherit; font-size:14.5px; font-weight:800; letter-spacing:.6px; color:#b8f2cd;
+    background:linear-gradient(180deg,#2e4a34,#1c3324); border:2px solid #7fd6a2;
+    border-radius:999px; padding:9px 20px; cursor:pointer; min-height:44px;
+    box-shadow:0 3px 0 rgba(0,0,0,.55);
+  }
+  .update-btn:active{ transform:translateY(2px); box-shadow:none; }
+  .update-btn:disabled{ opacity:.6; cursor:default; }
+  .update-bar{ display:none; height:12px; margin:10px auto 0; width:min(280px,90%); border-radius:999px; overflow:hidden; background:rgba(0,0,0,.5); border:1.5px solid rgba(127,214,162,.7); }
+  .update-bar.show{ display:block; }
+  #updateFill{ height:100%; width:100%; transform:scaleX(0); transform-origin:left center; background:linear-gradient(90deg,#3fae4a,#8ee63f); }
+  .update-status{ margin:7px 0 0; font-size:13.5px; font-weight:700; color:var(--cream); min-height:17px; }
+
   /* ---------- Loading screen & main menu ---------- */
   /* Pantallas completas, fuera de la maquinita: primero cargas,
      luego llegas a la puerta del corral y al jugar entras. */
@@ -655,9 +720,9 @@
     <button class="menubtn" id="menuBtn" type="button" aria-label="Volver al menú principal" style="display:none">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2.6H4zM4 10.7h16v2.6H4zM4 15.4h16V18H4z"/></svg>
     </button>
-    <h1>MAQUINITA TORITO</h1>
+    <h1>TORO MANIA</h1>
     <div class="hud">
-      <div class="plaque"><div class="lbl">PUNTOS</div><div class="val" id="scoreVal">0</div></div>
+      <div class="plaque"><div class="lbl">DINERO</div><div class="val" id="scoreVal">$0</div></div>
       <div class="plaque"><div class="lbl">NIVEL</div><div class="val" id="levelVal">1</div></div>
       <div class="plaque"><div class="lbl">LAZOS</div><div id="lazosDots" aria-hidden="true"></div></div>
     </div>
@@ -668,7 +733,7 @@
     <div class="overlay" id="overlay">
       <div class="sign" role="dialog" aria-labelledby="overTitle">
         <h2 id="overTitle">¡FIN DE LA PARTIDA!</h2>
-        <div class="final"><span id="finalScore">0</span> <small>puntos</small></div>
+        <div class="final"><span id="finalScore">$0</span> <small>ganados</small></div>
         <p class="phrase" id="finalPhrase"></p>
         <div class="stats">
           <div><b id="statCaught">0</b><span>TOROS</span></div>
@@ -677,6 +742,7 @@
         </div>
         <div class="sign-btns">
           <button class="again" id="againBtn" type="button">¡JUGAR OTRA VEZ!</button>
+          <button class="menu-btn" id="overShopBtn" type="button">TIENDA</button>
           <button class="menu-btn" id="menuReturnBtn" type="button">MENÚ</button>
         </div>
       </div>
@@ -688,7 +754,21 @@
       <div id="pullTime">4.0</div>
     </div>
     <div class="timerbar"><div id="timerFill"></div></div>
+    <div class="roperow">
+      <span class="rope-lbl">CUERDA</span>
+      <div class="ropetrack"><div id="ropeFill"></div></div>
+      <span id="ropePct">100%</span>
+    </div>
   </div>
+    <button id="sniperBtn" type="button" aria-label="Disparar bala dormilona al toro">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="15" fill="none" stroke="#ffe29a" stroke-width="3.5"/>
+        <circle cx="24" cy="24" r="3.4" fill="#ff5a4e"/>
+        <path d="M24 3 V13 M24 35 V45 M3 24 H13 M35 24 H45" stroke="#ffe29a" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span class="sniper-lbl">DORMIR</span>
+      <span class="badge" id="sniperBadge"></span>
+    </button>
   </div>
 
   <div class="controls">
@@ -706,7 +786,7 @@
           <path d="M2 68 H94" stroke="#3e7d46" stroke-width="5" stroke-linecap="round"/>
         </svg>
         <span class="side-lbl">GRANJA</span>
-        <span class="badge" id="farmBadge">0/7</span>
+        <span class="badge" id="farmBadge">0/12</span>
       </button>
     </div>
     <div class="btnbase" id="btnBase">
@@ -742,37 +822,23 @@
     <button class="sheet-back" id="farmBack" type="button">VOLVER AL CORRAL</button>
   </div>
 
-  <!-- Tienda: todavía sin mercancía -->
+  <!-- Tienda: cuerda, sniper y balas -->
   <div class="sheet" id="shopSheet" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
     <div class="sheet-head">
       <span class="spacer" aria-hidden="true"></span>
       <h2 class="sheet-title" id="shopTitle">TIENDA</h2>
       <button class="sheet-close" id="shopClose" type="button" aria-label="Cerrar la tienda">✕</button>
     </div>
-    <div class="shop-front" aria-hidden="true">
-      <svg viewBox="0 0 360 250">
-        <rect x="45" y="78" width="270" height="152" rx="8" fill="#8a5527" stroke="#3c2110" stroke-width="5"/>
-        <path d="M25 42 L335 42 L315 92 L45 92 Z" fill="#b13a2e" stroke="#5c130d" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M78 42 L92 92 M132 42 L138 92 M186 42 L184 92 M240 42 L230 92 M292 42 L274 92" stroke="#fff3d6" stroke-width="17"/>
-        <rect x="118" y="8" width="124" height="34" rx="8" fill="#5a3418" stroke="#ffc93c" stroke-width="3"/>
-        <text x="180" y="32" text-anchor="middle" font-family="Rye, serif" font-size="19" fill="#ffc93c" letter-spacing="2">TIENDA</text>
-        <rect x="68" y="112" width="104" height="82" rx="6" fill="#3c2110"/>
-        <path d="M76 140 H164 M76 168 H164" stroke="#a06a2c" stroke-width="6" stroke-linecap="round"/>
-        <rect x="202" y="108" width="76" height="122" rx="6" fill="#5a3418" stroke="#3c2110" stroke-width="4"/>
-        <rect x="216" y="122" width="48" height="44" rx="4" fill="#ffe29a" opacity=".85"/>
-        <circle cx="266" cy="182" r="5" fill="#ffc93c"/>
-        <path d="M20 236 H340" stroke="#3c2110" stroke-width="7" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <p class="shop-note"><b>Próximamente.</b><br>Los estantes están vacíos por ahora: aquí va a estar la tienda.</p>
-    <button class="sheet-back" id="shopBack" type="button">VOLVER AL CORRAL</button>
+    <p class="sheet-sub">Tu dinero: <b id="shopMoney">$0</b></p>
+    <div class="shop-items" id="shopItems"></div>
+    <button class="sheet-back" id="shopBack" type="button">VOLVER</button>
   </div>
 
   <!-- Pantalla de carga -->
   <div class="scrn" id="loadingScreen" role="status" aria-label="Cargando el juego">
     <div class="bulbs load-bulbs" aria-hidden="true"></div>
-    <h2 class="load-title">MAQUINITA<br>TORITO</h2>
-    <p class="load-sub">En primera persona: apunta con el joystick y suelta para lazar</p>
+    <h2 class="load-title">TORO<br>MANIA</h2>
+    <p class="load-sub">Caza toros, gana dinero y mejora tu cuerda</p>
     <div class="load-lasso" aria-hidden="true"><span>★</span></div>
     <div class="load-bar" aria-hidden="true"><div id="loadFill"></div></div>
     <div id="loadPct">0%</div>
@@ -816,10 +882,10 @@
         <ellipse cx="67" cy="62" rx="3" ry="4.4" fill="#8c4a3a"/>
         <circle cx="60" cy="76" r="7" fill="none" stroke="#ffc93c" stroke-width="3.5"/>
       </svg>
-      <h2 class="menu-title" id="menuTitle">MAQUINITA<br>TORITO</h2>
-      <p class="menu-sub">En primera persona: eres el vaquero. El botón rojo es tu <b>joystick de mira</b>: mantén, apunta y suelta para lazar.</p>
+      <h2 class="menu-title" id="menuTitle">TORO MANIA</h2>
+      <p class="menu-sub">Caza toros por <b>dinero</b>, mejora tu <b>cuerda</b> en la tienda y duerme a los bravos con el <b>sniper</b>. El botón rojo es tu joystick de mira: mantén, apunta y suelta.</p>
       <button class="play-btn" id="playBtn" type="button">¡JUGAR!</button>
-      <p class="play-sub">10 LAZOS · JOYSTICK DE MIRA</p>
+      <p class="play-sub">10 LAZOS · GANA DINERO · 12 TOROS</p>
 
       <p class="diff-lbl" id="diffLbl">DIFICULTAD</p>
       <div class="diff-row" role="group" aria-labelledby="diffLbl">
@@ -832,18 +898,25 @@
       <div class="menu-row">
         <button class="menu-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="howPanel">CÓMO JUGAR</button>
         <button class="menu-btn" id="menuSoundBtn" type="button" aria-pressed="false">SONIDO: SÍ</button>
+        <button class="menu-btn" id="menuShopBtn" type="button">TIENDA</button>
       </div>
 
       <div class="howto-panel" id="howPanel">
         <ol>
-          <li>Mira el corral <b>con tus propios ojos</b>: tu lazo gira en tu mano, abajo a la derecha.</li>
-          <li><b>Mantén</b> el botón rojo: se activa el <b>modo mira</b> y aparece un <b>círculo</b> en el corral. Mueve el botón como <b>joystick</b> para llevar el círculo sobre el toro que quieras; ese círculo es tu <b>radio de caza</b>.</li>
-          <li><b>Suelta</b> el botón y el lazo sale volando hacia tu círculo: si el toro quedó dentro del radio, lo lazas. Entonces se voltea a verte de frente: pica el botón <b>muy rápido</b> para arrastrarlo hacia ti antes de que se acabe el tiempo.</li>
+          <li><b>Mantén</b> el botón rojo y muévelo como <b>joystick</b>: lleva el círculo sobre un toro y <b>suelta</b> para lazar. Cada toro paga su valor en <b>dinero</b>.</li>
+          <li>Lazado el toro, pica el botón <b>muy rápido</b> para jalarlo. Ojo: puede dar <b>tirones en cualquier momento</b> y cada tanto <b>muerde la cuerda</b> para romperla y escaparse solo. Vigila la barra <b>CUERDA</b>.</li>
+          <li>Si el toro es <b>demasiado grande</b> para tu cuerda, se rompe al instante. En la <b>TIENDA</b> mejoras la dureza de la cuerda (cambia de aspecto) y compras el <b>sniper dormilón</b> y sus balas: un disparo duerme al toro unos segundos según su tamaño, y dormido no jala ni muerde.</li>
         </ol>
-        <p>Si sueltas con el toro justo en el <b>centro del círculo</b> es <b>¡PERFECTO!</b>: el toro arranca más cerca y ganas puntos extra. Capturar varios seguidos arma una <b>racha</b> con bono. Y ojo: la <b>fuerza crece con el puntaje</b> — el dorado de 200 baja tu barra rapidísimo y da <b>tirones</b> que te avientan para atrás. Además, <b>mientras más cerca lo jalas, más pelea</b>: se enfurece, escarba, resopla y tira más fuerte y más seguido, así que el último tramo es el más duro. Tienes <b>10 lazos</b> y cada 3 capturas subes de nivel.</p>
+        <p>Los toros grandes <b>corren más rápido</b> y pagan mucho más. El dinero se queda contigo entre partidas: gástalo en cuerda y balas para cazar a los de <b>$450</b> y <b>$600</b>.</p>
       </div>
 
       <p class="best-line" id="bestLine"></p>
+      <div class="update-box">
+        <span class="version-line" id="versionLine">TORO MANIA v2.0</span>
+        <button class="update-btn" id="updateBtn" type="button">BUSCAR ACTUALIZACIÓN</button>
+        <div class="update-bar" id="updateBar"><div id="updateFill"></div></div>
+        <p class="update-status" id="updateStatus"></p>
+      </div>
     </div>
     </div>
   </div>
@@ -875,6 +948,10 @@ var pullLabel = document.getElementById('pullLabel');
 var pullFill = document.getElementById('pullFill');
 var pullTime = document.getElementById('pullTime');
 var timerFill = document.getElementById('timerFill');
+var ropeFill = document.getElementById('ropeFill');
+var ropePct = document.getElementById('ropePct');
+var sniperBtn = document.getElementById('sniperBtn');
+var sniperBadge = document.getElementById('sniperBadge');
 var live = document.getElementById('live');
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -974,12 +1051,18 @@ var sfx = {
   escape:  function(){ tone(520, 0.4, 'sawtooth', 0.10, 150); noiseBurst(0.3, 0.12, 900, 200); },
   jerk:    function(str){ tone(190 - str * 11, 0.20, 'sawtooth', 0.13, 80); noiseBurst(0.18, 0.12, 420, 130); },
   level:   function(){ [392,523,659].forEach(function(f,i){ tone(f, 0.18, 'triangle', 0.18, null, i*0.08); }); },
+  snap:    function(){ noiseBurst(0.16, 0.30, 3200, 500); tone(240, 0.22, 'sawtooth', 0.14, 70, 0.03); },
+  bite:    function(){ noiseBurst(0.13, 0.26, 1800, 420); tone(170, 0.16, 'square', 0.12, 90); },
+  warn:    function(){ tone(210, 0.20, 'sawtooth', 0.09, 150); },
+  shot:    function(){ noiseBurst(0.28, 0.34, 2600, 240); tone(120, 0.30, 'sine', 0.26, 45); },
+  sleep:   function(){ [660, 520, 392].forEach(function(f,i){ tone(f, 0.22, 'sine', 0.13, null, i*0.11); }); },
+  buy:     function(){ [880, 1175, 1568].forEach(function(f,i){ tone(f, 0.14, 'triangle', 0.16, null, i*0.06); }); },
   over:    function(){ [659,523,392,523].forEach(function(f,i){ tone(f, 0.26, 'triangle', 0.18, null, i*0.14); }); }
 };
 function buzz(p){ if (navigator.vibrate) { try { navigator.vibrate(p); } catch(e){} } }
 
 /* ---------------- Game data ---------------- */
-var VALUES = [10, 20, 30, 50, 80, 120, 200];
+var VALUES = [10, 20, 30, 50, 80, 120, 150, 200, 260, 340, 450, 600];
 var COATS = {
   10:  { body:'#a9744f', dark:'#7d4f2e', belly:'#c08d63', spot:null },
   20:  { body:'#8a5a34', dark:'#5f3a1e', belly:'#a97a4c', spot:'#6f4525' },
@@ -987,19 +1070,53 @@ var COATS = {
   50:  { body:'#6e4526', dark:'#452a14', belly:'#8a5c36', spot:null },
   80:  { body:'#3d3630', dark:'#211c18', belly:'#574c43', spot:null },
   120: { body:'#b13a2e', dark:'#7c241a', belly:'#c95a44', spot:'#8f2c20' },
-  200: { body:'#f2b62c', dark:'#c07f08', belly:'#ffd964', spot:null }
+  150: { body:'#7d8a99', dark:'#4c5a68', belly:'#a7b4c2', spot:'#5d6d7d' },
+  200: { body:'#f2b62c', dark:'#c07f08', belly:'#ffd964', spot:null, accent:'#fff0a8' },
+  260: { body:'#2e9e7b', dark:'#17634c', belly:'#7fd6b2', spot:'#1c7a5c', accent:'#7dffc4' },
+  340: { body:'#33272a', dark:'#1c1416', belly:'#5a3a34', spot:'#e85d26', accent:'#ff8a3c' },
+  450: { body:'#c9d2dc', dark:'#8b98a8', belly:'#eef3f8', spot:'#aeb9c6', accent:'#ffffff' },
+  600: { body:'#bfeef5', dark:'#6fb6c9', belly:'#ffffff', spot:'#8fd8e8', accent:'#aef4ff' }
 };
-/* Fuerza por puntaje: entre más vale, más grande, más rápido baja tu
-   barra (decay), menos avanza cada picada (gain) y más duro tira. */
+/* Fuerza por valor: entre más paga, más grande, más rápido corre,
+   más rápido baja tu barra, menos avanza cada picada, más duro
+   tira y más seguido muerde la cuerda. */
 var TIERS = {
-  10:  { str:1, name:'Manso',      type:'El Mansito',   size:0.86, start:0.28, gain:0.125, decay:0.100, total:4.0, jerkEvery:0,    jerkPower:0 },
-  20:  { str:2, name:'Tranquilo',  type:'El Manchado',  size:0.92, start:0.26, gain:0.115, decay:0.130, total:4.2, jerkEvery:2.3,  jerkPower:0.030 },
-  30:  { str:3, name:'Bravo',      type:'El Pinto',     size:0.97, start:0.24, gain:0.105, decay:0.160, total:4.4, jerkEvery:2.0,  jerkPower:0.040 },
-  50:  { str:4, name:'Fuerte',     type:'El Oscuro',  size:1.04, start:0.22, gain:0.095, decay:0.200, total:4.6, jerkEvery:1.7,  jerkPower:0.055 },
-  80:  { str:5, name:'Muy fuerte', type:'El Azabache',  size:1.10, start:0.20, gain:0.088, decay:0.220, total:4.8, jerkEvery:1.45, jerkPower:0.065 },
-  120: { str:6, name:'Bestia',     type:'El Bravo Rojo',size:1.17, start:0.18, gain:0.078, decay:0.250, total:5.0, jerkEvery:1.25, jerkPower:0.075 },
-  200: { str:7, name:'Leyenda',    type:'El Dorado',    size:1.25, start:0.16, gain:0.068, decay:0.280, total:5.2, jerkEvery:1.05, jerkPower:0.085 }
+  10:  { str:1,  name:'Manso',       type:'El Mansito',     size:0.86, start:0.28, gain:0.125, decay:0.100, total:4.0, jerkEvery:0,    jerkPower:0 },
+  20:  { str:2,  name:'Tranquilo',   type:'El Manchado',    size:0.92, start:0.26, gain:0.115, decay:0.130, total:4.2, jerkEvery:2.3,  jerkPower:0.030 },
+  30:  { str:3,  name:'Bravo',       type:'El Pinto',       size:0.97, start:0.24, gain:0.105, decay:0.160, total:4.4, jerkEvery:2.0,  jerkPower:0.040 },
+  50:  { str:4,  name:'Fuerte',      type:'El Oscuro',      size:1.04, start:0.22, gain:0.095, decay:0.200, total:4.6, jerkEvery:1.7,  jerkPower:0.055 },
+  80:  { str:5,  name:'Muy fuerte',  type:'El Azabache',    size:1.10, start:0.20, gain:0.088, decay:0.220, total:4.8, jerkEvery:1.45, jerkPower:0.065 },
+  120: { str:6,  name:'Bestia',      type:'El Bravo Rojo',  size:1.17, start:0.18, gain:0.078, decay:0.250, total:5.0, jerkEvery:1.25, jerkPower:0.075 },
+  150: { str:7,  name:'Tormenta',    type:'El Cenizo',      size:1.21, start:0.17, gain:0.072, decay:0.265, total:5.1, jerkEvery:1.15, jerkPower:0.080 },
+  200: { str:8,  name:'Leyenda',     type:'El Dorado',      size:1.25, start:0.16, gain:0.068, decay:0.280, total:5.2, jerkEvery:1.05, jerkPower:0.085 },
+  260: { str:9,  name:'Jade vivo',   type:'El Toro de Jade',size:1.30, start:0.15, gain:0.062, decay:0.300, total:5.4, jerkEvery:0.98, jerkPower:0.090 },
+  340: { str:10, name:'Volcán',      type:'El Volcán',      size:1.35, start:0.14, gain:0.057, decay:0.320, total:5.6, jerkEvery:0.92, jerkPower:0.095 },
+  450: { str:11, name:'Plata pura',  type:'El Toro de Plata',size:1.40,start:0.13, gain:0.052, decay:0.340, total:5.8, jerkEvery:0.86, jerkPower:0.100 },
+  600: { str:12, name:'Mito',        type:'El Diamante',    size:1.46, start:0.12, gain:0.047, decay:0.365, total:6.0, jerkEvery:0.80, jerkPower:0.108 }
 };
+var MAX_STR = 12;
+/* La cuerda: cada nivel aguanta toros más grandes y se ve distinto.
+   Si intentas lazar un toro de fuerza mayor, se rompe al instante. */
+var ROPE_LEVELS = [
+  { name:'Cuerda de ixtle',      maxStr:4,  price:0,    color:'#e3c288', dark:'#c9a45e', width:1.00 },
+  { name:'Cuero trenzado',       maxStr:6,  price:150,  color:'#b07a45', dark:'#7d4f2e', width:1.12 },
+  { name:'Cuero reforzado',      maxStr:7,  price:300,  color:'#8a5a34', dark:'#5f3a1e', width:1.22 },
+  { name:'Cuerda con alambre',   maxStr:8,  price:500,  color:'#c8b490', dark:'#8a7a5a', width:1.30 },
+  { name:'Cadena ligera',        maxStr:9,  price:800,  color:'#aab4c0', dark:'#6e7a88', width:1.38 },
+  { name:'Cadena de acero',      maxStr:10, price:1200, color:'#d5dde6', dark:'#8b98a8', width:1.48 },
+  { name:'Cable de titanio',     maxStr:11, price:1750, color:'#9fd8e8', dark:'#4a8aa0', width:1.56 },
+  { name:'Cuerda legendaria',    maxStr:12, price:2500, color:'#ffd964', dark:'#c47f00', width:1.68 }
+];
+var SNIPER_PRICE = 400, BULLET_PRICE = 25, BULLET_PACK_PRICE = 100, BULLET_PACK = 5;
+function ropeStyle(){ return ROPE_LEVELS[ropeLevel]; }
+function ropeColor(){ return ropeStyle().color; }
+function ropeDark(){ return ropeStyle().dark; }
+function ropeMaxStr(){ return ropeStyle().maxStr; }
+/* Cuánto duerme un toro según su tamaño: los chicos caen rendidos,
+   los gigantes apenas parpadean. */
+function sleepDuration(str){ return Math.max(1.8, Math.min(6, 6.5 - str * 0.38)); }
+function biteInterval(str){ return Math.max(1.6, Math.min(3.1, 3.3 - str * 0.13)); }
+function biteDamage(str){ return Math.round(12 + str * 1.8 - ropeLevel * 1.2); }
 function tierOf(v){ return TIERS[v] || TIERS[10]; }
 /* Carriles en profundidad: lejos = arriba y chico, cerca = abajo y grande. */
 var LANES = [
@@ -1045,39 +1162,58 @@ var captures = 0, bestCapture = 0, level = 1;
 var streak = 0, bestStreak = 0, perfects = 0;
 /* Colección de la granja: cuántos de cada tipo (por puntaje) van.
    En la granja se muestra un solo toro por tipo, con su conteo. */
-var collection = { 10:0, 20:0, 30:0, 50:0, 80:0, 120:0, 200:0 };
-/* Persistencia en el teléfono: la colección y el récord sobreviven
-   al cerrar la app. Si localStorage no está disponible, el juego
-   sigue normal con los valores de la sesión. */
-var SAVE_KEY = 'maquinita-torito-save-v1';
+var collection = {};
+VALUES.forEach(function(v){ collection[v] = 0; });
+/* Dinero, cuerda, sniper y balas: se quedan contigo entre partidas. */
+var money = 0, moneyShown = 0;
+var ropeLevel = 0, hasSniper = false, bullets = 0;
+/* Persistencia en el teléfono (app): colección, récord, dinero,
+   nivel de cuerda, sniper y balas sobreviven al cerrar la app.
+   Migra el guardado anterior de Maquinita Torito si existe. */
+var SAVE_KEY = 'toro-mania-save-v2';
+var OLD_SAVE_KEY = 'maquinita-torito-save-v1';
 function loadSave(){
   try {
-    var raw = window.localStorage.getItem(SAVE_KEY);
+    var raw = window.localStorage.getItem(SAVE_KEY) || window.localStorage.getItem(OLD_SAVE_KEY);
     if (!raw) return;
     var data = JSON.parse(raw);
-    if (data && typeof data === 'object'){
-      if (typeof data.bestScore === 'number' && data.bestScore > 0)
-        bestScore = Math.floor(data.bestScore);
-      if (data.collection && typeof data.collection === 'object'){
-        for (var i = 0; i < VALUES.length; i++){
-          var n = data.collection[VALUES[i]];
-          if (typeof n === 'number' && n > 0) collection[VALUES[i]] = Math.floor(n);
-        }
-      }
+    if (!data || typeof data !== 'object') return;
+    if (typeof data.bestScore === 'number' && data.bestScore > 0)
+      bestScore = Math.floor(data.bestScore);
+    if (data.collection && typeof data.collection === 'object'){
+      VALUES.forEach(function(v){
+        var n = data.collection[v];
+        if (typeof n === 'number' && n > 0) collection[v] = Math.floor(n);
+      });
     }
+    if (typeof data.money === 'number' && data.money > 0) money = Math.floor(data.money);
+    if (typeof data.ropeLevel === 'number' && data.ropeLevel > 0)
+      ropeLevel = Math.min(ROPE_LEVELS.length - 1, Math.floor(data.ropeLevel));
+    hasSniper = data.hasSniper === true;
+    if (typeof data.bullets === 'number' && data.bullets > 0) bullets = Math.floor(data.bullets);
+    moneyShown = money;
   } catch (e) { /* sin guardado: sesión normal */ }
 }
 function saveGame(){
   try {
     window.localStorage.setItem(SAVE_KEY, JSON.stringify({
-      bestScore: bestScore, collection: collection
+      bestScore: bestScore, collection: collection, money: money,
+      ropeLevel: ropeLevel, hasSniper: hasSniper, bullets: bullets
     }));
   } catch (e) { /* almacenamiento lleno o bloqueado: no estorbar */ }
 }
 loadSave();
+setInterval(saveGame, 1000);
+window.addEventListener('beforeunload', saveGame);
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState === 'hidden') saveGame();
+});
+
+function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('es-MX'); }
+function updateMoneyHUD(){ scoreVal.textContent = fmtMoney(moneyShown); }
 var sheetOpen = null;   /* 'farm' | 'shop' | null: el juego se pausa detrás */
 var caught = null, ropeTarget = null, ropeTo = null, ropeT = 0, pendingPerfect = false;
-var pull = { force: 0, close: 0, announced: 0, time: 0, total: 4, gain: 0.1, decay: 0.2, tier: TIERS[10], jerkTimer: 0, perfectBonus: 0 };
+var pull = { force: 0, close: 0, announced: 0, time: 0, total: 4, gain: 0.1, decay: 0.2, tier: TIERS[10], jerkTimer: 0, perfectBonus: 0, integrity: 100, biteTimer: 0, biteWarned: false, sleepT: 0, zzzT: 0 };
 var spawnTimers = [0, 0, 0];
 var lastMashSfx = 0;
 var shake = 0, shakeY = 0, tug = 0, time = 0, camZoom = 1;
@@ -1088,7 +1224,7 @@ var spinAngle = 0, aimReady = false;
 var aiming = false, aimSource = null, joyPointerId = null;
 var aimX = 180, aimY = 210, aimTX = 180, aimTY = 210;
 var joyNX = 0, joyNY = 0;   /* inclinación del joystick, -1 a 1 */
-var aimTargetBull = null, aimPerfect = false, aimLockAnnounced = false;
+var aimTargetBull = null, aimPerfect = false, aimLockAnnounced = false, aimTooBig = false;
 var throwAimX = 0, throwAimY = 0;   /* dónde quedó el círculo al soltar */
 /* Textura del suelo: piedras, pasto seco y manchas, fijas por partida. */
 var groundBits = [];
@@ -1137,7 +1273,7 @@ function bullW(b){ return Math.min(W * 0.40, 205) * LANES[b.lane].scale * tierOf
 function levelMult(){ return 1 + (level - 1) * 0.13; }
 
 function pickValue(){
-  var weights = [26, 24, 19, 14, 9, 5.5, 2.5];
+  var weights = [24, 22, 18, 13, 8.5, 5.5, 3.6, 2.2, 1.4, 0.9, 0.55, 0.35];
   var shift = Math.min(level - 1, 4);
   for (var i = 0; i < weights.length; i++) weights[i] = Math.max(1.2, weights[i] + (i - 2) * shift * 1.6);
   var sum = weights.reduce(function(a,b){ return a+b; }, 0), r = Math.random() * sum;
@@ -1147,7 +1283,7 @@ function pickValue(){
 function spawnBull(lane, startX, forcedValue){
   var value = forcedValue || pickValue();
   var dir = LANES[lane].dir;
-  var speed = W * (0.125 + value * 0.00088) * (0.9 + Math.random() * 0.2) * levelMult() * diff().speed;
+  var speed = W * (0.115 + tierOf(value).str * 0.016 + value * 0.00012) * (0.9 + Math.random() * 0.2) * levelMult() * diff().speed;
   var b = {
     lane: lane, dir: dir, value: value, speed: speed,
     x: (startX !== undefined) ? startX : (dir > 0 ? -W * 0.24 : W * 1.24),
@@ -1166,7 +1302,7 @@ function laneBusy(lane){
 
 function resetGame(){
   bulls = []; particles = []; popups = [];
-  score = 0; scoreShown = 0; scoreVal.textContent = '0';
+  score = 0; moneyShown = money; updateMoneyHUD();
   update._shownInt = 0; update._readyShown = false;
   attempts = MAX_ATTEMPTS;
   captures = 0; bestCapture = 0; level = 1;
@@ -1181,13 +1317,13 @@ function resetGame(){
   updateHUD(); updateFarmBadge();
   setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
   pullWrap.classList.add('idle'); pullLabel.textContent = 'JALÓN'; pullFill.style.transform = 'scaleX(0)';
-  live.textContent = 'Partida nueva en primera persona. Tienes 10 lazos: mantén el botón como joystick, apunta el círculo y suelta para lazar.';
+  live.textContent = 'Partida nueva. Tienes 10 lazos y ' + fmtMoney(money) + ': mantén el botón como joystick, apunta el círculo y suelta para lazar.';
 }
 
 function updatePullLabel(){
   var tier = pull.tier, stage = rageStageOf(pull.force);
   var name = stage > 0 ? RAGE_NAMES[stage] : tier.name.toUpperCase();
-  pullLabel.innerHTML = '¡JALA!<small>FUERZA ' + tier.str + '/7 · ' + name + '</small>';
+  pullLabel.innerHTML = '¡JALA!<small>FUERZA ' + tier.str + '/12 · ' + name + '</small>';
 }
 var btnLabelCache = '', btnMashingCache = null;
 function setButton(label, aria){
@@ -1335,7 +1471,7 @@ function endAimVisual(){
 function cancelAim(){
   var wasAiming = aiming;
   aiming = false; aimSource = null; joyPointerId = null;
-  aimTargetBull = null; aimPerfect = false; aimReady = false;
+  aimTargetBull = null; aimPerfect = false; aimReady = false; aimTooBig = false;
   aimLockAnnounced = false;
   endAimVisual();
   if (wasAiming && phase === 'aim')
@@ -1394,7 +1530,7 @@ function releaseAim(){
   aimX = aimTX; aimY = aimTY;
   throwAimX = aimTX; throwAimY = aimTY;
   aiming = false; aimSource = null; joyPointerId = null;
-  aimTargetBull = null; aimPerfect = false; aimReady = false;
+  aimTargetBull = null; aimPerfect = false; aimReady = false; aimTooBig = false;
   aimLockAnnounced = false;
   throwLasso(info);
 }
@@ -1447,6 +1583,10 @@ function press(){
 }
 function resolveThrow(){
   if (ropeTarget && ropeTarget.state === 'run'){
+    if (ropeTarget.tier.str > ropeMaxStr()){
+      snapRope(ropeTarget);
+      return;
+    }
     caught = ropeTarget; ropeTarget = null;
     caught.state = 'caught'; caught.frontT = 0;
     caught.drawX = caught.x;
@@ -1462,8 +1602,12 @@ function resolveThrow(){
     pull.decay = (tier.decay + (level - 1) * 0.012) * diff().decay * 0.88;
     pull.close = pull.force;
     pull.announced = rageStageOf(pull.force);
+    /* El primer tirón puede llegar en cualquier momento. */
     pull.jerkTimer = tier.jerkEvery
-      ? tier.jerkEvery * jerkGapMult(pull.force) * (0.9 + Math.random() * 0.3) : 0;
+      ? 0.3 + Math.random() * tier.jerkEvery * jerkGapMult(pull.force) : 0;
+    pull.integrity = 100;
+    pull.sleepT = 0; pull.zzzT = 0; pull.biteWarned = false;
+    pull.biteTimer = biteInterval(tier.str) * (0.85 + Math.random() * 0.5);
     phase = 'pull'; phaseT = 0;
     pullWrap.classList.remove('idle');
     updatePullLabel();
@@ -1486,7 +1630,7 @@ function resolveThrow(){
                      size: caught.drawW * 0.20, rot: 0 });
     pendingPerfect = false;
     setButton('¡JALA!', 'Pica el botón rápido para jalar al toro hacia ti');
-    live.textContent = '¡Lazaste un toro de ' + v + ' puntos, fuerza ' + tier.str + ' de 7! Pica el botón rápido para jalarlo.';
+    live.textContent = '¡Lazaste un toro de ' + fmtMoney(v) + ', fuerza ' + tier.str + ' de 12! Pica el botón rápido y cuida tu cuerda: puede morderla.';
   } else {
     /* El aro cae al suelo, se colapsa y lo recoges jalando la cuerda. */
     ropeTarget = null; pendingPerfect = false;
@@ -1508,8 +1652,7 @@ function captureBull(){
   var gained = b.value + pull.perfectBonus + streakBonus;
   var isNewType = !collection[b.value];
   collection[b.value] = (collection[b.value] || 0) + 1;
-  saveGame();
-  score += gained; captures++;
+  score += gained; money += gained; captures++;
   updateFarmBadge();
   if (isNewType){
     farmBtn.classList.remove('pop'); void farmBtn.offsetWidth;
@@ -1518,18 +1661,18 @@ function captureBull(){
   bestCapture = Math.max(bestCapture, b.value);
   sfx.win(); buzz([40, 30, 70]);
   shake = Math.max(shake, 3);
-  popup(W / 2, H * 0.30, '+' + gained, '#ffc93c', 46);
+  popup(W / 2, H * 0.30, '+' + fmtMoney(gained), '#ffc93c', 46);
   var bonusTxt = [];
   if (isNewType) bonusTxt.push('¡nuevo en la granja: ' + tierOf(b.value).type + '!');
-  if (pull.perfectBonus) bonusTxt.push('perfecto +' + pull.perfectBonus);
-  if (streakBonus) bonusTxt.push('racha x' + streak + ' +' + streakBonus);
+  if (pull.perfectBonus) bonusTxt.push('perfecto +' + fmtMoney(pull.perfectBonus));
+  if (streakBonus) bonusTxt.push('racha x' + streak + ' +' + fmtMoney(streakBonus));
   if (bonusTxt.length) popup(W / 2, H * 0.30 + 38, bonusTxt.join(' · '), '#8ee63f', 20, 1.3);
   burst(b.drawX, b.drawY - b.drawW * 0.45, 'star', 28);
   dust(b.drawX, b.drawY, 10);
   pullLabel.textContent = '¡TUYO!';
   setButton('¡SÍ!', 'Toro capturado');
   updateHUD();
-  live.textContent = '¡Capturaste el toro! +' + gained + ' puntos. Total: ' + score + '.';
+  live.textContent = '¡Capturaste el toro! +' + fmtMoney(gained) + '. Tu dinero: ' + fmtMoney(money) + '.';
   if (captures % 3 === 0){
     level++;
     setTimeout(function(){
@@ -1551,6 +1694,65 @@ function escapeBull(){
   setButton('···', 'El toro se escapó');
   live.textContent = 'El toro se escapó.';
 }
+/* Toro demasiado grande: la cuerda se parte en cuanto aprieta el aro. */
+function snapRope(b){
+  ropeTarget = null; pendingPerfect = false;
+  streak = 0;
+  phase = 'snap'; phaseT = 0;
+  sfx.snap(); buzz([70, 40, 90]);
+  shake = Math.max(shake, 3.2);
+  var hd = bullHead(b);
+  burst(hd.x, hd.y, 'rope', 16);
+  popup(W / 2, H * 0.26, '¡CUERDA ROTA!', '#ff6b5e', 38);
+  popup(W / 2, H * 0.26 + 36, 'fuerza ' + b.tier.str + ' · tu cuerda aguanta ' + ropeMaxStr(),
+        '#ffb3a7', 19, 1.4);
+  setButton('···', 'La cuerda se rompió: ese toro era demasiado grande');
+  live.textContent = '¡Cuerda rota! Ese toro es fuerza ' + b.tier.str +
+    ' y tu cuerda aguanta ' + ropeMaxStr() + '. Mejora la cuerda en la tienda.';
+}
+/* La mordida acabó con la cuerda: el toro se saca solo. */
+function biteBreak(){
+  var b = caught; if (!b) return;
+  popup(W / 2, H * 0.22, '¡CUERDA ROTA!', '#ff6b5e', 36);
+  live.textContent = 'El toro mordió la cuerda hasta romperla y se escapó.';
+  escapeBull();
+}
+function updateSniperBtn(){
+  var show = phase === 'pull' && !!caught;
+  if (show !== updateSniperBtn._show){
+    updateSniperBtn._show = show;
+    sniperBtn.classList.toggle('show', show);
+  }
+  if (!show) return;
+  var label = !hasSniper ? fmtMoney(SNIPER_PRICE) : (bullets > 0 ? '×' + bullets : 'SIN BALAS');
+  if (label !== updateSniperBtn._label){
+    updateSniperBtn._label = label;
+    sniperBadge.textContent = label;
+    sniperBtn.classList.toggle('noammo', !hasSniper || bullets <= 0);
+    sniperBtn.setAttribute('aria-label', !hasSniper
+      ? 'Comprar el sniper dormilón en la tienda'
+      : bullets > 0 ? 'Disparar bala dormilona: quedan ' + bullets
+                    : 'Sin balas: comprar en la tienda');
+  }
+}
+function shootSniper(){
+  if (phase !== 'pull' || !caught || sheetOpen) return;
+  audio();
+  if (!hasSniper || bullets <= 0){ openSheet('shop', sniperBtn); return; }
+  if (pull.sleepT > 0) return;
+  bullets--;
+  pull.sleepT = sleepDuration(caught.tier.str);
+  pull.zzzT = 0;
+  sfx.shot(); sfx.sleep(); buzz([30, 40, 30]);
+  var hd = bullHead(caught);
+  burst(hd.x, hd.y, 'star', 10);
+  popup(caught.drawX, caught.drawY - caught.drawW * 1.05,
+        '¡DORMIDO ' + pull.sleepT.toFixed(1) + 's!', '#b8f2cd', 27, 1.1);
+  live.textContent = 'Bala dormilona: el toro duerme ' + pull.sleepT.toFixed(1) +
+    ' segundos. ¡Jala ahora! Quedan ' + bullets + ' balas.';
+  updateSniperBtn._label = null;
+  updateSniperBtn();
+}
 function endTurn(){
   caught = null;
   cancelAim(); resetAimPoint();
@@ -1567,17 +1769,16 @@ function gameOver(){
   btnBase.classList.remove('ready');
   var newRecord = score > bestScore && score > 0;
   if (score > bestScore) bestScore = score;
-  saveGame();
   setButton('OTRA VEZ', 'Jugar otra vez con el botón');
-  document.getElementById('finalScore').textContent = score;
+  document.getElementById('finalScore').textContent = fmtMoney(score);
   document.getElementById('statCaught').textContent = captures;
-  document.getElementById('statBest').textContent = bestCapture;
+  document.getElementById('statBest').textContent = fmtMoney(bestCapture);
   document.getElementById('statStreak').textContent = bestStreak;
   var phrase =
-    score >= 600 ? '¡Leyenda del rodeo! La maquinita tiembla.' :
-    score >= 400 ? '¡Vaquero de primera! Qué buena puntería.' :
-    score >= 250 ? '¡Muy bien! El corral quedó contento.' :
-    score >= 120 ? 'Nada mal… pero esos toros corren rápido.' :
+    score >= 700 ? '¡Leyenda de Toro Mania! La tienda te espera.' :
+    score >= 450 ? '¡Vaquero de primera! Qué buena puntería.' :
+    score >= 280 ? '¡Muy bien! El corral quedó contento.' :
+    score >= 140 ? 'Nada mal… pero esos toros corren rápido.' :
     captures > 0 ? 'Al menos uno cayó. ¡A la revancha!' :
                    'Los toros te ganaron esta vez. ¡Otra vez!';
   if (perfects > 0) phrase += ' (' + perfects + (perfects === 1 ? ' lazo perfecto' : ' lazos perfectos') + ')';
@@ -1585,7 +1786,7 @@ function gameOver(){
   overlay.classList.add('show');
   sfx.over();
   burst(W / 2, H * 0.35, 'star', 30);
-  live.textContent = 'Fin de la partida. Puntaje final: ' + score + ' puntos.';
+  live.textContent = 'Fin de la partida. Ganaste ' + fmtMoney(score) + '. Tu dinero: ' + fmtMoney(money) + '.';
 }
 
 /* ---------------- Update ---------------- */
@@ -1597,13 +1798,12 @@ function update(dt){
   tug = Math.max(0, tug - dt * 6);
   phaseT += dt;
 
-  if (scoreShown < score){
-    scoreShown = Math.min(score, scoreShown + Math.max(14 * dt, (score - scoreShown) * dt * 7));
-    var shownInt = Math.floor(scoreShown);
-    if (shownInt !== update._shownInt){
-      update._shownInt = shownInt;
-      scoreVal.textContent = shownInt;
-    }
+  if (moneyShown !== money){
+    var diffM = money - moneyShown;
+    moneyShown += Math.sign(diffM) * Math.min(Math.abs(diffM),
+      Math.max(30 * dt, Math.abs(diffM) * dt * 7));
+    if (Math.abs(money - moneyShown) < 1) moneyShown = money;
+    updateMoneyHUD();
   }
 
   /* Cámara en primera persona: respira al apuntar y se acerca al jalar. */
@@ -1622,6 +1822,7 @@ function update(dt){
     var aimInfo = findAimTarget();
     aimTargetBull = aimInfo ? aimInfo.bull : null;
     aimPerfect = !!(aimInfo && aimInfo.perfect);
+    aimTooBig = !!(aimInfo && aimInfo.bull.tier.str > ropeMaxStr());
     aimReady = !!aimInfo;
     if (aimReady && !aimLockAnnounced){
       aimLockAnnounced = true;
@@ -1633,13 +1834,14 @@ function update(dt){
       update._readyShown = aimReady;
       btnBase.classList.toggle('ready', aimReady);
     }
-    setButton(aimReady ? '¡SUELTA!' : 'APUNTA',
-      aimReady ? '¡Toro en el círculo! Suelta el botón para lanzar el lazo'
+    setButton(aimTooBig ? '¡SE ROMPE!' : (aimReady ? '¡SUELTA!' : 'APUNTA'),
+      aimTooBig ? 'Ese toro es demasiado grande para tu cuerda: se va a romper. Mejora la cuerda en la tienda'
+               : aimReady ? '¡Toro en el círculo! Suelta el botón para lanzar el lazo'
                : 'Mueve el joystick para llevar el círculo sobre un toro; suelta para lanzar el lazo');
   } else {
     aimReady = false;
     if (phase === 'aim'){
-      aimTargetBull = null; aimPerfect = false;
+      aimTargetBull = null; aimPerfect = false; aimTooBig = false;
       setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
     }
     if (phase !== 'pull' && update._readyShown){
@@ -1718,7 +1920,7 @@ function update(dt){
       if (Math.random() < dt * 22) dust(b.drawX, Math.min(b.drawY, H * 0.98), 1);
       if (t >= 1) b.state = 'gone';
     }
-    if (b.value === 200 && (b.state === 'run' || b.state === 'caught') && Math.random() < dt * 9){
+    if (b.value >= 200 && (b.state === 'run' || b.state === 'caught') && Math.random() < dt * 9){
       burst(b.state === 'caught' ? b.drawX : b.x,
             (b.state === 'caught' ? b.drawY - b.drawW * 0.7 : H * LANES[b.lane].y - bullW(b) * 0.45),
             'star', 1);
@@ -1726,7 +1928,7 @@ function update(dt){
     /* Resopla vapor: los fuertes siempre, y cualquiera cuando ya
        está cerca y furioso. Entre más cerca, más seguido. */
     var snorts = (b.state === 'run' && b.tier.str >= 5) ||
-                 (b.state === 'caught' && (b.tier.str >= 3 || pull.force > 0.55));
+                 (b.state === 'caught' && pull.sleepT <= 0 && (b.tier.str >= 3 || pull.force > 0.55));
     if (snorts){
       b.steamT -= dt;
       if (b.steamT <= 0){
@@ -1753,13 +1955,35 @@ function update(dt){
     if (ropeT >= 1) resolveThrow();
   } else if (phase === 'miss'){
     if (phaseT > 0.55) endTurn();
+  } else if (phase === 'snap'){
+    if (phaseT > 0.95) endTurn();
   } else if (phase === 'pull' && caught){
     var rage = pull.force;
     pull.close += (rage - pull.close) * Math.min(1, dt * 7);
-    /* El desgaste crece con la cercanía: cerca, la barra se te va
-       de las manos si dejas de picar un instante. */
-    pull.force = Math.max(0, pull.force - pull.decay * decayMult(rage) * dt);
-    pull.time -= dt;
+    if (pull.sleepT > 0){
+      /* Dormido no jala, no muerde y el reloj se detiene:
+         es tu ventana para arrastrarlo sin pelear. */
+      pull.sleepT -= dt;
+      pull.zzzT -= dt;
+      if (pull.zzzT <= 0){
+        pull.zzzT = 0.65;
+        popup(caught.drawX + caught.drawW * 0.22, caught.drawY - caught.drawW * 0.95,
+              'Zzz', '#b8f2cd', 24, 0.8);
+      }
+      if (pull.sleepT <= 0){
+        pull.sleepT = 0;
+        popup(caught.drawX, caught.drawY - caught.drawW * 1.02, '¡DESPERTÓ!', '#ff8a3c', 26, 0.8);
+        sfx.snort(2); buzz(40);
+        pull.biteTimer = Math.max(pull.biteTimer, 0.9);
+        pull.jerkTimer = Math.max(pull.jerkTimer, 0.5);
+        live.textContent = 'El toro despertó y vuelve a pelear.';
+      }
+    } else {
+      /* El desgaste crece con la cercanía: cerca, la barra se te va
+         de las manos si dejas de picar un instante. */
+      pull.force = Math.max(0, pull.force - pull.decay * decayMult(rage) * dt);
+      pull.time -= dt;
+    }
 
     /* Escalones de furia: avisa, resopla y sacude tu vista. */
     var stage = rageStageOf(pull.force);
@@ -1778,11 +2002,38 @@ function update(dt){
       updatePullLabel();
     }
 
-    if (pull.tier.jerkEvery > 0){
+    /* La mordida: cada tanto el toro gira la cabeza y muerde la
+       cuerda. Avisa un instante antes; si la integridad llega a
+       cero, se saca solo. Dormido no muerde. */
+    if (pull.sleepT <= 0){
+      pull.biteTimer -= dt;
+      if (pull.biteTimer < 0.65 && !pull.biteWarned){
+        pull.biteWarned = true;
+        sfx.warn(); buzz(24);
+        popup(caught.drawX, caught.drawY - caught.drawW * 1.04, '¡VA A MORDER!', '#ff6b5e', 22, 0.6);
+      }
+      if (pull.biteTimer <= 0){
+        var dmg = biteDamage(pull.tier.str);
+        pull.integrity = Math.max(0, pull.integrity - dmg);
+        pull.biteWarned = false;
+        pull.biteTimer = biteInterval(pull.tier.str) * (0.8 + Math.random() * 0.55);
+        sfx.bite(); buzz([50, 30, 60]);
+        shake = Math.max(shake, 2.6);
+        var handB = ropeOrigin(), hdB = bullHead(caught);
+        burst((handB.x + hdB.x) / 2, (handB.y + hdB.y) / 2, 'rope', 9);
+        popup(caught.drawX, caught.drawY - caught.drawW * 1.04,
+              '¡MORDIDA! -' + dmg + '%', '#ff6b5e', 24, 0.8);
+        live.textContent = 'El toro mordió la cuerda: queda ' + Math.round(pull.integrity) + '%.';
+        if (pull.integrity <= 0){ biteBreak(); }
+      }
+    }
+
+    if (phase === 'pull' && pull.sleepT <= 0 && pull.tier.jerkEvery > 0){
       pull.jerkTimer -= dt;
       if (pull.jerkTimer <= 0){
         pull.force = Math.max(0, pull.force
           - pull.tier.jerkPower * diff().decay * jerkPowerMult(rage));
+        pull.integrity = Math.max(0, pull.integrity - (2 + pull.tier.str * 0.4));
         caught.jerkT = 0.35;
         shake = Math.max(shake, 2.2 + pull.tier.str * 0.8 + rage * 3.2);
         shakeY = 3 + rage * 6;
@@ -1794,8 +2045,10 @@ function update(dt){
         steam(caught.drawX, caught.drawY - caught.drawW * 0.32, 4 + Math.round(rage * 4));
         popup(caught.drawX, caught.drawY - caught.drawW * 1.02, '¡TIRÓN!',
               '#ff8a3c', 21 + pull.tier.str * 2 + rage * 8, 0.65);
+        /* El siguiente tirón llega en cualquier momento: rápido. */
         pull.jerkTimer = pull.tier.jerkEvery * jerkGapMult(rage)
-          * (0.85 + Math.random() * 0.35);
+          * (0.55 + Math.random() * 0.9);
+        if (pull.integrity <= 0){ biteBreak(); }
       }
     }
 
@@ -1804,7 +2057,7 @@ function update(dt){
       var hand0 = ropeOrigin(), hd1 = bullHead(caught);
       burst((hand0.x + hd1.x) / 2, (hand0.y + hd1.y) / 2, 'rope', 1);
     }
-    if (pull.time <= 0) escapeBull();
+    if (phase === 'pull' && pull.time <= 0) escapeBull();
   } else if (phase === 'capture'){
     pull.close += (1 - pull.close) * Math.min(1, dt * 6);
     if (phaseT > 1.0) endTurn();
@@ -1842,7 +2095,17 @@ function syncPullHUD(){
   timerFill.style.transform = 'scaleX(' + Math.max(0, pull.time / pull.total).toFixed(3) + ')';
   var timeTxt = Math.max(0, pull.time).toFixed(1);
   if (timeTxt !== pull._timeTxt){ pull._timeTxt = timeTxt; pullTime.textContent = timeTxt; }
-  var urgent = pull.time < 1.2 && phase === 'pull';
+  var integ = Math.max(0, Math.min(100, pull.integrity));
+  ropeFill.style.transform = 'scaleX(' + (integ / 100).toFixed(3) + ')';
+  var integTxt = Math.round(integ) + '%';
+  if (integTxt !== pull._integTxt){
+    pull._integTxt = integTxt;
+    ropePct.textContent = integTxt;
+    ropeFill.style.background = integ > 55 ? 'linear-gradient(90deg,#3fae4a,#8ee63f)'
+      : integ > 28 ? 'linear-gradient(90deg,#e6a83f,#ffc93c)'
+      : 'linear-gradient(90deg,#c62828,#ff6b35)';
+  }
+  var urgent = pull.time < 1.2 && phase === 'pull' && pull.sleepT <= 0;
   if (urgent !== pull._urgent){
     pull._urgent = urgent;
     pullTime.classList.toggle('urgent', urgent);
@@ -2077,7 +2340,7 @@ function drawAim(){
   }
   if (!aiming || phase !== 'aim') return;
   var x = aimX, y = aimY, r = aimRadius();
-  var locked = aimReady, perfect = aimPerfect;
+  var locked = aimReady, perfect = aimPerfect && !aimTooBig, tooBig = locked && aimTooBig;
   var pulse = locked ? 1 + Math.sin(time * 14) * 0.025 : 1;
   var rr2 = r * pulse;
 
@@ -2097,7 +2360,8 @@ function drawAim(){
   ctx.beginPath(); ctx.moveTo(hand.x, hand.y - H * 0.06); ctx.lineTo(x, y); ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.fillStyle = perfect ? 'rgba(255,233,100,.30)'
+  ctx.fillStyle = tooBig ? 'rgba(255,60,40,.22)'
+                : perfect ? 'rgba(255,233,100,.30)'
                 : locked  ? 'rgba(255,201,60,.20)' : 'rgba(255,201,60,.10)';
   ctx.beginPath(); ctx.arc(x, y, rr2, 0, 6.29); ctx.fill();
 
@@ -2110,7 +2374,7 @@ function drawAim(){
   ctx.setLineDash([]);
 
   /* El radio de caza, girando como tu lazo. */
-  ctx.strokeStyle = perfect ? '#fff3b0' : (locked ? '#ffc93c' : 'rgba(255,243,214,.92)');
+  ctx.strokeStyle = tooBig ? '#ff5a4e' : perfect ? '#fff3b0' : (locked ? '#ffc93c' : 'rgba(255,243,214,.92)');
   ctx.lineWidth = locked ? 4.5 : 3.5;
   ctx.setLineDash([11, 7]);
   ctx.lineDashOffset = -time * (locked ? 48 : 26);
@@ -2134,7 +2398,7 @@ function drawAim(){
   ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 6.29); ctx.fill();
 
   if (locked){
-    var label = perfect ? '¡PERFECTO!' : '¡SUELTA!';
+    var label = tooBig ? '¡MUY GRANDE!' : perfect ? '¡PERFECTO!' : '¡SUELTA!';
     var fontPx = Math.max(12, W * 0.034);
     ctx.font = '800 ' + fontPx + 'px "Baloo 2", sans-serif';
     var twKey = label + '@' + Math.round(fontPx);
@@ -2142,9 +2406,9 @@ function drawAim(){
     var tw = drawAim._tw[twKey];
     if (!tw){ tw = ctx.measureText(label).width + 20; drawAim._tw[twKey] = tw; }
     var ly = Math.max(16, y - rr2 - 18);
-    ctx.fillStyle = '#c47f00';
+    ctx.fillStyle = tooBig ? '#9c130e' : '#c47f00';
     rr(x - tw / 2, ly - 12, tw, 24, 12); ctx.fill();
-    ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = tooBig ? '#ff8a7a' : '#ffc93c'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#fff3d6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(label, x, ly + 0.5);
   }
@@ -2202,9 +2466,10 @@ function drawBullSide(b){
     ctx.beginPath(); ctx.ellipse(w * 0.05, h * 0.05, w * 0.10, h * 0.13, -0.3, 0, 6.29); ctx.fill();
     ctx.globalAlpha = 1;
   }
-  if (b.value === 200){
-    ctx.strokeStyle = 'rgba(255,240,170,.9)'; ctx.lineWidth = 2.5;
+  if (coat.accent){
+    ctx.strokeStyle = coat.accent; ctx.globalAlpha = 0.85; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.ellipse(-w * 0.04, -h * 0.05, w * 0.46, h * 0.42, 0, 0, 6.29); ctx.stroke();
+    ctx.globalAlpha = 1;
   }
 
   legSide(w, h, -w * 0.36, coat.body, b.legPhase);
@@ -2323,9 +2588,10 @@ function drawBullFront(b){
     ctx.beginPath(); ctx.ellipse(w * 0.32, -w * 0.40, w * 0.09, w * 0.12, -0.3, 0, 6.29); ctx.fill();
     ctx.globalAlpha = b.alpha;
   }
-  if (b.value === 200){
-    ctx.strokeStyle = 'rgba(255,240,170,.9)'; ctx.lineWidth = 3;
+  if (coat.accent){
+    ctx.strokeStyle = coat.accent; ctx.globalAlpha = b.alpha * 0.85; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(0, -w * 0.46, w * 0.44, w * 0.42, 0, 0, 6.29); ctx.stroke();
+    ctx.globalAlpha = b.alpha;
   }
 
   /* Cabeza de frente, viéndote a los ojos. */
@@ -2383,12 +2649,20 @@ function drawBullFront(b){
     ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = Math.max(3, w * 0.016);
     ctx.beginPath(); ctx.arc(0, w * 0.30, w * 0.055, 0.2, Math.PI - 0.2); ctx.stroke();
   }
-  /* ojos furiosos */
+  /* ojos furiosos (o cerrados si está dormido) */
+  var sleeping = caughtState && pull.sleepT > 0;
   [-1, 1].forEach(function(side){
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.ellipse(side * w * 0.115, -w * 0.07, w * 0.042, w * 0.052, 0, 0, 6.29); ctx.fill();
-    ctx.fillStyle = (caughtState && (b.tier.str >= 5 || rage > 0.72)) ? '#c62828' : '#1c1208';
-    ctx.beginPath(); ctx.arc(side * w * 0.115, -w * 0.065, w * 0.023, 0, 6.29); ctx.fill();
+    if (sleeping){
+      ctx.strokeStyle = coat.dark; ctx.lineWidth = w * 0.022; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(side * w * 0.115, -w * 0.085, w * 0.040, Math.PI * 0.15, Math.PI * 0.85);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.ellipse(side * w * 0.115, -w * 0.07, w * 0.042, w * 0.052, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = (caughtState && (b.tier.str >= 5 || rage > 0.72)) ? '#c62828' : '#1c1208';
+      ctx.beginPath(); ctx.arc(side * w * 0.115, -w * 0.065, w * 0.023, 0, 6.29); ctx.fill();
+    }
     ctx.strokeStyle = coat.dark; ctx.lineWidth = w * 0.030; ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(side * w * 0.045, -w * (0.155 - rage * 0.045));
@@ -2398,16 +2672,32 @@ function drawBullFront(b){
   ctx.restore();
   ctx.restore();
 
-  if (b.state === 'caught') drawBadge(b, cx, groundY - w * 1.13, 1.05);
+  if (b.state === 'caught'){
+    drawBadge(b, cx, groundY - w * 1.13, 1.05);
+    if (pull.sleepT <= 0 && pull.biteTimer < 0.65){
+      /* ¡Va a morder! Aviso junto a la cabeza. */
+      var wx = cx + w * 0.36, wy = groundY - w * 0.92;
+      ctx.fillStyle = '#c62828';
+      ctx.beginPath(); ctx.arc(wx, wy, Math.max(13, w * 0.055), 0, 6.29); ctx.fill();
+      ctx.strokeStyle = '#fff3d6'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 ' + Math.round(Math.max(17, w * 0.075)) + 'px "Baloo 2", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('!', wx, wy + 1);
+    }
+  }
 }
 
 function drawBadge(b, x, y, scale){
   if (b.state === 'captured') return;
   var inZone = aiming && aimTargetBull === b;
+  var tooBig = b.tier.str > ropeMaxStr();
   var s = 0.72 + scale * 0.45;
   var pulse = inZone ? 1 + Math.sin(time * 14) * 0.10 : 1;
-  var bw = 54 * s * pulse, bh = 40 * s * pulse;
-  var tier = b.value >= 200 ? ['#ffe964', '#c47f00', '#5c3a00'] :
+  var bw = 62 * s * pulse, bh = 40 * s * pulse;
+  var tier = b.value >= 450 ? ['#e8fbff', '#6fb6c9', '#14505e'] :
+             b.value >= 260 ? ['#b8f2cd', '#17634c', '#0d3d2c'] :
+             b.value >= 200 ? ['#ffe964', '#c47f00', '#5c3a00'] :
              b.value >= 80  ? ['#ff5a4e', '#9c130e', '#ffffff'] :
              b.value >= 40  ? ['#ffb52e', '#b35c00', '#4a2400'] :
                               ['#fff3d6', '#a06a2c', '#5a3418'];
@@ -2417,19 +2707,21 @@ function drawBadge(b, x, y, scale){
   rr(-bw / 2, -bh / 2 + 3, bw, bh, bh / 2); ctx.fill();
   ctx.fillStyle = tier[0];
   rr(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill();
-  ctx.strokeStyle = tier[1]; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.strokeStyle = (inZone && tooBig) ? '#ff3b30' : tier[1];
+  ctx.lineWidth = (inZone && tooBig) ? 3.5 : 2.5; ctx.stroke();
   ctx.fillStyle = tier[0];
   ctx.beginPath(); ctx.moveTo(-6, bh / 2 - 2); ctx.lineTo(6, bh / 2 - 2); ctx.lineTo(0, bh / 2 + 8 * s); ctx.closePath(); ctx.fill();
   ctx.fillStyle = tier[2];
-  ctx.font = '800 ' + Math.round(19 * s * pulse) + 'px "Baloo 2", sans-serif';
+  ctx.font = '800 ' + Math.round(18 * s * pulse) + 'px "Baloo 2", sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(String(b.value), 0, -6 * s * pulse);
-  var segW = 5.4 * s * pulse, segH = 6 * s * pulse, gap = 1.6 * s * pulse;
-  var totalW = segW * 7 + gap * 6, sx0 = -totalW / 2, sy0 = bh / 2 - segH - 4.5 * s * pulse;
-  var barColors = ['#3fae4a','#66bb3f','#a4c639','#e6a83f','#e67e22','#e65100','#c62828'];
-  for (var si = 0; si < 7; si++){
+  ctx.fillText('$' + b.value, 0, -6 * s * pulse);
+  var segH = 6 * s * pulse, gap = 1.2 * s * pulse;
+  var segW = (bw - 12 * s * pulse - gap * (MAX_STR - 1)) / MAX_STR;
+  var totalW = segW * MAX_STR + gap * (MAX_STR - 1), sx0 = -totalW / 2, sy0 = bh / 2 - segH - 4.5 * s * pulse;
+  var barColors = ['#3fae4a','#55b843','#74c03c','#97c639','#c2c93a','#e6a83f','#e67e22','#e65c00','#e65100','#d63a1e','#c62828','#8e1414'];
+  for (var si = 0; si < MAX_STR; si++){
     ctx.fillStyle = si < b.tier.str ? barColors[si] : 'rgba(90,52,24,.28)';
-    rr(sx0 + si * (segW + gap), sy0, segW, segH, 1.6 * s); ctx.fill();
+    rr(sx0 + si * (segW + gap), sy0, segW, segH, 1.4 * s); ctx.fill();
   }
   ctx.restore();
 }
@@ -2468,7 +2760,7 @@ function drawRope(){
     ctx.fill();
 
     /* cuerda tras el aro */
-    ctx.strokeStyle = '#e3c288'; ctx.lineWidth = 3.5;
+    ctx.strokeStyle = ropeColor(); ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(from.x, from.y);
     for (var i = 1; i <= 12; i++){
       var p = loopAt(e * i / 12);
@@ -2493,7 +2785,7 @@ function drawRope(){
 
     ctx.save(); ctx.translate(end.x, end.y);
     ctx.rotate(Math.sin(spinAngle) * 0.3 * (1 - e));
-    ctx.strokeStyle = pendingPerfect ? '#ffd964' : '#e3c288';
+    ctx.strokeStyle = pendingPerfect ? '#ffd964' : ropeColor();
     ctx.lineWidth = 4.5 - e * 1.3;
     ctx.beginPath(); ctx.ellipse(0, 0, loopR, loopRy, 0, 0, 6.29); ctx.stroke();
     ctx.strokeStyle = 'rgba(120,80,36,.55)'; ctx.lineWidth = 1.6;
@@ -2506,7 +2798,7 @@ function drawRope(){
     var retract = smooth(Math.max(0, (mt - 0.5) / 0.5));
     var endM = lerpPt(ropeTo, hand, retract);
     var rM = Math.max(7, throwLoopR * (1 - mt * 0.45) * (1 - retract * 0.75));
-    ctx.strokeStyle = '#e3c288'; ctx.lineWidth = 3.5;
+    ctx.strokeStyle = ropeColor(); ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(hand.x, hand.y);
     for (var j = 1; j <= 12; j++){
       var q = ropePoint(hand, endM, j / 12, 34 * mt * (1 - retract));
@@ -2518,6 +2810,21 @@ function drawRope(){
     ctx.ellipse(0, 0, rM, rM * (0.34 - mt * 0.14 + retract * 0.3), 0.15, 0, 6.29);
     ctx.stroke();
     ctx.restore();
+  } else if (phase === 'snap'){
+    /* El pedazo roto cuelga de tu mano, deshilachado. */
+    var handS = rightHand();
+    var droop = Math.min(1, phaseT / 0.5);
+    var endS = { x: handS.x - W * 0.10, y: handS.y - H * 0.10 + droop * H * 0.13 };
+    ctx.strokeStyle = ropeColor(); ctx.lineWidth = 4 * ropeStyle().width;
+    ctx.beginPath(); ctx.moveTo(handS.x, handS.y);
+    ctx.quadraticCurveTo(handS.x - W * 0.05, handS.y - H * 0.09, endS.x, endS.y);
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    for (var fr = -1; fr <= 1; fr++){
+      ctx.beginPath(); ctx.moveTo(endS.x, endS.y);
+      ctx.lineTo(endS.x + fr * 7 - 4, endS.y + 9 + Math.abs(fr) * 3);
+      ctx.stroke();
+    }
   } else if ((phase === 'pull' || phase === 'capture') && caught){
     var hand2 = ropeOrigin();
     var hd = bullHead(caught);
@@ -2533,8 +2840,8 @@ function drawRope(){
       ctx.lineTo(q0.x, q0.y + 3);
     }
     ctx.stroke();
-    ctx.strokeStyle = rage > 0.75 ? '#f2dcab' : '#e3c288';
-    ctx.lineWidth = 4.8 - rage * 1.1;
+    ctx.strokeStyle = (rage > 0.75 && pull.integrity < 45) ? '#ff9a7a' : ropeColor();
+    ctx.lineWidth = (4.8 - rage * 1.1) * ropeStyle().width;
     ctx.beginPath(); ctx.moveTo(hand2.x, hand2.y);
     for (var k = 1; k <= 12; k++){
       var q2 = ropePoint(hand2, hd, k / 12, sag);
@@ -2554,12 +2861,12 @@ function drawRope(){
     ctx.setLineDash([]);
     /* aro apretado en la cabeza, con su nudo */
     ctx.save(); ctx.translate(hd.x, hd.y + caught.drawW * 0.10);
-    ctx.strokeStyle = '#e3c288'; ctx.lineWidth = 5;
+    ctx.strokeStyle = ropeColor(); ctx.lineWidth = 5;
     ctx.beginPath();
     ctx.ellipse(0, 0, caught.drawW * (0.205 - rage * 0.018),
                 caught.drawW * (0.165 - rage * 0.014), 0, 0, 6.29);
     ctx.stroke();
-    ctx.fillStyle = '#c9a45e';
+    ctx.fillStyle = ropeDark();
     ctx.beginPath();
     ctx.arc(caught.drawW * 0.10, -caught.drawW * 0.145, Math.max(3.5, caught.drawW * 0.022), 0, 6.29);
     ctx.fill();
@@ -2634,8 +2941,8 @@ function drawForeground(){
 
   if (pulling){
     /* La cuerda entre tus dos manos, tensa con cada picada. */
-    ctx.strokeStyle = '#e3c288'; ctx.lineCap = 'round';
-    ctx.lineWidth = 5 - rageOf() * 1.2;
+    ctx.strokeStyle = ropeColor(); ctx.lineCap = 'round';
+    ctx.lineWidth = (5 - rageOf() * 1.2) * ropeStyle().width;
     ctx.beginPath();
     ctx.moveTo(lh.x, lh.y);
     ctx.quadraticCurveTo(W * 0.50, Math.max(lh.y, rh.y) + 8 + tug * 7, rh.x, rh.y);
@@ -2644,7 +2951,7 @@ function drawForeground(){
 
   if (!pulling){
     /* Rollo de cuerda en tu mano izquierda. */
-    ctx.strokeStyle = '#d9b878'; ctx.lineCap = 'round';
+    ctx.strokeStyle = ropeColor(); ctx.lineCap = 'round';
     for (var i = 0; i < 3; i++){
       ctx.lineWidth = 4.5;
       ctx.beginPath();
@@ -2661,7 +2968,7 @@ function drawForeground(){
     var loopRy = Math.abs(loopRx * (0.34 + 0.10 * Math.sin(spinAngle)));
     ctx.strokeStyle = 'rgba(90,55,20,.4)'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.ellipse(loopCx, loopCy + 3, loopRx, loopRy, Math.sin(spinAngle) * 0.22, 0, 6.29); ctx.stroke();
-    ctx.strokeStyle = aimReady ? '#ffd964' : (aiming ? '#f0d49a' : '#e3c288'); ctx.lineWidth = 4.5;
+    ctx.strokeStyle = aimReady ? '#ffd964' : (aiming ? '#f0d49a' : ropeColor()); ctx.lineWidth = 4.5;
     ctx.beginPath(); ctx.ellipse(loopCx, loopCy, loopRx, loopRy, Math.sin(spinAngle) * 0.22, 0, 6.29); ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(rh.x, rh.y - 6);
@@ -2860,6 +3167,7 @@ function frame(now){
   }
   if (steps === 7) accumulator = 0;   /* sin espiral de atraso */
   syncPullHUD();
+  updateSniperBtn();
   draw();
   requestAnimationFrame(frame);
 }
@@ -2940,6 +3248,11 @@ document.addEventListener('keydown', function(e){
     }
     return;
   }
+  if ((e.key === 'f' || e.key === 'F') && phase === 'pull'){
+    e.preventDefault();
+    if (!e.repeat) shootSniper();
+    return;
+  }
   var arrow = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1],
                 a:[-1,0], d:[1,0], w:[0,-1], s:[0,1],
                 A:[-1,0], D:[1,0], W:[0,-1], S:[0,1] }[e.key];
@@ -2989,7 +3302,8 @@ var playBtn = document.getElementById('playBtn');
 var bestLine = document.getElementById('bestLine');
 
 function refreshBestLine(){
-  bestLine.textContent = bestScore > 0 ? '★ Récord: ' + bestScore + ' puntos' : '';
+  bestLine.textContent = 'Tu dinero: ' + fmtMoney(money) + ' · Cuerda nv ' + (ropeLevel + 1) +
+    (bestScore > 0 ? ' · Récord: ' + fmtMoney(bestScore) + ' en una partida' : '');
 }
 var menuBtnEl = document.getElementById('menuBtn');
 var DOOR_MS = reduced ? 60 : 920;
@@ -3048,7 +3362,7 @@ howBtn.addEventListener('click', function(){
 var diffBtns = document.querySelectorAll('.diff-btn');
 var diffDesc = document.getElementById('diffDesc');
 var DIFF_DESCS = {
-  facil: 'Toros más lentos y el jalón perdona más.',
+  facil: 'Toros más lentos, círculo grande y jalón suave.',
   normal: 'El rodeo como debe ser.',
   dificil: 'Toros rápidos, círculo chico y jalón bravo.'
 };
@@ -3075,6 +3389,92 @@ function toggleSound(){
 }
 menuSoundBtn.addEventListener('click', toggleSound);
 
+/* ---------------- Actualización desde el juego ----------------
+   Revisa los releases del repo y, si hay versión nueva, la descarga
+   aquí mismo con barra de progreso, sin salir del juego. */
+var GAME_VERSION = '2.0.0';
+var UPDATE_API = 'https://api.github.com/repos/teamsharkd89-commits/Maquinita-Torito/releases/latest';
+var updateInfo = null, updateBusy = false;
+var updateBtn = document.getElementById('updateBtn');
+var updateStatus = document.getElementById('updateStatus');
+var updateBar = document.getElementById('updateBar');
+var updateFill = document.getElementById('updateFill');
+function versionNewer(a, b){
+  var pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+  for (var i = 0; i < 3; i++){
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
+  }
+  return false;
+}
+function checkUpdate(manual){
+  if (updateBusy) return;
+  if (updateInfo){ downloadUpdate(); return; }
+  updateBusy = true;
+  if (manual){ updateBtn.disabled = true; updateStatus.textContent = 'Buscando actualización…'; }
+  fetch(UPDATE_API, { headers: { 'Accept': 'application/vnd.github+json' } })
+    .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function(rel){
+      var tag = String(rel.tag_name || '').replace(/^v/i, '');
+      var apk = null;
+      (rel.assets || []).forEach(function(a){
+        if (/\.apk$/i.test(a.name || '')) apk = a.browser_download_url;
+      });
+      if (tag && versionNewer(tag, GAME_VERSION) && apk){
+        updateInfo = { version: tag, apkUrl: apk };
+        updateBtn.textContent = 'DESCARGAR v' + tag;
+        updateStatus.textContent = '¡Nueva versión ' + tag + ' disponible! Se descarga sin salir del juego.';
+        live.textContent = 'Hay una actualización disponible: versión ' + tag + '.';
+      } else if (manual){
+        updateStatus.textContent = 'Ya tienes la última versión (v' + GAME_VERSION + ').';
+      }
+    })
+    .catch(function(){
+      if (manual) updateStatus.textContent = 'No se pudo revisar: checa tu internet e inténtalo otra vez.';
+    })
+    .then(function(){ updateBusy = false; updateBtn.disabled = false; });
+}
+function downloadUpdate(){
+  if (!updateInfo || updateBusy) return;
+  updateBusy = true;
+  updateBtn.disabled = true;
+  updateBar.classList.add('show');
+  updateFill.style.transform = 'scaleX(0)';
+  updateStatus.textContent = 'Descargando v' + updateInfo.version + '… no cierres el juego.';
+  var url = updateInfo.apkUrl;
+  fetch(url).then(function(resp){
+    if (!resp.ok || !resp.body) throw new Error('sin descarga directa');
+    var total = Number(resp.headers.get('content-length')) || 0;
+    var reader = resp.body.getReader(), chunks = [], got = 0;
+    function pump(){
+      return reader.read().then(function(res){
+        if (res.done) return;
+        chunks.push(res.value); got += res.value.length;
+        if (total) updateFill.style.transform = 'scaleX(' + Math.min(1, got / total).toFixed(3) + ')';
+        return pump();
+      });
+    }
+    return pump().then(function(){
+      var blob = new Blob(chunks, { type: 'application/vnd.android.package-archive' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Toro-Mania-v' + updateInfo.version + '.apk';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      updateFill.style.transform = 'scaleX(1)';
+      updateStatus.textContent = 'Descargada. Ábrela para instalar: tu dinero y tu granja se quedan.';
+    });
+  }).catch(function(){
+    /* Si la descarga directa no se puede, se abre el enlace del APK. */
+    updateStatus.textContent = 'Abriendo la descarga de la v' + updateInfo.version + '…';
+    window.open(url, '_blank');
+  }).then(function(){
+    updateBusy = false;
+    updateBtn.disabled = false;
+    updateBtn.textContent = 'DESCARGAR v' + updateInfo.version;
+  });
+}
+updateBtn.addEventListener('click', function(){ checkUpdate(true); });
+
 /* ---------------- Granja y tienda ---------------- */
 /* Un solo toro por tipo, ordenados por puntaje. El dibujo usa el
    mismo pelaje que el toro del corral para reconocerlo al instante. */
@@ -3087,7 +3487,7 @@ function bullCardSVG(value){
     : '';
   var ring = value >= 80
     ? '<circle cx="137" cy="72" r="7" fill="none" stroke="#ffc93c" stroke-width="3.5"/>' : '';
-  var goldEdge = value === 200 ? ' stroke="#fff0a8" stroke-width="3"' : '';
+  var goldEdge = coat.accent ? ' stroke="' + coat.accent + '" stroke-width="3"' : '';
   return '<svg viewBox="0 0 160 108" aria-hidden="true">' +
     '<ellipse cx="76" cy="98" rx="52" ry="6" fill="rgba(90,50,20,.28)"/>' +
     '<path d="M30 50 Q16 66 22 86" fill="none" stroke="' + coat.dark + '" stroke-width="5" stroke-linecap="round"/>' +
@@ -3117,8 +3517,8 @@ function renderFarm(){
       (n > 1 ? '<span class="bull-count">×' + n + '</span>' : '') +
       bullCardSVG(v) +
       '<div class="bull-name">' + tier.type + '</div>' +
-      '<div><span class="bull-pts">' + v + ' pts</span></div>' +
-      '<div class="bull-state">' + (n ? 'FUERZA ' + tier.str + '/7 · EN TU GRANJA' : 'SIN CAPTURAR') + '</div>' +
+      '<div><span class="bull-pts">' + fmtMoney(v) + '</span></div>' +
+      '<div class="bull-state">' + (n ? 'FUERZA ' + tier.str + '/12 · EN TU GRANJA' : 'SIN CAPTURAR') + '</div>' +
       '</div>';
   }
   barnGrid.innerHTML = html;
@@ -3126,34 +3526,113 @@ function renderFarm(){
     ? 'Todavía no capturas ningún toro. <b>¡A lazar!</b>'
     : 'Tipos coleccionados: <b>' + types + ' de ' + VALUES.length + '</b> · Toros capturados: <b>' + total + '</b>';
 }
-function openSheet(which){
-  if (phase === 'loading' || phase === 'menu' || entering || closingMenu || sheetOpen) return;
+function renderShop(){
+  document.getElementById('shopMoney').textContent = fmtMoney(money);
+  var cur = ropeStyle(), next = ROPE_LEVELS[ropeLevel + 1] || null;
+  var html = '';
+  html += '<div class="shop-card"><h3>CUERDA · NIVEL ' + (ropeLevel + 1) + '/' + ROPE_LEVELS.length + '</h3>' +
+    '<div class="rope-swatch" style="border-top:' + Math.round(5 * cur.width) + 'px solid ' + cur.color +
+      '; box-shadow:0 2px 0 ' + cur.dark + '"></div>' +
+    '<p class="shop-desc">Tu cuerda: <b>' + cur.name + '</b>. Aguanta toros de fuerza hasta <b>' +
+      cur.maxStr + '/12</b>. Si lazas uno más grande, se rompe; y ojo, muerden.</p>' +
+    '<span class="shop-now">AHORA: ' + cur.name.toUpperCase() + '</span>';
+  if (next){
+    html += '<div class="rope-swatch" style="border-top:' + Math.round(5 * next.width) + 'px solid ' + next.color +
+      '; box-shadow:0 2px 0 ' + next.dark + '"></div>' +
+      '<p class="shop-desc">Siguiente: <b>' + next.name + '</b>, aguanta fuerza <b>' + next.maxStr + '/12</b>.</p>' +
+      '<div class="buy-row"><button class="buy-btn" type="button" data-buy="rope"' +
+      (money < next.price ? ' disabled' : '') + '>MEJORAR CUERDA<small>' + fmtMoney(next.price) +
+      (money < next.price ? ' · te faltan ' + fmtMoney(next.price - money) : '') + '</small></button></div>';
+  } else {
+    html += '<p class="shop-desc"><b>¡Cuerda al máximo!</b> Ningún toro te la rompe de un jalón.</p>';
+  }
+  html += '</div>';
+
+  html += '<div class="shop-card"><h3>SNIPER DORMILÓN</h3>' +
+    '<p class="shop-desc">Un disparo duerme al toro lazado: dormido <b>no jala, no muerde</b> y el reloj se detiene. ' +
+    'Duerme de <b>' + sleepDuration(1).toFixed(0) + ' s</b> (toros chicos) a <b>' +
+    sleepDuration(12).toFixed(1) + ' s</b> (los gigantes).</p>';
+  if (!hasSniper){
+    html += '<div class="buy-row"><button class="buy-btn" type="button" data-buy="sniper"' +
+      (money < SNIPER_PRICE ? ' disabled' : '') + '>COMPRAR SNIPER<small>' + fmtMoney(SNIPER_PRICE) +
+      (money < SNIPER_PRICE ? ' · te faltan ' + fmtMoney(SNIPER_PRICE - money) : ' · incluye 3 balas') +
+      '</small></button></div>';
+  } else {
+    html += '<span class="shop-now">BALAS: ' + bullets + '</span>' +
+      '<div class="buy-row">' +
+      '<button class="buy-btn" type="button" data-buy="bullet1"' + (money < BULLET_PRICE ? ' disabled' : '') +
+        '>+1 BALA<small>' + fmtMoney(BULLET_PRICE) + '</small></button>' +
+      '<button class="buy-btn" type="button" data-buy="bullet5"' + (money < BULLET_PACK_PRICE ? ' disabled' : '') +
+        '>+' + BULLET_PACK + ' BALAS<small>' + fmtMoney(BULLET_PACK_PRICE) + ' · ahorras ' +
+        fmtMoney(BULLET_PRICE * BULLET_PACK - BULLET_PACK_PRICE) + '</small></button></div>';
+  }
+  html += '</div>';
+  document.getElementById('shopItems').innerHTML = html;
+}
+function buyItem(kind){
+  var next = ROPE_LEVELS[ropeLevel + 1] || null;
+  if (kind === 'rope' && next && money >= next.price){
+    money -= next.price; ropeLevel++;
+    live.textContent = '¡Cuerda mejorada! Ahora es ' + ropeStyle().name +
+      ' y aguanta fuerza ' + ropeMaxStr() + ' de 12.';
+  } else if (kind === 'sniper' && !hasSniper && money >= SNIPER_PRICE){
+    money -= SNIPER_PRICE; hasSniper = true; bullets += 3;
+    live.textContent = '¡Sniper dormilón comprado con 3 balas! Úsalo con el botón DORMIR mientras jalas.';
+  } else if (kind === 'bullet1' && hasSniper && money >= BULLET_PRICE){
+    money -= BULLET_PRICE; bullets += 1;
+    live.textContent = 'Bala comprada. Tienes ' + bullets + '.';
+  } else if (kind === 'bullet5' && hasSniper && money >= BULLET_PACK_PRICE){
+    money -= BULLET_PACK_PRICE; bullets += BULLET_PACK;
+    live.textContent = BULLET_PACK + ' balas compradas. Tienes ' + bullets + '.';
+  } else {
+    return;
+  }
+  moneyShown = money; updateMoneyHUD();
+  audio(); sfx.buy(); buzz(35);
+  renderShop();
+  updateSniperBtn._label = null; updateSniperBtn();
+  refreshBestLine();
+}
+document.getElementById('shopItems').addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('[data-buy]') : null;
+  if (btn && !btn.disabled) buyItem(btn.getAttribute('data-buy'));
+});
+var sheetOpener = null;
+function openSheet(which, opener){
+  if (phase === 'loading' || entering || closingMenu || sheetOpen) return;
+  if (which === 'farm' && phase === 'menu') return;
   cancelAim();
   sheetOpen = which;
+  sheetOpener = opener || (which === 'farm' ? farmBtn : shopBtn);
   if (which === 'farm'){
     renderFarm();
     farmSheet.classList.add('show');
     live.textContent = 'La granja: ' + collectionTypes() + ' de ' + VALUES.length + ' tipos de toro coleccionados.';
     document.getElementById('farmClose').focus({ preventScroll: true });
   } else {
+    renderShop();
     shopSheet.classList.add('show');
-    live.textContent = 'La tienda abre próximamente.';
+    live.textContent = 'La tienda. Tu dinero: ' + fmtMoney(money) +
+      '. Cuerda nivel ' + (ropeLevel + 1) + (hasSniper ? ', balas: ' + bullets + '.' : ', sin sniper todavía.');
     document.getElementById('shopClose').focus({ preventScroll: true });
   }
   audio(); sfx.mash(0.5);
 }
 function closeSheet(){
   if (!sheetOpen) return;
-  var was = sheetOpen;
   sheetOpen = null;
   farmSheet.classList.remove('show');
   shopSheet.classList.remove('show');
   accumulator = 0; last = performance.now();
-  live.textContent = 'De vuelta en el corral.';
-  (was === 'farm' ? farmBtn : shopBtn).focus({ preventScroll: true });
+  live.textContent = phase === 'menu' ? 'Menú principal.' : 'De vuelta en el corral.';
+  if (sheetOpener) sheetOpener.focus({ preventScroll: true });
+  sheetOpener = null;
 }
-farmBtn.addEventListener('click', function(){ openSheet('farm'); });
-shopBtn.addEventListener('click', function(){ openSheet('shop'); });
+farmBtn.addEventListener('click', function(){ openSheet('farm', farmBtn); });
+shopBtn.addEventListener('click', function(){ openSheet('shop', shopBtn); });
+document.getElementById('menuShopBtn').addEventListener('click', function(){ openSheet('shop', this); });
+document.getElementById('overShopBtn').addEventListener('click', function(){ openSheet('shop', this); });
+sniperBtn.addEventListener('click', shootSniper);
 document.getElementById('farmClose').addEventListener('click', closeSheet);
 document.getElementById('farmBack').addEventListener('click', closeSheet);
 document.getElementById('shopClose').addEventListener('click', closeSheet);
@@ -3309,7 +3788,7 @@ function warmEffects(){
     particles.push({ x: W / 2, y: H / 2, vx: 0, vy: 0, t: 0, life: 0.45,
                      kind: 'ring', size: 40, rot: 0 });
     popup(W / 2, H * 0.3, '¡PERFECTO!', '#ffe964', 40);
-    popup(W / 2, H * 0.45, '+200', '#ffc93c', 46);
+    popup(W / 2, H * 0.45, '+$200', '#ffc93c', 46);
     warmDraw(function(){
       for (var r = 0; r < 3; r++){
         drawBackground();
@@ -3319,7 +3798,7 @@ function warmEffects(){
         ctx.font = '32px "Rye", serif'; ctx.fillStyle = '#fff';
         ctx.fillText('MANTÉN ¡SUELTA! ¡JALA! 0123456789', W / 2, H * 0.2);
         ctx.font = '800 20px "Baloo 2", sans-serif';
-        ctx.fillText('PUNTOS NIVEL LAZOS APUNTA', W / 2, H * 0.65);
+        ctx.fillText('DINERO NIVEL LAZOS APUNTA', W / 2, H * 0.65);
       }
     });
   } finally {
@@ -3397,6 +3876,7 @@ function finishLoad(){
   setTimeout(function(){
     loadingScreen.classList.add('hidden');
     playBtn.focus({ preventScroll: true });
+    checkUpdate(false);   /* aviso silencioso si hay versión nueva */
   }, 90);
 }
 function loadTick(now){
@@ -3433,6 +3913,5 @@ requestAnimationFrame(loadTick);
 boot();
 })();
 </script>
-<script src="updater.js"></script>
 </body>
 </html>
