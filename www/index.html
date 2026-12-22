@@ -137,11 +137,11 @@
     border:2px solid #a06a2c; box-shadow:inset 0 2px 6px rgba(0,0,0,.8);
   }
   #pullFill{
-    height:100%; width:0%; border-radius:999px;
+    height:100%; width:100%; border-radius:999px;
+    transform:scaleX(0); transform-origin:left center;
     background:repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 10px, transparent 10px 20px),
                linear-gradient(90deg,#3fae4a,#8ee63f 55%,var(--gold));
     box-shadow:0 0 12px rgba(255,190,60,.55), inset 0 2px 3px rgba(255,255,255,.5);
-    transition:width .05s linear;
   }
   /* Marcas cada 10% y zona roja: ahí el toro pelea más fuerte. */
   .pulltrack::after{
@@ -157,7 +157,7 @@
   #pullTime.urgent{ color:#ff6b5e; animation:blink .3s steps(2) infinite; }
   @keyframes blink{ 50%{ opacity:.35; } }
   .timerbar{ height:6px; margin:5px 96px 0 96px; background:rgba(0,0,0,.45); border-radius:99px; overflow:hidden; }
-  #timerFill{ height:100%; width:100%; background:linear-gradient(90deg,#ff8a3c,#ff3b30); border-radius:99px; }
+  #timerFill{ height:100%; width:100%; transform:scaleX(1); transform-origin:left center; background:linear-gradient(90deg,#ff8a3c,#ff3b30); border-radius:99px; }
   .pullwrap.idle .timerbar{ visibility:hidden; }
   .pullwrap.idle #pullTime{ visibility:hidden; }
 
@@ -230,8 +230,10 @@
   .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
   /* ---------- Loading screen & main menu ---------- */
+  /* Pantallas completas, fuera de la maquinita: primero cargas,
+     luego llegas a la puerta del corral y al jugar entras. */
   .scrn{
-    position:absolute; inset:0; z-index:20;
+    position:fixed; inset:0; z-index:40;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     text-align:center;
@@ -239,11 +241,17 @@
   }
   .scrn.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
   #loadingScreen{
-    z-index:30;
+    z-index:50;
     background:
       radial-gradient(120% 70% at 50% 0%, rgba(255,170,60,.30), transparent 60%),
       repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 90px),
       linear-gradient(180deg, var(--wood-light), var(--wood) 30%, var(--wood-dark));
+    transition:transform .5s cubic-bezier(.72,0,.24,1), visibility .5s;
+  }
+  /* Al terminar, la carga se levanta como telón y revela el menú. */
+  #loadingScreen.hidden{
+    opacity:1; transform:translateY(-101%);
+    visibility:hidden; pointer-events:none;
   }
   .load-bulbs{ width:min(420px, 92%); }
   .load-title{
@@ -271,40 +279,172 @@
     border:2px solid #a06a2c; box-shadow:inset 0 2px 6px rgba(0,0,0,.8);
   }
   #loadFill{
-    height:100%; width:0%; border-radius:999px;
+    height:100%; width:100%; border-radius:999px;
+    transform:scaleX(0); transform-origin:left center;
     background:repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 10px, transparent 10px 20px),
                linear-gradient(90deg,#ff8a3c,var(--gold));
   }
   #loadPct{ margin-top:8px; font-size:22px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; text-shadow:0 2px 0 rgba(0,0,0,.5); }
   #loadStatus{ margin:2px 0 0; font-size:15px; font-weight:700; color:var(--gold-soft); min-height:22px; }
+  /* Cada paso se marca solo cuando de verdad terminó de cargar. */
+  .load-steps{
+    list-style:none; margin:16px 0 0; padding:0;
+    display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-width:440px;
+  }
+  .load-steps li{
+    font-size:12.5px; font-weight:800; letter-spacing:.4px;
+    color:rgba(255,243,214,.5);
+    border:2px solid rgba(160,106,44,.5); border-radius:999px;
+    padding:4px 11px; background:rgba(0,0,0,.28);
+    transition:color .25s, background .25s, border-color .25s, box-shadow .25s;
+  }
+  .load-steps li.active{
+    color:#fff; border-color:var(--gold);
+    box-shadow:0 0 12px rgba(255,190,60,.55);
+  }
+  .load-steps li.done{
+    color:#4a2400; border-color:#e8a812;
+    background:linear-gradient(180deg,#ffe29a,var(--gold) 60%,#e8a812);
+  }
+  .load-steps li.done::before{ content:"✓ "; }
 
+  /* Menú = puerta del corral. Todavía no estás en el juego:
+     cielo al atardecer arriba, dos puertas de madera cerradas y
+     el letrero colgando. Al jugar, las puertas se abren. */
   #mainMenu{
-    background:linear-gradient(180deg, rgba(42,18,6,.38), rgba(30,12,4,.66) 52%, rgba(20,8,2,.86));
-    transition:none;
+    --sky-h:max(104px, 19dvh);
+    display:block; padding:0; overflow:hidden;
+    background:#2a1608; perspective:1100px;
+    transition:opacity .35s ease, visibility .35s;
+  }
+  .menu-sky{
+    position:absolute; top:0; left:0; right:0; height:var(--sky-h);
+    background:linear-gradient(180deg,#7ec8e3,#ffd98a 58%,#ff9e5e);
+    overflow:hidden;
+    transition:opacity .45s ease .30s;
+  }
+  .menu-sun{
+    position:absolute; right:12%; top:16%;
+    width:54px; height:54px; border-radius:50%;
+    background:#fff3b0;
+    box-shadow:0 0 34px 18px rgba(255,220,130,.75);
+  }
+  .menu-cloud{
+    position:absolute; left:0; width:96px; height:24px; border-radius:999px;
+    background:rgba(255,250,240,.82);
+    animation:cloudDrift 46s linear infinite;
+  }
+  .menu-cloud::before,.menu-cloud::after{
+    content:""; position:absolute; border-radius:50%; background:inherit;
+  }
+  .menu-cloud::before{ width:42px; height:42px; left:14px; top:-20px; }
+  .menu-cloud::after{ width:32px; height:32px; right:12px; top:-14px; }
+  .menu-cloud.c1{ top:24%; animation-delay:-14s; }
+  .menu-cloud.c2{ top:52%; transform:scale(.7); animation-duration:62s; animation-delay:-40s; }
+  @keyframes cloudDrift{ from{ margin-left:-150px; } to{ margin-left:calc(100vw + 60px); } }
+  .menu-mesa{
+    position:absolute; bottom:0; height:52%; width:46%;
+    background:#9c4f33;
+    clip-path:polygon(0 100%,16% 14%,84% 14%,100% 100%);
+  }
+  .menu-mesa.left{ left:-6%; background:#b0613f; }
+  .menu-mesa.right{ right:-8%; width:54%; }
+  .gate-beam{
+    position:absolute; left:-2%; right:-2%;
+    top:calc(var(--sky-h) - 16px); height:34px; z-index:3;
+    background:linear-gradient(180deg,#6b3f1a,#4a2a10 55%,#33200e);
+    border-top:3px solid rgba(255,220,150,.35);
+    border-bottom:4px solid rgba(0,0,0,.5);
+    box-shadow:0 8px 18px rgba(0,0,0,.45);
+    padding:9px 12px 0;
+    transition:transform .5s ease .22s, opacity .45s ease .22s;
+  }
+  .door{
+    position:absolute; top:calc(var(--sky-h) - 2px); bottom:0; width:50.4%; z-index:1;
+    overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(255,220,150,.15), transparent 20%, rgba(0,0,0,.30) 92%),
+      repeating-linear-gradient(90deg,#7a4a22 0 54px,#5a3418 54px 58px,#8a5527 58px 112px,#3c2110 112px 116px);
+    box-shadow:inset 0 0 60px rgba(0,0,0,.45);
+    transition:transform .85s cubic-bezier(.72,0,.24,1) .16s, filter .85s ease .16s;
+    will-change:transform;
+  }
+  .door.left{ left:0; transform-origin:left center; border-right:5px solid #2a1608; }
+  .door.right{ right:0; transform-origin:right center; border-left:5px solid #2a1608; }
+  /* Travesaños horizontales de la puerta. */
+  .door::before{
+    content:""; position:absolute; left:0; right:0; top:0; bottom:0;
+    background:
+      linear-gradient(180deg,#5a3418,#3c2110) left 0 top 13% / 100% 44px no-repeat,
+      linear-gradient(180deg,#5a3418,#3c2110) left 0 bottom 12% / 100% 44px no-repeat;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);
+    opacity:.96;
+  }
+  /* Travesaño diagonal. */
+  .door::after{
+    content:""; position:absolute; left:-22%; width:144%; height:42px; top:47%;
+    background:linear-gradient(180deg,#6b3f1a,#452a14);
+    border-top:2px solid rgba(255,220,150,.28);
+    border-bottom:3px solid rgba(0,0,0,.45);
+  }
+  .door.left::after{ transform:rotate(24deg); }
+  .door.right::after{ transform:rotate(-24deg); }
+  .door .ring{
+    position:absolute; top:64%; width:44px; height:44px; border-radius:50%;
+    border:7px solid #2b2b31;
+    box-shadow:0 4px 8px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,255,255,.35);
+    z-index:2;
+  }
+  .door.left .ring{ right:20px; }
+  .door.right .ring{ left:20px; }
+  /* Entrar: el letrero se va, la viga sube y las puertas se abren. */
+  #mainMenu.entering{ pointer-events:none; }
+  #mainMenu.entering .door.left{ transform:rotateY(-82deg); filter:brightness(.7); }
+  #mainMenu.entering .door.right{ transform:rotateY(82deg); filter:brightness(.7); }
+  #mainMenu.entering .menu-sky{ opacity:0; }
+  #mainMenu.entering .gate-beam{ transform:translateY(-130%); opacity:0; }
+  #mainMenu.hidden .door, #mainMenu.hidden .gate-beam,
+  #mainMenu.hidden .menu-sky, #mainMenu.hidden .menu-sign{ transition:none; }
+
+  .menu-content{
+    position:relative; z-index:5; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    padding:calc(var(--sky-h) + 20px) 16px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   .menu-sign{
-    width:min(400px, 96%); max-height:100%; overflow-y:auto;
+    width:min(410px, 90vw); max-height:100%; overflow-y:auto;
     background:linear-gradient(180deg,#8a5527,#6b3f1a 60%,#5a3418);
     border:4px solid #3c2110; border-radius:18px;
-    box-shadow:0 14px 36px rgba(0,0,0,.6), inset 0 0 0 3px rgba(255,220,150,.35);
-    padding:16px 20px 20px; color:var(--cream);
-    animation:menupop .35s cubic-bezier(.2,1.6,.4,1);
+    box-shadow:0 16px 40px rgba(0,0,0,.65), inset 0 0 0 3px rgba(255,220,150,.35);
+    padding:14px 20px 18px; color:var(--cream); text-align:center;
+    transition:opacity .3s ease, transform .3s ease;
     scrollbar-width:none;
   }
+  /* El letrero aparece cuando el menú se muestra, no al cargar la página. */
+  #mainMenu:not(.hidden):not(.entering) .menu-sign{
+    animation:menupop .5s cubic-bezier(.2,1.6,.4,1) .12s both;
+  }
   .menu-sign::-webkit-scrollbar{ display:none; }
-  @keyframes menupop{ from{ transform:scale(.88) rotate(-1deg); } }
-  .menu-sign .bulbs{ margin-bottom:8px; }
+  @keyframes menupop{ from{ transform:scale(.86) translateY(26px); } }
+  @keyframes signSway{ from{ transform:rotate(-.35deg); } to{ transform:rotate(.35deg); } }
+  #mainMenu.entering .menu-sign{
+    animation:none; opacity:0; transform:translateY(-22px) scale(.93);
+  }
+  .menu-emblem{ width:78px; height:auto; display:block; margin:0 auto 2px; filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)); animation:signSway 5.5s ease-in-out infinite alternate; transform-origin:50% 0; }
   .menu-title{
     margin:0; font-family:"Rye",serif; font-weight:400;
-    font-size:clamp(28px, 8.5vw, 38px); letter-spacing:1.5px; line-height:1.1; color:var(--gold);
+    font-size:clamp(29px, 8.5vw, 40px); letter-spacing:1.5px; line-height:1.1; color:var(--gold);
     text-shadow:0 2px 0 #8a4b00, 0 4px 0 rgba(0,0,0,.45), 0 0 20px rgba(255,180,40,.45);
   }
-  .menu-sub{ margin:4px 0 16px; font-size:15.5px; font-weight:700; }
+  .menu-sub{ margin:5px auto 14px; font-size:15.5px; font-weight:700; max-width:340px; }
+  .play-sub{ margin:7px 0 0; font-size:13px; font-weight:800; letter-spacing:.6px; color:var(--gold-soft); }
+  .diff-desc{ margin:7px 0 0; font-size:14px; font-weight:700; color:rgba(255,243,214,.88); min-height:20px; }
   .play-btn{
-    font-family:"Rye",serif; font-size:30px; letter-spacing:2px; color:#fff;
+    font-family:"Rye",serif; font-size:32px; letter-spacing:2px; color:#fff;
+    width:min(320px, 100%);
     text-shadow:0 2px 3px rgba(0,0,0,.55);
     background:radial-gradient(circle at 38% 28%, #ff9a8a 0%, #ff4b3e 34%, var(--red) 62%, var(--red-dark) 100%);
-    border:3px solid #6d0d09; border-radius:999px; padding:14px 52px; cursor:pointer; min-height:64px;
+    border:3px solid #6d0d09; border-radius:999px; padding:15px 40px; cursor:pointer; min-height:68px;
     box-shadow:0 7px 0 #6d0d09, 0 12px 22px rgba(0,0,0,.5), inset 0 5px 10px rgba(255,255,255,.4);
     animation:playglow 1s ease-in-out infinite alternate;
   }
@@ -359,6 +499,24 @@
   .sign-btns{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
   .sign-btns .menu-btn{ min-height:52px; }
 
+  /* En pantallas bajas todo el letrero cabe sin desplazarlo:
+     JUGAR, dificultad, cómo jugar y sonido a la vista. */
+  @media (max-height:840px){
+    #mainMenu{ --sky-h:max(86px, 13dvh); }
+    .menu-content{ padding-top:calc(var(--sky-h) + 14px); }
+    .menu-sign{ padding:10px 18px 12px; }
+    .menu-emblem{ width:56px; }
+    .menu-title{ font-size:clamp(25px, 7.5vw, 32px); }
+    .menu-sub{ font-size:14px; margin:4px auto 10px; }
+    .play-btn{ font-size:27px; min-height:58px; padding:11px 34px; }
+    .play-sub{ margin-top:5px; font-size:12px; }
+    .diff-lbl{ margin:11px 0 5px; }
+    .diff-btn{ min-height:40px; padding:6px 2px; }
+    .diff-desc{ margin-top:5px; font-size:13.5px; min-height:18px; }
+    .menu-row{ margin-top:10px; }
+    .menu-btn{ min-height:44px; padding:8px 18px; }
+    .best-line{ margin-top:9px; min-height:18px; }
+  }
   @media (max-height:640px){
     .marquee h1{ font-size:22px; }
     .plaque .val{ font-size:20px; }
@@ -366,11 +524,20 @@
     .btnbase{ width:132px; height:132px; }
     #bigBtn{ width:108px; height:108px; font-size:21px; }
     .side{ width:70px; }
+    #mainMenu{ --sky-h:max(82px, 15dvh); }
+    .menu-emblem{ width:54px; }
+    .menu-title{ font-size:27px; }
+    .menu-sub{ font-size:14px; margin-bottom:10px; }
+    .play-btn{ font-size:27px; min-height:58px; padding:11px 34px; }
+    .diff-lbl{ margin-top:12px; }
+    .menu-row{ margin-top:12px; }
   }
   @media (prefers-reduced-motion: reduce){
     .bulbs, #bigBtn.mashing, #pullTime.urgent, .btnbase.ready{ animation:none; }
-    .sign, .menu-sign{ animation:none; }
+    .sign, .menu-sign, .menu-cloud, .menu-emblem{ animation:none; }
+    #mainMenu:not(.hidden):not(.entering) .menu-sign{ animation:none; }
     .load-lasso, .load-lasso span, .play-btn{ animation:none; }
+    .door, .gate-beam, .menu-sky, .menu-sign, #loadingScreen{ transition-duration:.01s; transition-delay:0s; }
   }
 </style>
 </head>
@@ -448,15 +615,49 @@
     <div class="load-bar" aria-hidden="true"><div id="loadFill"></div></div>
     <div id="loadPct">0%</div>
     <p id="loadStatus">Abriendo el corral…</p>
+    <ul class="load-steps" aria-hidden="true">
+      <li>Letras</li>
+      <li>Corral</li>
+      <li>Toros</li>
+      <li>Lazo y sonido</li>
+      <li>Fluidez</li>
+    </ul>
   </div>
 
-  <!-- Menú principal -->
+  <!-- Menú principal: la puerta del corral, todavía fuera del juego -->
   <div class="scrn hidden" id="mainMenu">
+    <div class="menu-sky" aria-hidden="true">
+      <div class="menu-sun"></div>
+      <div class="menu-cloud c1"></div>
+      <div class="menu-cloud c2"></div>
+      <div class="menu-mesa left"></div>
+      <div class="menu-mesa right"></div>
+    </div>
+    <div class="door left" aria-hidden="true"><span class="ring"></span></div>
+    <div class="door right" aria-hidden="true"><span class="ring"></span></div>
+    <div class="gate-beam" aria-hidden="true"><div class="bulbs"></div></div>
+
+    <div class="menu-content">
     <div class="menu-sign" role="dialog" aria-labelledby="menuTitle">
-      <div class="bulbs" aria-hidden="true"></div>
-      <h2 class="menu-title" id="menuTitle">MAQUINITA TORITO</h2>
+      <svg class="menu-emblem" viewBox="0 0 120 86" aria-hidden="true">
+        <path d="M34 36 C16 34 7 22 9 8" fill="none" stroke="#f3e6cf" stroke-width="7" stroke-linecap="round"/>
+        <path d="M86 36 C104 34 113 22 111 8" fill="none" stroke="#f3e6cf" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="30" cy="42" rx="11" ry="6" fill="#5f3a1e" transform="rotate(28 30 42)"/>
+        <ellipse cx="90" cy="42" rx="11" ry="6" fill="#5f3a1e" transform="rotate(-28 90 42)"/>
+        <path d="M38 20 Q60 9 82 20 L78 52 Q73 75 60 77 Q47 75 42 52 Z" fill="#8a5527" stroke="#3c2110" stroke-width="3"/>
+        <path d="M46 20 L52 10 L58 19 L63 9 L68 19 L74 11 L75 21 Q60 15 46 20Z" fill="#452a14"/>
+        <path d="M43 39 L54 43 M77 39 L66 43" stroke="#3c2110" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="47" r="3.4" fill="#1c1208"/>
+        <circle cx="70" cy="47" r="3.4" fill="#1c1208"/>
+        <ellipse cx="60" cy="63" rx="16" ry="11" fill="#e8a58f"/>
+        <ellipse cx="53" cy="62" rx="3" ry="4.4" fill="#8c4a3a"/>
+        <ellipse cx="67" cy="62" rx="3" ry="4.4" fill="#8c4a3a"/>
+        <circle cx="60" cy="76" r="7" fill="none" stroke="#ffc93c" stroke-width="3.5"/>
+      </svg>
+      <h2 class="menu-title" id="menuTitle">MAQUINITA<br>TORITO</h2>
       <p class="menu-sub">En primera persona: eres el vaquero. Laza y jala <b>solo con el botón rojo</b>, sin tocar la pantalla.</p>
       <button class="play-btn" id="playBtn" type="button">¡JUGAR!</button>
+      <p class="play-sub">10 LAZOS · UN SOLO BOTÓN</p>
 
       <p class="diff-lbl" id="diffLbl">DIFICULTAD</p>
       <div class="diff-row" role="group" aria-labelledby="diffLbl">
@@ -464,6 +665,7 @@
         <button class="diff-btn sel" type="button" data-diff="normal" aria-pressed="true">Normal</button>
         <button class="diff-btn" type="button" data-diff="dificil" aria-pressed="false">Difícil</button>
       </div>
+      <p class="diff-desc" id="diffDesc">El rodeo como debe ser.</p>
 
       <div class="menu-row">
         <button class="menu-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="howPanel">CÓMO JUGAR</button>
@@ -480,6 +682,7 @@
       </div>
 
       <p class="best-line" id="bestLine"></p>
+    </div>
     </div>
   </div>
 
@@ -508,18 +711,40 @@ var live = document.getElementById('live');
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var W = 360, H = 360, DPR = 1;
+/* El fondo fijo del corral se pinta una vez y se reutiliza cada
+   cuadro; solo nubes, pájaros y la línea del camino se mueven. */
+var bgCache = null, bgCacheKey = '';
 function resize(){
   var r = stage.getBoundingClientRect();
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = Math.max(280, r.width); H = Math.max(220, r.height);
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  bgCacheKey = '';
 }
 window.addEventListener('resize', resize);
 
 /* ---------------- Audio (synthesized, no files) ---------------- */
-var AC = null, muted = false;
+var AC = null, masterGain = null, noiseBuffer = null, muted = false;
+/* Las muestras de ruido se generan en la pantalla de carga, no en
+   pleno jalón: el primer sonido ya no traba el juego. */
+var noiseSamples = null;
+function prepNoiseSamples(){
+  if (noiseSamples) return;
+  noiseSamples = new Float32Array(48000);
+  for (var i = 0; i < noiseSamples.length; i++) noiseSamples[i] = Math.random() * 2 - 1;
+}
 function audio(){
-  if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (!AC){
+    try {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = AC.createGain(); masterGain.gain.value = 0.9;
+      masterGain.connect(AC.destination);
+      prepNoiseSamples();
+      noiseBuffer = AC.createBuffer(1, noiseSamples.length, AC.sampleRate);
+      if (noiseBuffer.copyToChannel) noiseBuffer.copyToChannel(noiseSamples, 0);
+      else noiseBuffer.getChannelData(0).set(noiseSamples);
+    } catch(e){ AC = null; }
+  }
   if (AC && AC.state === 'suspended') AC.resume();
   return AC;
 }
@@ -531,20 +756,20 @@ function tone(freq, dur, type, vol, slideTo, delay){
   if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
   g.gain.setValueAtTime(vol || 0.15, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+  o.connect(g); g.connect(masterGain); o.start(t); o.stop(t + dur + 0.02);
 }
 function noiseBurst(dur, vol, freqFrom, freqTo, delay){
-  if (muted) return; var ac = audio(); if (!ac) return;
+  if (muted) return; var ac = audio(); if (!ac || !noiseBuffer) return;
   var t0 = ac.currentTime + (delay || 0);
-  var n = Math.floor(ac.sampleRate * dur);
-  var buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
-  for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-  var src = ac.createBufferSource(); src.buffer = buf;
+  var src = ac.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
   var f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.1;
   f.frequency.setValueAtTime(freqFrom, t0);
   f.frequency.exponentialRampToValueAtTime(freqTo, t0 + dur);
-  var g = ac.createGain(); g.gain.value = vol;
-  src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t0);
+  var g = ac.createGain();
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(f); f.connect(g); g.connect(masterGain);
+  src.start(t0, Math.random() * 0.8); src.stop(t0 + dur + 0.02);
 }
 var sfx = {
   throwIt: function(lane){
@@ -605,6 +830,8 @@ var MAX_ATTEMPTS = 10;
 
 var bulls = [], particles = [], popups = [];
 var phase = 'loading';       // loading | menu | aim | throw | pull | capture | escape | over
+var entering = false;        // las puertas se están abriendo: aún no se juega
+var closingMenu = false;     // las puertas se están cerrando sobre el juego
 var bestScore = 0;
 var DIFFS = {
   facil:   { speed: 0.78, decay: 0.75, gain: 1.18, zone: 1.22 },
@@ -700,7 +927,7 @@ function resetGame(){
   spawnBull(0, W * 0.04, 20);
   spawnBull(1, W * 0.96, 30);
   updateHUD(); setButton('¡LAZA!', 'Lanzar el lazo con el botón');
-  pullWrap.classList.add('idle'); pullLabel.textContent = 'JALÓN'; pullFill.style.width = '0%';
+  pullWrap.classList.add('idle'); pullLabel.textContent = 'JALÓN'; pullFill.style.transform = 'scaleX(0)';
   live.textContent = 'Partida nueva en primera persona. Tienes 10 lazos, todo con el botón rojo.';
 }
 
@@ -815,7 +1042,7 @@ function bullHead(b){
 
 /* ---------------- Core actions (solo el botón) ---------------- */
 function press(){
-  if (phase === 'loading' || phase === 'menu') return;
+  if (phase === 'loading' || phase === 'menu' || entering || closingMenu) return;
   audio();
   if (phase === 'over'){ resetGame(); return; }
   if (phase === 'aim'){
@@ -961,7 +1188,7 @@ function endTurn(){
   caught = null;
   pullWrap.classList.add('idle');
   pullLabel.textContent = 'JALÓN';
-  pullFill.style.width = '0%';
+  pullFill.style.transform = 'scaleX(0)';
   pullFill.style.background = '';
   if (attempts <= 0){ gameOver(); }
   else { phase = 'aim'; setButton('¡LAZA!', 'Lanzar el lazo con el botón'); }
@@ -1173,15 +1400,21 @@ function update(dt){
       var hand0 = ropeOrigin(), hd1 = bullHead(caught);
       burst((hand0.x + hd1.x) / 2, (hand0.y + hd1.y) / 2, 'rope', 1);
     }
-    bigBtn.style.setProperty('--mash-speed', (0.32 - rage * 0.17).toFixed(3) + 's');
-    pullFill.style.width = (pull.force * 100).toFixed(1) + '%';
-    timerFill.style.width = Math.max(0, pull.time / pull.total * 100) + '%';
-    pullTime.textContent = Math.max(0, pull.time).toFixed(1);
+    /* Solo tocar el DOM cuando el valor visible cambia. */
+    var mashSpeed = (0.32 - rage * 0.17).toFixed(2) + 's';
+    if (mashSpeed !== pull._mashSpeed){
+      pull._mashSpeed = mashSpeed;
+      bigBtn.style.setProperty('--mash-speed', mashSpeed);
+    }
+    pullFill.style.transform = 'scaleX(' + pull.force.toFixed(3) + ')';
+    timerFill.style.transform = 'scaleX(' + Math.max(0, pull.time / pull.total).toFixed(3) + ')';
+    var timeTxt = Math.max(0, pull.time).toFixed(1);
+    if (timeTxt !== pull._timeTxt){ pull._timeTxt = timeTxt; pullTime.textContent = timeTxt; }
     pullTime.classList.toggle('urgent', pull.time < 1.2);
     if (pull.time <= 0) escapeBull();
   } else if (phase === 'capture'){
     pull.close += (1 - pull.close) * Math.min(1, dt * 6);
-    pullFill.style.width = '100%';
+    pullFill.style.transform = 'scaleX(1)';
     if (phaseT > 1.0) endTurn();
   } else if (phase === 'escape'){
     if (phaseT > 0.8) endTurn();
@@ -1213,6 +1446,27 @@ function rr(x, y, w, h, r){
 function horizonY(){ return H * 0.40; }
 
 function drawBackground(){
+  var key = Math.round(W) + 'x' + Math.round(H) + 'x' + DPR;
+  if (!bgCache || bgCacheKey !== key) renderBackgroundCache(key);
+  ctx.drawImage(bgCache, 0, 0, W, H);
+  drawAnimatedBackground();
+}
+function renderBackgroundCache(key){
+  bgCache = document.createElement('canvas');
+  bgCache.width = Math.max(2, Math.round(W * DPR));
+  bgCache.height = Math.max(2, Math.round(H * DPR));
+  var mainCtx = ctx;
+  ctx = bgCache.getContext('2d');
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  try { drawStaticBackground(); } finally { ctx = mainCtx; }
+  bgCacheKey = key || (Math.round(W) + 'x' + Math.round(H) + 'x' + DPR);
+}
+/* Lo único del fondo que se mueve: nubes, pájaros y la línea
+   punteada del camino que viene hacia ti. */
+function drawAnimatedBackground(){
+  var hz = horizonY();
+}
+function drawStaticBackground(){
   var hz = horizonY();
   var sky = ctx.createLinearGradient(0, 0, 0, hz * 1.25);
   sky.addColorStop(0, '#7ec8e3'); sky.addColorStop(0.5, '#ffd98a'); sky.addColorStop(1, '#ff9e5e');
@@ -1235,7 +1489,7 @@ function drawBackground(){
     ctx.fill();
   });
 
-  /* Sierra lejana y pájaros: profundidad detrás de las mesas. */
+  /* Sierra lejana: profundidad detrás de las mesas. */
   ctx.fillStyle = 'rgba(146,96,110,.55)';
   ctx.beginPath();
   ctx.moveTo(0, hz + 2);
@@ -2119,6 +2373,16 @@ var last = performance.now();
 function frame(now){
   var dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  /* En carga y en el menú el juego NO corre detrás: la carga usa
+     toda la fuerza para cargar y el menú es solo la puerta. Así
+     el primer cuadro jugable ya entra fluido. */
+  if (phase === 'loading' || (phase === 'menu' && !closingMenu)){
+    requestAnimationFrame(frame);
+    return;
+  }
+  /* Mientras las puertas se abren, el corral se mueve en cámara
+     lenta y el botón todavía no responde. */
+  if (entering) dt *= 0.35;
   update(dt);
   draw();
   requestAnimationFrame(frame);
@@ -2146,7 +2410,10 @@ bigBtn.addEventListener('click', function(){
 });
 document.addEventListener('keydown', function(e){
   var isSpace = (e.code === 'Space' || e.key === ' ');
-  if (phase === 'loading') return;
+  if (phase === 'loading' || entering || closingMenu){
+    if (isSpace) e.preventDefault();
+    return;
+  }
   if (phase === 'menu'){
     if (isSpace || e.key === 'Enter'){
       var ae = document.activeElement;
@@ -2178,24 +2445,45 @@ function refreshBestLine(){
   bestLine.textContent = bestScore > 0 ? '★ Récord de esta sesión: ' + bestScore + ' puntos' : '';
 }
 var menuBtnEl = document.getElementById('menuBtn');
+var DOOR_MS = reduced ? 60 : 920;
 function startGame(){
-  if (phase !== 'menu') return;
-  audio();
-  mainMenu.classList.add('hidden');
+  if (phase !== 'menu' || entering || closingMenu) return;
+  audio();                       /* el toque despierta el sonido */
+  entering = true;
+  resize();                      /* tamaño final antes de entrar */
+  resetGame();                   /* partida nueva detrás de las puertas */
+  draw();                        /* primer cuadro listo antes de abrir */
   menuBtnEl.style.display = 'inline-flex';
-  resetGame();
+  mainMenu.classList.add('entering');
   sfx.level();
+  live.textContent = 'Abriendo el corral…';
+  setTimeout(function(){
+    mainMenu.classList.add('hidden');
+    mainMenu.classList.remove('entering');
+    entering = false;
+    live.textContent = '¡A lazar! Pulsa el botón rojo cuando un toro entre a tu mira dorada.';
+    bigBtn.focus({ preventScroll: true });
+  }, DOOR_MS);
 }
 function toMenu(){
-  if (phase === 'loading' || phase === 'menu') return;
+  if (phase === 'loading' || phase === 'menu' || entering || closingMenu) return;
   overlay.classList.remove('show');
-  resetGame();
-  phase = 'menu';
+  closingMenu = true;
   refreshBestLine();
   menuBtnEl.style.display = 'none';
+  /* Las puertas aparecen abiertas y se cierran sobre el juego. */
+  mainMenu.classList.add('entering');
   mainMenu.classList.remove('hidden');
-  live.textContent = 'Menú principal. Toca JUGAR para empezar.';
-  playBtn.focus({ preventScroll: true });
+  void mainMenu.offsetWidth;
+  mainMenu.classList.remove('entering');
+  live.textContent = 'Cerrando el corral…';
+  setTimeout(function(){
+    closingMenu = false;
+    resetGame();                 /* queda listo detrás de la puerta */
+    phase = 'menu';              /* y se detiene: ya saliste del juego */
+    live.textContent = 'Menú principal. Toca JUGAR para entrar al corral.';
+    playBtn.focus({ preventScroll: true });
+  }, DOOR_MS);
 }
 playBtn.addEventListener('click', startGame);
 document.getElementById('menuBtn').addEventListener('click', toMenu);
@@ -2210,6 +2498,12 @@ howBtn.addEventListener('click', function(){
 });
 
 var diffBtns = document.querySelectorAll('.diff-btn');
+var diffDesc = document.getElementById('diffDesc');
+var DIFF_DESCS = {
+  facil: 'Toros más lentos y el jalón perdona más.',
+  normal: 'El rodeo como debe ser.',
+  dificil: 'Toros rápidos, mira chica y jalón bravo.'
+};
 diffBtns.forEach(function(btn){
   btn.addEventListener('click', function(){
     difficulty = btn.getAttribute('data-diff');
@@ -2218,8 +2512,9 @@ diffBtns.forEach(function(btn){
       b.classList.toggle('sel', sel);
       b.setAttribute('aria-pressed', String(sel));
     });
+    diffDesc.textContent = DIFF_DESCS[difficulty] || '';
     audio(); sfx.mash(0.6);
-    live.textContent = 'Dificultad: ' + btn.textContent + '.';
+    live.textContent = 'Dificultad: ' + btn.textContent + '. ' + diffDesc.textContent;
   });
 });
 
@@ -2238,52 +2533,272 @@ soundBtn.addEventListener('click', toggleSound);
 menuSoundBtn.addEventListener('click', toggleSound);
 document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
-var loadStart = performance.now(), loadFinished = false, fontsReady = false;
-if (document.fonts && document.fonts.ready){
-  document.fonts.ready.then(function(){ fontsReady = true; });
-} else { fontsReady = true; }
-var LOAD_MSGS = [
-  [0.00, 'Abriendo el corral…'],
-  [0.28, 'Soltando los toros…'],
-  [0.55, 'Encerando el lazo…'],
-  [0.80, 'Afilando los cuernos…'],
-  [0.97, '¡Listo, vaquero!']
+/* ---------------- Carga real ----------------
+   La barra no es un temporizador: avanza solo cuando cada tarea
+   termina. Se espera a las letras, se pinta el corral una vez, se
+   dibujan fuera de pantalla todos los toros y el lazo para calentar
+   el motor de dibujo, se prepara el sonido y al final se comprueba
+   que los cuadros ya salgan estables. Recién entonces se abre el menú. */
+var loadSteps = document.querySelectorAll('.load-steps li');
+var loadStart = performance.now(), loadFinished = false, bootDone = false;
+var bootTarget = 0.06, bootShown = 0, bootPctShown = -1;
+var LOAD_MIN_MS = 900;   /* tiempo mínimo para que se lea la carga */
+
+function nextPaint(){
+  return new Promise(function(resolve){
+    requestAnimationFrame(function(){ requestAnimationFrame(resolve); });
+  });
+}
+function withTimeout(promise, ms){
+  return Promise.race([
+    promise,
+    new Promise(function(resolve){ setTimeout(resolve, ms); })
+  ]);
+}
+function loadFontsAndPage(){
+  var pageReady = (document.readyState === 'complete')
+    ? Promise.resolve()
+    : new Promise(function(resolve){
+        window.addEventListener('load', resolve, { once: true });
+      });
+  var fontsReady = Promise.resolve();
+  if (document.fonts && document.fonts.load){
+    fontsReady = Promise.all([
+      document.fonts.load('400 32px Rye'),
+      document.fonts.load('600 16px "Baloo 2"'),
+      document.fonts.load('700 16px "Baloo 2"'),
+      document.fonts.load('800 20px "Baloo 2"'),
+      document.fonts.ready
+    ]);
+  }
+  /* Si la red tarda demasiado, se entra con la letra de respaldo
+     en vez de quedarse en la carga para siempre. */
+  return withTimeout(Promise.all([pageReady, fontsReady]), 3500);
+}
+function paintCorral(){
+  resize();
+  renderBackgroundCache();
+  draw();   /* primer cuadro completo, detrás de la carga */
+}
+/* Dibujar en un lienzo escondido calienta las rutas de dibujo sin
+   que el jugador vea los tirones de la primera vez. */
+var warmCanvas = null;
+function warmDraw(fn){
+  if (!warmCanvas) warmCanvas = document.createElement('canvas');
+  if (warmCanvas.width !== canvas.width || warmCanvas.height !== canvas.height){
+    warmCanvas.width = canvas.width;
+    warmCanvas.height = canvas.height;
+  }
+  var mainCtx = ctx;
+  ctx = warmCanvas.getContext('2d');
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  try { fn(); } finally { ctx = mainCtx; }
+}
+function warmSideBulls(){
+  var savedBulls = bulls, savedParticles = particles, savedPopups = popups;
+  var savedPhase = phase, savedAim = aimReady;
+  bulls = []; particles = []; popups = [];
+  try {
+    VALUES.forEach(function(v, i){
+      spawnBull(i % 3, W * (0.16 + (i % 4) * 0.21), v);
+    });
+    if (bulls[3]) bulls[3].x = zoneX();   /* mira encendida */
+    warmDraw(function(){
+      for (var r = 0; r < 3; r++){
+        phase = 'aim'; aimReady = (r % 2 === 0);
+        drawBackground();
+        drawZone();
+        bulls.forEach(function(b){ drawBullSide(b); });
+        drawForeground();
+        drawParticles();
+        drawPopups();
+      }
+    });
+  } finally {
+    bulls = savedBulls; particles = savedParticles; popups = savedPopups;
+    phase = savedPhase; aimReady = savedAim;
+  }
+}
+function warmFrontAndRope(){
+  var saved = {
+    bulls: bulls, particles: particles, popups: popups, phase: phase,
+    phaseT: phaseT, caught: caught, ropeTo: ropeTo, ropeT: ropeT,
+    throwFrom: throwFrom, throwLane: throwLane, throwLoopR: throwLoopR,
+    pendingPerfect: pendingPerfect, pullForce: pull.force, pullTier: pull.tier
+  };
+  bulls = []; particles = []; popups = [];
+  try {
+    var front = spawnBull(1, W / 2, 200);
+    front.state = 'caught'; front.frontT = 1;
+    front.drawX = W / 2; front.drawY = H * 0.86;
+    front.drawW = Math.min(W * 0.8, 340);
+    caught = front;
+    pull.tier = tierOf(200); pull.force = 0.85;
+    warmDraw(function(){
+      for (var r = 0; r < 3; r++){
+        phase = 'pull';
+        drawBackground();
+        drawBullFront(front);
+        drawRope();
+        drawForeground();
+        phase = 'throw'; ropeT = 0.45; throwLane = 1; throwLoopR = 34;
+        throwFrom = { x: W * 0.8, y: H * 0.8 };
+        ropeTo = { x: W / 2, y: H * 0.55 };
+        pendingPerfect = true;
+        drawRope();
+        drawForeground();
+        phase = 'miss'; phaseT = 0.3;
+        drawRope();
+        front.state = 'captured'; front.alpha = 0.8; phase = 'capture';
+        drawBullFront(front);
+        front.state = 'caught'; front.alpha = 1;
+      }
+    });
+  } finally {
+    bulls = saved.bulls; particles = saved.particles; popups = saved.popups;
+    phase = saved.phase; phaseT = saved.phaseT; caught = saved.caught;
+    ropeTo = saved.ropeTo; ropeT = saved.ropeT; throwFrom = saved.throwFrom;
+    throwLane = saved.throwLane; throwLoopR = saved.throwLoopR;
+    pendingPerfect = saved.pendingPerfect;
+    pull.force = saved.pullForce; pull.tier = saved.pullTier;
+  }
+}
+function warmEffects(){
+  prepNoiseSamples();   /* el ruido de los sonidos, listo desde ya */
+  var savedParticles = particles, savedPopups = popups;
+  particles = []; popups = [];
+  try {
+    burst(W / 2, H / 2, 'star', 24);
+    burst(W / 2, H / 2, 'dirt', 16);
+    burst(W / 2, H / 2, 'rope', 12);
+    dust(W / 2, H * 0.9, 18);
+    steam(W / 2, H * 0.4, 10);
+    particles.push({ x: W / 2, y: H / 2, vx: 0, vy: 0, t: 0, life: 0.45,
+                     kind: 'ring', size: 40, rot: 0 });
+    popup(W / 2, H * 0.3, '¡PERFECTO!', '#ffe964', 40);
+    popup(W / 2, H * 0.45, '+200', '#ffc93c', 46);
+    warmDraw(function(){
+      for (var r = 0; r < 3; r++){
+        drawBackground();
+        drawParticles();
+        drawPopups();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '32px "Rye", serif'; ctx.fillStyle = '#fff';
+        ctx.fillText('¡LAZA! ¡JALA! 0123456789', W / 2, H * 0.2);
+        ctx.font = '800 20px "Baloo 2", sans-serif';
+        ctx.fillText('PUNTOS NIVEL LAZOS ¡AHORA!', W / 2, H * 0.65);
+      }
+    });
+  } finally {
+    particles = savedParticles; popups = savedPopups;
+  }
+  updateHUD();
+  pullFill.style.transform = 'scaleX(0)';
+  timerFill.style.transform = 'scaleX(1)';
+}
+/* No se entra hasta ver varios cuadros seguidos sin trabarse. */
+function waitStableFrames(){
+  return new Promise(function(resolve){
+    var frames = 0, good = 0, prev = null, start = performance.now();
+    function tick(now){
+      if (prev !== null){
+        frames++;
+        if (now - prev <= 34) good++;
+      }
+      prev = now;
+      if ((frames >= 9 && good >= 6) || now - start > 2200){ resolve(); return; }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+var BOOT_TASKS = [
+  { step: 0, weight: 0.28, label: 'Cargando las letras del letrero…', run: loadFontsAndPage },
+  { step: 1, weight: 0.17, label: 'Pintando el corral…', run: paintCorral },
+  { step: 2, weight: 0.23, label: 'Soltando y calentando los toros…', run: warmSideBulls },
+  { step: 3, weight: 0.15, label: 'Encerando el lazo…', run: warmFrontAndRope },
+  { step: 3, weight: 0.06, label: 'Preparando efectos y sonido…', run: warmEffects },
+  { step: 4, weight: 0.05, label: 'Comprobando que corra fluido…', run: waitStableFrames }
 ];
+function setLoadStep(step){
+  loadSteps.forEach(function(li, i){
+    li.classList.toggle('active', i === step && !li.classList.contains('done'));
+  });
+}
+function markLoadStepDone(step){
+  if (loadSteps[step]){
+    loadSteps[step].classList.remove('active');
+    loadSteps[step].classList.add('done');
+  }
+}
+async function boot(){
+  var doneWeight = bootTarget;
+  for (var i = 0; i < BOOT_TASKS.length; i++){
+    if (loadFinished) return;
+    var task = BOOT_TASKS[i];
+    loadStatus.textContent = task.label;
+    setLoadStep(task.step);
+    await nextPaint();          /* que se pinte el paso antes de trabajar */
+    try { await task.run(); } catch(e){ /* una tarea caída no frena el juego */ }
+    doneWeight += task.weight;
+    bootTarget = Math.min(1, doneWeight);
+    if (i === BOOT_TASKS.length - 1 || BOOT_TASKS[i + 1].step !== task.step)
+      markLoadStepDone(task.step);
+  }
+  bootTarget = 1;
+  bootDone = true;
+  loadStatus.textContent = '¡Listo, vaquero!';
+}
 function finishLoad(){
   if (loadFinished) return;
   loadFinished = true;
-  loadFill.style.width = '100%';
+  loadFill.style.transform = 'scaleX(1)';
   loadPct.textContent = '100%';
   loadStatus.textContent = '¡Listo, vaquero!';
+  loadSteps.forEach(function(li){ li.classList.remove('active'); li.classList.add('done'); });
+  /* El menú ya espera detrás; la carga se levanta y lo revela. */
+  refreshBestLine();
+  mainMenu.classList.remove('hidden');
+  phase = 'menu';
+  live.textContent = 'Menú principal. Toca JUGAR para entrar al corral.';
   setTimeout(function(){
     loadingScreen.classList.add('hidden');
-    phase = 'menu';
-    refreshBestLine();
-    mainMenu.classList.remove('hidden');
-    live.textContent = 'Menú principal. Toca JUGAR para empezar.';
     playBtn.focus({ preventScroll: true });
-  }, 180);
+  }, 90);
 }
 function loadTick(now){
   if (loadFinished) return;
   var elapsed = now - loadStart;
-  var t = Math.min(1, elapsed / 950);
-  var p = 1 - Math.pow(1 - t, 2);
-  if (!fontsReady && elapsed < 1500) p = Math.min(p, 0.96);
-  loadFill.style.width = (p * 100).toFixed(1) + '%';
-  loadPct.textContent = Math.floor(p * 100) + '%';
-  for (var i = LOAD_MSGS.length - 1; i >= 0; i--){
-    if (p >= LOAD_MSGS[i][0]){ loadStatus.textContent = LOAD_MSGS[i][1]; break; }
+  /* La barra persigue el avance real, sin pasarse de él, y tarda
+     al menos LOAD_MIN_MS en llenarse para que se alcance a leer. */
+  var target = Math.min(bootTarget, elapsed / LOAD_MIN_MS);
+  bootShown += (target - bootShown) * 0.16;
+  if (target - bootShown < 0.002) bootShown = target;
+  loadFill.style.transform = 'scaleX(' + bootShown.toFixed(3) + ')';
+  var pct = Math.floor(bootShown * 100);
+  if (pct !== bootPctShown){
+    bootPctShown = pct;
+    loadPct.textContent = pct + '%';
   }
-  if (p >= 1){ finishLoad(); return; }
+  if (bootDone && elapsed >= LOAD_MIN_MS && bootShown >= 0.995){
+    finishLoad();
+    return;
+  }
   requestAnimationFrame(loadTick);
 }
+/* Red de seguridad: pase lo que pase, a los 8 s se entra. */
+setTimeout(function(){
+  if (!loadFinished){ bootDone = true; bootTarget = 1; }
+}, 8000);
 
 resize();
-resetGame();               /* toros corriendo detrás de la carga y el menú */
+resetGame();               /* partida lista, pero detenida hasta entrar */
 phase = 'loading';
+live.textContent = 'Cargando el juego…';
 requestAnimationFrame(frame);
 requestAnimationFrame(loadTick);
+boot();
 })();
 </script>
 <script src="updater.js"></script>

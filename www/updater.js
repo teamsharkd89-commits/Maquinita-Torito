@@ -1,6 +1,6 @@
 // Actualizador Maquinita Torito: revisa GitHub Releases y avisa si hay versión nueva.
 (function () {
-  var APP_VERSION = "1.0.0";
+  var APP_VERSION = "1.0.1";
   var REPO = "teamsharkd89-commits/Maquinita-Torito";
   function newer(a, b) {
     var pa = a.replace(/^v/, "").split(".").map(Number);
