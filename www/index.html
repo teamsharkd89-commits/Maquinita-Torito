@@ -207,21 +207,41 @@
     from{ transform:scale(.985); opacity:.55; }
     to{ transform:scale(1.035); opacity:1; }
   }
+  /* Modo mira: la base se enciende y su anillo gira mientras apuntas. */
+  .btnbase.aiming{
+    box-shadow:0 8px 20px rgba(0,0,0,.6), 0 0 20px rgba(255,190,60,.55),
+               inset 0 2px 3px rgba(255,255,255,.35), inset 0 -6px 12px rgba(0,0,0,.7);
+  }
+  .btnbase.aiming::before{
+    border-color:rgba(255,217,100,.95);
+    animation:joyring 7s linear infinite;
+  }
+  @keyframes joyring{ to{ transform:rotate(360deg); } }
   #bigBtn{
     width:128px; height:128px; border-radius:50%; cursor:pointer; border:none;
-    font-family:"Rye",serif; font-size:26px; letter-spacing:1px; color:#fff;
+    font-family:"Rye",serif; font-size:24px; letter-spacing:1px; color:#fff;
     text-shadow:0 2px 3px rgba(0,0,0,.55);
     background:radial-gradient(circle at 38% 28%, #ff9a8a 0%, #ff4b3e 34%, var(--red) 62%, var(--red-dark) 100%);
     box-shadow:0 10px 0 #6d0d09, 0 16px 24px rgba(0,0,0,.55),
                inset 0 -10px 18px rgba(0,0,0,.35), inset 0 6px 12px rgba(255,255,255,.45);
     transition:transform .05s, box-shadow .05s, filter .15s;
     touch-action:none; padding:0 6px; line-height:1.1;
+    --joy-x:0px; --joy-y:0px;
+    transform:translate(var(--joy-x), var(--joy-y));
   }
   #bigBtn.pressed, #bigBtn:active{
-    transform:translateY(8px);
+    transform:translate(var(--joy-x), calc(var(--joy-y) + 8px));
     box-shadow:0 2px 0 #6d0d09, 0 6px 12px rgba(0,0,0,.55),
                inset 0 -6px 14px rgba(0,0,0,.4), inset 0 4px 10px rgba(255,255,255,.35);
   }
+  /* Joystick: la palanca sigue tu dedo dentro de la base. */
+  #bigBtn.aiming{
+    transform:translate(var(--joy-x), var(--joy-y)) scale(.94);
+    box-shadow:0 3px 0 #6d0d09, 0 8px 16px rgba(0,0,0,.55),
+               inset 0 -6px 14px rgba(0,0,0,.4), inset 0 4px 10px rgba(255,255,255,.35);
+    cursor:grabbing;
+  }
+  #bigBtn.long{ font-size:21px; }
   #bigBtn.mashing{ animation:btnpulse var(--mash-speed,.28s) ease-in-out infinite alternate; }
   @keyframes btnpulse{ from{ transform:scale(1); } to{ transform:scale(1.035); } }
   #bigBtn:focus-visible, .again:focus-visible, .sidebtn:focus-visible, .sheet-close:focus-visible{
@@ -607,7 +627,8 @@
     .marquee h1{ font-size:22px; }
     .plaque .val{ font-size:20px; }
     .btnbase{ width:128px; height:128px; }
-    #bigBtn{ width:104px; height:104px; font-size:21px; }
+    #bigBtn{ width:104px; height:104px; font-size:20px; }
+    #bigBtn.long{ font-size:18px; }
     .side{ width:74px; } .sidebtn{ width:70px; min-height:66px; } .sidebtn svg{ width:42px; height:35px; }
     #mainMenu{ --sky-h:max(82px, 15dvh); }
     .menu-emblem{ width:54px; }
@@ -618,7 +639,7 @@
     .menu-row{ margin-top:12px; }
   }
   @media (prefers-reduced-motion: reduce){
-    .bulbs, #bigBtn.mashing, #pullTime.urgent, .btnbase.ready{ animation:none; }
+    .bulbs, #bigBtn.mashing, #pullTime.urgent, .btnbase.ready, .btnbase.aiming::before{ animation:none; }
     .sign, .menu-sign, .menu-cloud, .menu-emblem{ animation:none; }
     #mainMenu:not(.hidden):not(.entering) .menu-sign{ animation:none; }
     .load-lasso, .load-lasso span, .play-btn{ animation:none; }
@@ -643,7 +664,7 @@
   </header>
 
   <div class="stage" id="stage">
-    <canvas id="game" aria-label="Vista en primera persona de un corral: tus manos y tu lazo abajo, toros corriendo enfrente. Todo se juega con el botón rojo, no hace falta tocar la pantalla."></canvas>
+    <canvas id="game" aria-label="Vista en primera persona de un corral: tus manos y tu lazo abajo, toros corriendo enfrente. Mantén el botón rojo como joystick para mover el círculo de mira sobre los toros y suéltalo para lanzar el lazo."></canvas>
     <div class="overlay" id="overlay">
       <div class="sign" role="dialog" aria-labelledby="overTitle">
         <h2 id="overTitle">¡FIN DE LA PARTIDA!</h2>
@@ -689,7 +710,7 @@
       </button>
     </div>
     <div class="btnbase" id="btnBase">
-      <button id="bigBtn" type="button" aria-label="Lanzar el lazo con el botón">¡LAZA!</button>
+      <button id="bigBtn" type="button" aria-label="Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo">MANTÉN</button>
     </div>
     <div class="side">
       <button class="sidebtn" id="shopBtn" type="button" aria-label="Abrir la tienda">
@@ -751,7 +772,7 @@
   <div class="scrn" id="loadingScreen" role="status" aria-label="Cargando el juego">
     <div class="bulbs load-bulbs" aria-hidden="true"></div>
     <h2 class="load-title">MAQUINITA<br>TORITO</h2>
-    <p class="load-sub">En primera persona: laza y jala solo con el botón rojo</p>
+    <p class="load-sub">En primera persona: apunta con el joystick y suelta para lazar</p>
     <div class="load-lasso" aria-hidden="true"><span>★</span></div>
     <div class="load-bar" aria-hidden="true"><div id="loadFill"></div></div>
     <div id="loadPct">0%</div>
@@ -796,9 +817,9 @@
         <circle cx="60" cy="76" r="7" fill="none" stroke="#ffc93c" stroke-width="3.5"/>
       </svg>
       <h2 class="menu-title" id="menuTitle">MAQUINITA<br>TORITO</h2>
-      <p class="menu-sub">En primera persona: eres el vaquero. Laza y jala <b>solo con el botón rojo</b>, sin tocar la pantalla.</p>
+      <p class="menu-sub">En primera persona: eres el vaquero. El botón rojo es tu <b>joystick de mira</b>: mantén, apunta y suelta para lazar.</p>
       <button class="play-btn" id="playBtn" type="button">¡JUGAR!</button>
-      <p class="play-sub">10 LAZOS · UN SOLO BOTÓN</p>
+      <p class="play-sub">10 LAZOS · JOYSTICK DE MIRA</p>
 
       <p class="diff-lbl" id="diffLbl">DIFICULTAD</p>
       <div class="diff-row" role="group" aria-labelledby="diffLbl">
@@ -816,10 +837,10 @@
       <div class="howto-panel" id="howPanel">
         <ol>
           <li>Mira el corral <b>con tus propios ojos</b>: tu lazo gira en tu mano, abajo a la derecha.</li>
-          <li>Cuando un toro entre a tu <b>mira dorada</b> del centro, el botón se ilumina y dice <b>¡AHORA!</b> Púlsalo y el lazo sale volando de tu mano. <b>No necesitas tocar la pantalla.</b></li>
-          <li>Si lo lazas, el toro se voltea a verte de frente: pica el botón <b>muy rápido</b> para arrastrarlo hacia ti antes de que se acabe el tiempo.</li>
+          <li><b>Mantén</b> el botón rojo: se activa el <b>modo mira</b> y aparece un <b>círculo</b> en el corral. Mueve el botón como <b>joystick</b> para llevar el círculo sobre el toro que quieras; ese círculo es tu <b>radio de caza</b>.</li>
+          <li><b>Suelta</b> el botón y el lazo sale volando hacia tu círculo: si el toro quedó dentro del radio, lo lazas. Entonces se voltea a verte de frente: pica el botón <b>muy rápido</b> para arrastrarlo hacia ti antes de que se acabe el tiempo.</li>
         </ol>
-        <p>Si lanzas justo en el <b>centro de la mira</b> es <b>¡PERFECTO!</b>: el toro arranca más cerca y ganas puntos extra. Capturar varios seguidos arma una <b>racha</b> con bono. Y ojo: la <b>fuerza crece con el puntaje</b> — el dorado de 200 baja tu barra rapidísimo y da <b>tirones</b> que te avientan para atrás. Además, <b>mientras más cerca lo jalas, más pelea</b>: se enfurece, escarba, resopla y tira más fuerte y más seguido, así que el último tramo es el más duro. Tienes <b>10 lazos</b> y cada 3 capturas subes de nivel.</p>
+        <p>Si sueltas con el toro justo en el <b>centro del círculo</b> es <b>¡PERFECTO!</b>: el toro arranca más cerca y ganas puntos extra. Capturar varios seguidos arma una <b>racha</b> con bono. Y ojo: la <b>fuerza crece con el puntaje</b> — el dorado de 200 baja tu barra rapidísimo y da <b>tirones</b> que te avientan para atrás. Además, <b>mientras más cerca lo jalas, más pelea</b>: se enfurece, escarba, resopla y tira más fuerte y más seguido, así que el último tramo es el más duro. Tienes <b>10 lazos</b> y cada 3 capturas subes de nivel.</p>
       </div>
 
       <p class="best-line" id="bestLine"></p>
@@ -945,6 +966,8 @@ var sfx = {
     tone(150 - stage * 14, 0.24, 'sawtooth', 0.08 + stage * 0.025, 72);
   },
   perfect: function(){ [880,1175,1568].forEach(function(f,i){ tone(f, 0.16, 'sine', 0.16, null, i*0.06); }); },
+  aimStart: function(){ tone(520, 0.09, 'triangle', 0.10, 760); },
+  lock:    function(){ tone(980, 0.08, 'sine', 0.12, 1320); },
   miss:    function(){ tone(140, 0.18, 'sine', 0.20, 70); noiseBurst(0.14, 0.12, 300, 110); },
   mash:    function(p){ tone(300 + p * 520, 0.07, 'square', 0.07); },
   win:     function(){ [523,659,784,1047].forEach(function(f,i){ tone(f, 0.22, 'triangle', 0.20, null, i*0.09); }); },
@@ -992,9 +1015,9 @@ var entering = false;        // las puertas se están abriendo: aún no se juega
 var closingMenu = false;     // las puertas se están cerrando sobre el juego
 var bestScore = 0;
 var DIFFS = {
-  facil:   { speed: 0.78, decay: 0.75, gain: 1.18, zone: 1.22 },
-  normal:  { speed: 1.00, decay: 1.00, gain: 1.00, zone: 1.00 },
-  dificil: { speed: 1.32, decay: 1.25, gain: 0.92, zone: 0.80 }
+  facil:   { speed: 0.78, decay: 0.75, gain: 1.18, radius: 1.20 },
+  normal:  { speed: 1.00, decay: 1.00, gain: 1.00, radius: 1.00 },
+  dificil: { speed: 1.32, decay: 1.25, gain: 0.92, radius: 0.82 }
 };
 var difficulty = 'normal';
 function diff(){ return DIFFS[difficulty]; }
@@ -1060,6 +1083,13 @@ var lastMashSfx = 0;
 var shake = 0, shakeY = 0, tug = 0, time = 0, camZoom = 1;
 var throwFrom = null, throwDur = 0.36, throwLane = 1, throwLoopR = 26;
 var spinAngle = 0, aimReady = false;
+/* Modo mira: mantener el botón lo vuelve joystick y mueve el
+   círculo (radio de caza) por el corral; soltar lanza el lazo. */
+var aiming = false, aimSource = null, joyPointerId = null;
+var aimX = 180, aimY = 210, aimTX = 180, aimTY = 210;
+var joyNX = 0, joyNY = 0;   /* inclinación del joystick, -1 a 1 */
+var aimTargetBull = null, aimPerfect = false, aimLockAnnounced = false;
+var throwAimX = 0, throwAimY = 0;   /* dónde quedó el círculo al soltar */
 /* Textura del suelo: piedras, pasto seco y manchas, fijas por partida. */
 var groundBits = [];
 for (var gi = 0; gi < 150; gi++){
@@ -1073,8 +1103,36 @@ for (var gi = 0; gi < 150; gi++){
 var clouds = [];
 for (var ci = 0; ci < 5; ci++) clouds.push({ x: Math.random(), y: 0.04 + Math.random() * 0.14, s: 0.6 + Math.random() * 0.9, v: 0.004 + Math.random() * 0.006 });
 
-function zoneX(){ return W * 0.50; }
-function zoneHalf(){ return W * 0.105 * diff().zone; }
+function aimRadius(){
+  return Math.max(42, Math.min(56, Math.min(W, H) * 0.132)) * diff().radius;
+}
+function clampAim(){
+  var r = aimRadius();
+  aimTX = Math.max(r * 0.45, Math.min(W - r * 0.45, aimTX));
+  aimTY = Math.max(H * 0.38, Math.min(H * 0.84, aimTY));
+}
+function resetAimPoint(){
+  aimTX = aimX = W * 0.50;
+  aimTY = aimY = H * 0.57;
+}
+/* El punto del toro que debe quedar dentro del círculo: entre la
+   cabeza y el pecho, a donde el lazo va a caer. */
+function bullAimPoint(b){
+  var w = bullW(b);
+  return { x: b.x + b.dir * w * 0.16, y: H * LANES[b.lane].y - w * 0.34 };
+}
+function findAimTarget(){
+  if (!aiming) return null;
+  var r = aimRadius(), best = null, bestD = 1e9;
+  bulls.forEach(function(b){
+    if (b.state !== 'run') return;
+    var p = bullAimPoint(b);
+    var dx = aimTX - p.x, dy = aimTY - p.y;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (d <= r && d < bestD){ bestD = d; best = b; }
+  });
+  return best ? { bull: best, dist: bestD, perfect: bestD <= r * 0.36 } : null;
+}
 function bullW(b){ return Math.min(W * 0.40, 205) * LANES[b.lane].scale * tierOf(b.value).size; }
 function levelMult(){ return 1 + (level - 1) * 0.13; }
 
@@ -1114,15 +1172,16 @@ function resetGame(){
   captures = 0; bestCapture = 0; level = 1;
   streak = 0; bestStreak = 0; perfects = 0;
   caught = null; ropeTarget = null; phase = 'aim'; phaseT = 0;
+  cancelAim(); resetAimPoint();
   spawnTimers = [0, 0, 0];
   overlay.classList.remove('show');
   spawnBull(2, W * 0.14, 10);
   spawnBull(0, W * 0.04, 20);
   spawnBull(1, W * 0.96, 30);
   updateHUD(); updateFarmBadge();
-  setButton('¡LAZA!', 'Lanzar el lazo con el botón');
+  setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
   pullWrap.classList.add('idle'); pullLabel.textContent = 'JALÓN'; pullFill.style.transform = 'scaleX(0)';
-  live.textContent = 'Partida nueva en primera persona. Tienes 10 lazos, todo con el botón rojo.';
+  live.textContent = 'Partida nueva en primera persona. Tienes 10 lazos: mantén el botón como joystick, apunta el círculo y suelta para lazar.';
 }
 
 function updatePullLabel(){
@@ -1135,6 +1194,7 @@ function setButton(label, aria){
   if (label !== btnLabelCache){
     btnLabelCache = label;
     bigBtn.textContent = label;
+    bigBtn.classList.toggle('long', label.length > 7);
     bigBtn.setAttribute('aria-label', aria || label);
   }
   var mashing = phase === 'pull';
@@ -1228,8 +1288,8 @@ function rightHand(){
                   smooth(Math.min(1, phaseT / 0.55)));
   }
   if (phase === 'pull' || phase === 'capture') return gripPoint(1);
-  return { x: W * 0.80 + Math.cos(spinAngle) * W * 0.012,
-           y: H * 0.80 + Math.sin(spinAngle) * H * 0.012 };
+  return { x: W * 0.80 + Math.cos(spinAngle) * W * 0.012 + joyNX * W * 0.035,
+           y: H * 0.80 + Math.sin(spinAngle) * H * 0.012 + joyNY * H * 0.030 };
 }
 function leftHand(){
   if (phase === 'pull' || phase === 'capture') return gripPoint(-1);
@@ -1257,53 +1317,133 @@ function bullHead(b){
   return { x: b.x + b.dir * w * 0.42, y: y - w * 0.36 };
 }
 
-/* ---------------- Core actions (solo el botón) ---------------- */
+/* ---------------- Core actions: joystick y jalón ---------------- */
+/* La palanca se desplaza dentro de la base siguiendo tu dedo. */
+function setJoyVisual(){
+  bigBtn.style.setProperty('--joy-x', (joyNX * 30).toFixed(1) + 'px');
+  bigBtn.style.setProperty('--joy-y', (joyNY * 30).toFixed(1) + 'px');
+}
+function endAimVisual(){
+  joyNX = 0; joyNY = 0;
+  setJoyVisual();
+  bigBtn.classList.remove('aiming', 'pressed');
+  btnBase.classList.remove('aiming', 'ready');
+  update._readyShown = false;
+}
+/* Cancelar la mira sin lanzar: dedo interrumpido, granja/tienda,
+   menú o cambio de fase. No gasta lazo. */
+function cancelAim(){
+  var wasAiming = aiming;
+  aiming = false; aimSource = null; joyPointerId = null;
+  aimTargetBull = null; aimPerfect = false; aimReady = false;
+  aimLockAnnounced = false;
+  endAimVisual();
+  if (wasAiming && phase === 'aim')
+    setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
+}
+function startAim(source, pointerId, clientX, clientY){
+  if (aiming || phase !== 'aim' || attempts <= 0) return false;
+  if (entering || closingMenu || sheetOpen) return false;
+  audio();
+  aiming = true; aimSource = source;
+  joyPointerId = (pointerId === undefined ? null : pointerId);
+  aimTargetBull = null; aimPerfect = false; aimLockAnnounced = false;
+  bigBtn.classList.add('aiming');
+  btnBase.classList.add('aiming');
+  if (source === 'pointer') moveAimPointer(clientX, clientY);
+  else { resetAimPoint(); joyNX = 0; joyNY = 0; setJoyVisual(); }
+  setButton('APUNTA', 'Mueve el joystick para llevar el círculo sobre un toro; suelta para lanzar el lazo');
+  sfx.aimStart(); buzz(10);
+  live.textContent = 'Modo mira: mueve el joystick para llevar el círculo sobre un toro y suelta para lazar.';
+  return true;
+}
+/* Joystick absoluto: el centro de la base es el centro del corral
+   y la inclinación completa llega a los bordes del campo. */
+function moveAimPointer(clientX, clientY){
+  var r = btnBase.getBoundingClientRect();
+  var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var maxTravel = Math.max(30, r.width * 0.34);
+  var dx = clientX - cx, dy = clientY - cy;
+  var len = Math.sqrt(dx * dx + dy * dy);
+  var dead = 3;
+  if (len <= dead){ joyNX = 0; joyNY = 0; }
+  else {
+    var mag = Math.min(1, (len - dead) / (maxTravel - dead));
+    joyNX = dx / len * mag;
+    joyNY = dy / len * mag;
+  }
+  aimTX = W * 0.50 + joyNX * W * 0.44;
+  aimTY = H * 0.57 + joyNY * H * 0.21;
+  clampAim();
+  aimX = aimTX; aimY = aimTY;
+  setJoyVisual();
+}
+function moveAimKeyboard(dx, dy){
+  aimTX += dx * W * 0.045;
+  aimTY += dy * H * 0.035;
+  clampAim();
+  aimX = aimTX; aimY = aimTY;
+  joyNX = Math.max(-1, Math.min(1, (aimTX - W * 0.50) / (W * 0.44)));
+  joyNY = Math.max(-1, Math.min(1, (aimTY - H * 0.57) / (H * 0.21)));
+  setJoyVisual();
+}
+/* Soltar el botón lanza el lazo hacia donde quedó el círculo. */
+function releaseAim(){
+  if (!aiming || phase !== 'aim') return;
+  var info = findAimTarget();
+  aimX = aimTX; aimY = aimTY;
+  throwAimX = aimTX; throwAimY = aimTY;
+  aiming = false; aimSource = null; joyPointerId = null;
+  aimTargetBull = null; aimPerfect = false; aimReady = false;
+  aimLockAnnounced = false;
+  throwLasso(info);
+}
+function throwLasso(info){
+  if (attempts <= 0){ endAimVisual(); return; }
+  attempts--; updateHUD();
+  var best = info ? info.bull : null;
+  throwFrom = rightHand();
+  ropeTarget = best;
+  pendingPerfect = !!(info && info.perfect);
+  if (best){
+    /* El lazo vuela a donde el toro VA A ESTAR, no lo persigue:
+       el toro corre y entra solo en el aro. Entre más lejos el
+       carril, más tarda el vuelo. */
+    throwLane = best.lane;
+    throwDur = [0.46, 0.38, 0.30][best.lane];
+    var bw = bullW(best);
+    var predX = best.x + best.dir * best.speed * throwDur * 0.94;
+    ropeTo = { x: predX + best.dir * bw * 0.42, y: H * LANES[best.lane].y - bw * 0.36 };
+    throwLoopR = Math.max(22, bw * 0.30);
+  } else {
+    /* Sin toro en el radio: el aro cae justo donde apuntaste. */
+    throwLane = throwAimY < H * 0.545 ? 0 : (throwAimY < H * 0.715 ? 1 : 2);
+    throwDur = [0.46, 0.38, 0.30][throwLane];
+    ropeTo = { x: throwAimX, y: throwAimY };
+    throwLoopR = aimRadius() * 0.72;
+  }
+  phase = 'throw'; phaseT = 0; ropeT = 0;
+  endAimVisual();
+  sfx.throwIt(throwLane); buzz(18);
+  setButton('···', 'Lanzando el lazo');
+}
+function mashPull(){
+  if (phase !== 'pull' || !caught) return;
+  /* Cerca del final cada picada rinde menos: hay que picar más. */
+  pull.force = Math.min(1, pull.force + pull.gain * gainMult(pull.force));
+  tug = 1;
+  shake = Math.max(shake, 1.1 + pull.tier.str * 0.28 + pull.force * 1.6);
+  var nowMs = performance.now();
+  if (nowMs - lastMashSfx > 50){ lastMashSfx = nowMs; sfx.mash(pull.force); }
+  if (pull.force > 0.62 && Math.random() < 0.5) dust(W * 0.5, H * 0.99, 1);
+  if (pull.force >= 1) captureBull();
+}
+/* Pulsación simple: solo jala y reinicia. Apuntar es mantener. */
 function press(){
   if (phase === 'loading' || phase === 'menu' || entering || closingMenu || sheetOpen) return;
   audio();
   if (phase === 'over'){ resetGame(); return; }
-  if (phase === 'aim'){
-    if (attempts <= 0) return;
-    attempts--; updateHUD();
-    var zx = zoneX(), zh = zoneHalf(), best = null, bestD = 1e9;
-    bulls.forEach(function(b){
-      if (b.state !== 'run') return;
-      var d = Math.abs(b.x - zx);
-      if (d <= zh && d < bestD){ bestD = d; best = b; }
-    });
-    throwFrom = rightHand();
-    ropeTarget = best;
-    pendingPerfect = !!best && bestD <= zh * 0.38;
-    if (best){
-      /* El lazo vuela a donde el toro VA A ESTAR, no lo persigue:
-         el toro corre y entra solo en el aro. Entre más lejos el
-         carril, más tarda el vuelo. */
-      throwLane = best.lane;
-      throwDur = [0.46, 0.38, 0.30][best.lane];
-      var bw = bullW(best);
-      var predX = best.x + best.dir * best.speed * throwDur * 0.94;
-      ropeTo = { x: predX + best.dir * bw * 0.42, y: H * LANES[best.lane].y - bw * 0.36 };
-      throwLoopR = Math.max(20, bw * 0.30);
-    } else {
-      throwLane = 1;
-      throwDur = 0.36;
-      ropeTo = { x: zx + (Math.random() - 0.5) * zh * 0.6, y: H * LANES[1].y + 8 };
-      throwLoopR = 30;
-    }
-    phase = 'throw'; phaseT = 0; ropeT = 0;
-    sfx.throwIt(throwLane); buzz(18);
-    setButton('···', 'Lanzando el lazo');
-    btnBase.classList.remove('ready');
-  } else if (phase === 'pull' && caught){
-    /* Cerca del final cada picada rinde menos: hay que picar más. */
-    pull.force = Math.min(1, pull.force + pull.gain * gainMult(pull.force));
-    tug = 1;
-    shake = Math.max(shake, 1.1 + pull.tier.str * 0.28 + pull.force * 1.6);
-    var nowMs = performance.now();
-    if (nowMs - lastMashSfx > 50){ lastMashSfx = nowMs; sfx.mash(pull.force); }
-    if (pull.force > 0.62 && Math.random() < 0.5) dust(W * 0.5, H * 0.99, 1);
-    if (pull.force >= 1) captureBull();
-  }
+  if (phase === 'pull') mashPull();
 }
 function resolveThrow(){
   if (ropeTarget && ropeTarget.state === 'run'){
@@ -1354,9 +1494,9 @@ function resolveThrow(){
     phase = 'miss'; phaseT = 0;
     sfx.miss(); buzz(60);
     dust(ropeTo.x, ropeTo.y, 14);
-    popup(zoneX(), H * 0.30, '¡FALLASTE!', '#ffb3a7', 28);
+    popup(throwAimX, Math.max(H * 0.24, throwAimY - aimRadius() - 14), '¡FALLASTE!', '#ffb3a7', 28);
     setButton('···', 'El lazo cayó al suelo');
-    live.textContent = 'Fallaste el lazo.';
+    live.textContent = 'Fallaste: ningún toro quedó dentro del círculo.';
   }
 }
 function captureBull(){
@@ -1413,14 +1553,16 @@ function escapeBull(){
 }
 function endTurn(){
   caught = null;
+  cancelAim(); resetAimPoint();
   pullWrap.classList.add('idle');
   pullLabel.textContent = 'JALÓN';
   pullFill.style.transform = 'scaleX(0)';
   pullFill.style.background = '';
   if (attempts <= 0){ gameOver(); }
-  else { phase = 'aim'; setButton('¡LAZA!', 'Lanzar el lazo con el botón'); }
+  else { phase = 'aim'; setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo'); }
 }
 function gameOver(){
+  cancelAim();
   phase = 'over';
   btnBase.classList.remove('ready');
   var newRecord = score > bestScore && score > 0;
@@ -1470,25 +1612,43 @@ function update(dt){
   if (phase === 'capture') targetZoom = 1.14;
   camZoom += (targetZoom - camZoom) * Math.min(1, dt * 5);
 
-  /* El botón avisa cuándo lanzar: se ilumina y dice ¡AHORA! */
-  if (phase === 'aim'){
-    var zx = zoneX(), zh = zoneHalf();
-    var ready = bulls.some(function(b){ return b.state === 'run' && Math.abs(b.x - zx) <= zh; });
-    aimReady = ready;
-    if (ready !== update._readyShown){
-      update._readyShown = ready;
-      btnBase.classList.toggle('ready', ready);
+  /* Modo mira: el círculo sigue al joystick y el botón avisa
+     cuándo soltar. Sin mantener, no hay círculo en el campo. */
+  if (phase === 'aim' && aiming){
+    clampAim();
+    var ease = Math.min(1, dt * 30);
+    aimX += (aimTX - aimX) * ease;
+    aimY += (aimTY - aimY) * ease;
+    var aimInfo = findAimTarget();
+    aimTargetBull = aimInfo ? aimInfo.bull : null;
+    aimPerfect = !!(aimInfo && aimInfo.perfect);
+    aimReady = !!aimInfo;
+    if (aimReady && !aimLockAnnounced){
+      aimLockAnnounced = true;
+      sfx.lock(); buzz(14);
+    } else if (!aimReady){
+      aimLockAnnounced = false;
     }
-    setButton(ready ? '¡AHORA!' : '¡LAZA!', ready ? '¡Ahora! Lanza el lazo con el botón' : 'Lanzar el lazo con el botón');
+    if (aimReady !== update._readyShown){
+      update._readyShown = aimReady;
+      btnBase.classList.toggle('ready', aimReady);
+    }
+    setButton(aimReady ? '¡SUELTA!' : 'APUNTA',
+      aimReady ? '¡Toro en el círculo! Suelta el botón para lanzar el lazo'
+               : 'Mueve el joystick para llevar el círculo sobre un toro; suelta para lanzar el lazo');
   } else {
     aimReady = false;
+    if (phase === 'aim'){
+      aimTargetBull = null; aimPerfect = false;
+      setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
+    }
     if (phase !== 'pull' && update._readyShown){
       update._readyShown = false;
       btnBase.classList.remove('ready');
     }
   }
-  /* Tu lazo gira más rápido cuando un toro está en la mira. */
-  spinAngle += dt * (aimReady ? 12 : 7);
+  /* Tu lazo gira más rápido apuntando, y más con el toro en el círculo. */
+  spinAngle += dt * (aimReady ? 13 : (aiming ? 9.5 : 7));
 
   for (var lane = 0; lane < 3; lane++){
     if (!laneBusy(lane)){
@@ -1898,67 +2058,96 @@ function fenceSide(side){
   }
 }
 
-/* Mira dorada en el centro de tu vista. */
-function drawZone(){
-  var zx = zoneX(), zh = zoneHalf();
-  var top = H * 0.30, bot = H * 0.90;
-  var hot = bulls.some(function(b){ return b.state === 'run' && Math.abs(b.x - zx) <= zh; });
-  var perfectHot = bulls.some(function(b){ return b.state === 'run' && Math.abs(b.x - zx) <= zh * 0.38; });
-  var pulse = 0.5 + 0.5 * Math.sin(time * 5);
-  var a = hot ? 0.20 + pulse * 0.08 : 0.09 + pulse * 0.03;
-  ctx.fillStyle = 'rgba(255,201,60,' + a.toFixed(3) + ')';
-  ctx.fillRect(zx - zh, top, zh * 2, bot - top);
+/* Círculo de mira: el radio de caza que mueves con el joystick.
+   Solo existe mientras mantienes el botón; al soltar queda un eco
+   que se cierra donde cayó tu puntería mientras vuela el lazo. */
+function drawAim(){
+  if (phase === 'throw'){
+    var fade = Math.max(0, 1 - ropeT);
+    if (fade <= 0.02) return;
+    ctx.strokeStyle = 'rgba(255,217,100,' + (fade * 0.75).toFixed(3) + ')';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([9, 7]);
+    ctx.lineDashOffset = -time * 40;
+    ctx.beginPath();
+    ctx.arc(throwAimX, throwAimY, aimRadius() * (1 - ropeT * 0.35), 0, 6.29);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    return;
+  }
+  if (!aiming || phase !== 'aim') return;
+  var x = aimX, y = aimY, r = aimRadius();
+  var locked = aimReady, perfect = aimPerfect;
+  var pulse = locked ? 1 + Math.sin(time * 14) * 0.025 : 1;
+  var rr2 = r * pulse;
 
-  /* Franja de ¡PERFECTO! en el centro exacto. */
-  ctx.fillStyle = perfectHot ? 'rgba(255,233,100,.45)' : 'rgba(255,233,100,.16)';
-  ctx.fillRect(zx - zh * 0.38, top, zh * 0.76, bot - top);
-  ctx.strokeStyle = perfectHot ? '#fff3b0' : 'rgba(255,233,150,.55)';
-  ctx.lineWidth = perfectHot ? 3 : 1.8;
+  /* El campo se oscurece fuera del círculo: estás en modo mira. */
   ctx.beginPath();
-  ctx.moveTo(zx - zh * 0.38, top); ctx.lineTo(zx - zh * 0.38, bot);
-  ctx.moveTo(zx + zh * 0.38, top); ctx.lineTo(zx + zh * 0.38, bot);
-  ctx.stroke();
+  ctx.rect(0, 0, W, H);
+  ctx.arc(x, y, rr2, 0, 6.29, true);
+  ctx.fillStyle = 'rgba(42,20,6,.15)';
+  ctx.fill('evenodd');
 
-  ctx.strokeStyle = hot ? '#ffe29a' : 'rgba(255,220,140,.8)';
-  ctx.lineWidth = hot ? 3.5 : 2.5;
-  ctx.setLineDash([9, 7]);
-  ctx.lineDashOffset = -time * 26;
-  rr(zx - zh, top, zh * 2, bot - top, 16); ctx.stroke();
+  /* Guía punteada de tu mano al círculo. */
+  var hand = rightHand();
+  ctx.strokeStyle = 'rgba(255,220,140,.32)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4, 7]);
+  ctx.lineDashOffset = -time * 30;
+  ctx.beginPath(); ctx.moveTo(hand.x, hand.y - H * 0.06); ctx.lineTo(x, y); ctx.stroke();
   ctx.setLineDash([]);
 
-  /* Retícula central, como mira de tus ojos. */
-  /* La retícula se cierra conforme el toro se acerca al centro. */
-  var nearest = 1e9;
-  bulls.forEach(function(b){
-    if (b.state === 'run') nearest = Math.min(nearest, Math.abs(b.x - zx));
-  });
-  var contract = nearest < 1e8 ? 0.78 + 0.22 * Math.min(1, nearest / (zh * 1.7)) : 1;
-  var cy = H * 0.585;
-  var cr = Math.max(20, zh * 0.82) * contract * (hot ? 1 + Math.sin(time * 14) * 0.05 : 1);
-  ctx.strokeStyle = perfectHot ? '#fff3b0' : (hot ? '#ffc93c' : 'rgba(255,243,214,.75)');
-  ctx.lineWidth = hot ? 4 : 3;
-  ctx.beginPath(); ctx.arc(zx, cy, cr, 0, 6.29); ctx.stroke();
+  ctx.fillStyle = perfect ? 'rgba(255,233,100,.30)'
+                : locked  ? 'rgba(255,201,60,.20)' : 'rgba(255,201,60,.10)';
+  ctx.beginPath(); ctx.arc(x, y, rr2, 0, 6.29); ctx.fill();
+
+  /* Anillo interior: el centro de ¡PERFECTO! */
+  ctx.strokeStyle = perfect ? '#fff3b0' : 'rgba(255,233,150,.55)';
+  ctx.lineWidth = perfect ? 3 : 1.8;
+  ctx.setLineDash([5, 5]);
+  ctx.lineDashOffset = time * 18;
+  ctx.beginPath(); ctx.arc(x, y, rr2 * 0.36, 0, 6.29); ctx.stroke();
+  ctx.setLineDash([]);
+
+  /* El radio de caza, girando como tu lazo. */
+  ctx.strokeStyle = perfect ? '#fff3b0' : (locked ? '#ffc93c' : 'rgba(255,243,214,.92)');
+  ctx.lineWidth = locked ? 4.5 : 3.5;
+  ctx.setLineDash([11, 7]);
+  ctx.lineDashOffset = -time * (locked ? 48 : 26);
+  ctx.beginPath(); ctx.arc(x, y, rr2, 0, 6.29); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle = 'rgba(255,243,214,.45)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(x, y, Math.max(4, rr2 - 5), 0, 6.29); ctx.stroke();
+
+  /* Marcas cardinales y punto central. */
+  ctx.strokeStyle = locked ? '#ffc93c' : 'rgba(255,243,214,.85)';
+  ctx.lineWidth = locked ? 4 : 3;
+  ctx.lineCap = 'round';
   ctx.beginPath();
   [[0,-1],[0,1],[-1,0],[1,0]].forEach(function(d){
-    ctx.moveTo(zx + d[0] * (cr + 3), cy + d[1] * (cr + 3));
-    ctx.lineTo(zx + d[0] * (cr + 13), cy + d[1] * (cr + 13));
+    ctx.moveTo(x + d[0] * (rr2 + 4), y + d[1] * (rr2 + 4));
+    ctx.lineTo(x + d[0] * (rr2 + 13), y + d[1] * (rr2 + 13));
   });
   ctx.stroke();
-  ctx.fillStyle = perfectHot ? '#fff3b0' : (hot ? '#ffc93c' : 'rgba(255,243,214,.8)');
-  ctx.beginPath(); ctx.arc(zx, cy, 3.2, 0, 6.29); ctx.fill();
+  ctx.fillStyle = perfect ? '#fff3b0' : (locked ? '#ffc93c' : 'rgba(255,243,214,.9)');
+  ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 6.29); ctx.fill();
 
-  var label = perfectHot ? '¡PERFECTO!' : (hot ? '¡AHORA!' : 'TU MIRA');
-  var fontPx = Math.max(11, W * 0.032);
-  ctx.font = '800 ' + fontPx + 'px "Baloo 2", sans-serif';
-  var twKey = label + '@' + Math.round(fontPx);
-  if (!drawZone._tw) drawZone._tw = {};
-  var tw = drawZone._tw[twKey];
-  if (!tw){ tw = ctx.measureText(label).width + 18; drawZone._tw[twKey] = tw; }
-  ctx.fillStyle = hot ? '#c47f00' : 'rgba(92,52,16,.88)';
-  rr(zx - tw / 2, top - 13, tw, 24, 12); ctx.fill();
-  ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#fff3d6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(label, zx, top + 0.5);
+  if (locked){
+    var label = perfect ? '¡PERFECTO!' : '¡SUELTA!';
+    var fontPx = Math.max(12, W * 0.034);
+    ctx.font = '800 ' + fontPx + 'px "Baloo 2", sans-serif';
+    var twKey = label + '@' + Math.round(fontPx);
+    if (!drawAim._tw) drawAim._tw = {};
+    var tw = drawAim._tw[twKey];
+    if (!tw){ tw = ctx.measureText(label).width + 20; drawAim._tw[twKey] = tw; }
+    var ly = Math.max(16, y - rr2 - 18);
+    ctx.fillStyle = '#c47f00';
+    rr(x - tw / 2, ly - 12, tw, 24, 12); ctx.fill();
+    ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff3d6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, x, ly + 0.5);
+  }
 }
 
 /* ---------- Toro de lado (corriendo) ---------- */
@@ -2214,7 +2403,7 @@ function drawBullFront(b){
 
 function drawBadge(b, x, y, scale){
   if (b.state === 'captured') return;
-  var inZone = b.state === 'run' && Math.abs(b.x - zoneX()) <= zoneHalf();
+  var inZone = aiming && aimTargetBull === b;
   var s = 0.72 + scale * 0.45;
   var pulse = inZone ? 1 + Math.sin(time * 14) * 0.10 : 1;
   var bw = 54 * s * pulse, bh = 40 * s * pulse;
@@ -2465,14 +2654,14 @@ function drawForeground(){
   }
   if (phase !== 'throw' && phase !== 'miss' && !pulling){
     /* Tu lazo girando sobre tu mano derecha, listo para salir.
-       Cuando un toro entra a la mira gira más rápido y se dora. */
+       Apuntando gira más rápido, y se dora con el toro en el círculo. */
     var loopCx = rh.x + Math.cos(spinAngle) * W * 0.030;
     var loopCy = rh.y - H * 0.115 + Math.sin(spinAngle * 2) * H * 0.008;
-    var loopRx = Math.min(W, H) * 0.145 * (aimReady ? 1.07 + Math.sin(time * 16) * 0.03 : 1);
+    var loopRx = Math.min(W, H) * 0.145 * (aimReady ? 1.07 + Math.sin(time * 16) * 0.03 : (aiming ? 1.04 : 1));
     var loopRy = Math.abs(loopRx * (0.34 + 0.10 * Math.sin(spinAngle)));
     ctx.strokeStyle = 'rgba(90,55,20,.4)'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.ellipse(loopCx, loopCy + 3, loopRx, loopRy, Math.sin(spinAngle) * 0.22, 0, 6.29); ctx.stroke();
-    ctx.strokeStyle = aimReady ? '#ffd964' : '#e3c288'; ctx.lineWidth = 4.5;
+    ctx.strokeStyle = aimReady ? '#ffd964' : (aiming ? '#f0d49a' : '#e3c288'); ctx.lineWidth = 4.5;
     ctx.beginPath(); ctx.ellipse(loopCx, loopCy, loopRx, loopRy, Math.sin(spinAngle) * 0.22, 0, 6.29); ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(rh.x, rh.y - 6);
@@ -2591,7 +2780,6 @@ function draw(){
                     (Math.random() - 0.5) * shake * 2.2 + shakeY);
   }
   drawBackground();
-  if (phase !== 'menu' && phase !== 'loading' && phase !== 'pull' && phase !== 'capture') drawZone();
 
   for (var lanePass = 0; lanePass < 3; lanePass++){
     for (var bIdx = 0; bIdx < bulls.length; bIdx++){
@@ -2607,6 +2795,7 @@ function draw(){
     if (cb.state === 'caught' || cb.state === 'captured') drawBullFront(cb);
   }
 
+  drawAim();
   drawParticles();
   drawRope();
   drawForeground();
@@ -2627,7 +2816,7 @@ function draw(){
   ctx.restore();
 }
 
-/* ---------------- Loop & input: SOLO el botón ---------------- */
+/* ---------------- Loop & input: joystick y jalón ---------------- */
 /* Simulación a paso fijo (120/s): el movimiento, el desgaste del
    jalón y los tirones avanzan igual aunque la pantalla entregue
    cuadros irregulares. Eso es lo que se sentía como FPS inestable:
@@ -2679,22 +2868,58 @@ function pressVisual(){
   bigBtn.classList.add('pressed');
   setTimeout(function(){ bigBtn.classList.remove('pressed'); }, 90);
 }
-var lastButtonPress = 0;
-function buttonPress(){
-  lastButtonPress = performance.now();
-  pressVisual(); press();
-}
-/* El lazo sale SOLO con el botón rojo. La pantalla no se toca:
-   el canvas no tiene ningún listener de toque. */
+var lastButtonPointer = 0;
+/* Todo se hace con el botón rojo: la pantalla del corral no se toca.
+   En la mira el botón es joystick (mantener, mover, soltar para
+   lazar); jalando, se pica rápido como siempre. */
 bigBtn.addEventListener('pointerdown', function(e){
   e.preventDefault();
-  buttonPress();
+  lastButtonPointer = performance.now();
+  if (phase === 'aim'){
+    if (startAim('pointer', e.pointerId, e.clientX, e.clientY)){
+      try { bigBtn.setPointerCapture(e.pointerId); } catch(err){}
+    }
+  } else if (phase === 'pull' || phase === 'over'){
+    pressVisual(); press();
+  }
+});
+bigBtn.addEventListener('pointermove', function(e){
+  if (aiming && aimSource === 'pointer' && e.pointerId === joyPointerId){
+    e.preventDefault();
+    lastButtonPointer = performance.now();
+    moveAimPointer(e.clientX, e.clientY);
+  }
+});
+bigBtn.addEventListener('pointerup', function(e){
+  lastButtonPointer = performance.now();
+  if (aiming && aimSource === 'pointer' && e.pointerId === joyPointerId){
+    e.preventDefault();
+    releaseAim();
+  } else {
+    bigBtn.classList.remove('pressed');
+  }
+});
+bigBtn.addEventListener('pointercancel', function(e){
+  lastButtonPointer = performance.now();
+  if (aiming && aimSource === 'pointer' && e.pointerId === joyPointerId) cancelAim();
+  bigBtn.classList.remove('pressed');
+});
+bigBtn.addEventListener('lostpointercapture', function(e){
+  if (aiming && aimSource === 'pointer' && e.pointerId === joyPointerId) cancelAim();
 });
 bigBtn.addEventListener('click', function(){
-  /* Respaldo para Enter / tecnología asistiva; ignora el click que
-     sigue a la pulsación para que un toque nunca cuente doble. */
-  if (performance.now() - lastButtonPress > 500) buttonPress();
+  /* Respaldo para Enter / tecnología asistiva: un toque activa la
+     mira y el siguiente suelta el lazo. Ignora el click que sigue
+     al dedo para que soltar nunca cuente doble. */
+  if (performance.now() - lastButtonPointer <= 500) return;
+  if (phase === 'aim'){
+    if (aiming && aimSource === 'toggle') releaseAim();
+    else if (!aiming) startAim('toggle', null);
+  } else if (phase === 'pull' || phase === 'over'){
+    pressVisual(); press();
+  }
 });
+window.addEventListener('blur', function(){ if (aiming) cancelAim(); });
 document.addEventListener('keydown', function(e){
   var isSpace = (e.code === 'Space' || e.key === ' ');
   if (sheetOpen){
@@ -2715,9 +2940,39 @@ document.addEventListener('keydown', function(e){
     }
     return;
   }
+  var arrow = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1],
+                a:[-1,0], d:[1,0], w:[0,-1], s:[0,1],
+                A:[-1,0], D:[1,0], W:[0,-1], S:[0,1] }[e.key];
+  if (arrow && phase === 'aim'){
+    e.preventDefault();
+    if (aiming) moveAimKeyboard(arrow[0], arrow[1]);
+    return;
+  }
+  if (e.key === 'Enter' && document.activeElement === bigBtn){
+    /* Enter alterna la mira: una vez apunta, la otra suelta. */
+    e.preventDefault();
+    if (e.repeat) return;
+    lastButtonPointer = performance.now();
+    if (phase === 'aim'){
+      if (aiming && aimSource === 'toggle') releaseAim();
+      else if (!aiming) startAim('toggle', null);
+    } else if (phase === 'pull' || phase === 'over'){ pressVisual(); press(); }
+    return;
+  }
   if (isSpace){
     e.preventDefault();
-    if (!e.repeat) buttonPress();
+    if (e.repeat) return;
+    lastButtonPointer = performance.now();
+    if (phase === 'aim') startAim('keyboard', null);
+    else if (phase === 'pull' || phase === 'over'){ pressVisual(); press(); }
+  }
+});
+document.addEventListener('keyup', function(e){
+  var isSpace = (e.code === 'Space' || e.key === ' ');
+  if (isSpace && aiming && aimSource === 'keyboard'){
+    e.preventDefault();
+    lastButtonPointer = performance.now();
+    releaseAim();
   }
 });
 document.getElementById('againBtn').addEventListener('click', function(){
@@ -2753,12 +3008,13 @@ function startGame(){
     mainMenu.classList.add('hidden');
     mainMenu.classList.remove('entering');
     entering = false;
-    live.textContent = '¡A lazar! Pulsa el botón rojo cuando un toro entre a tu mira dorada.';
+    live.textContent = '¡A lazar! Mantén el botón rojo como joystick, lleva el círculo sobre un toro y suelta para lanzar el lazo.';
     bigBtn.focus({ preventScroll: true });
   }, DOOR_MS);
 }
 function toMenu(){
   if (phase === 'loading' || phase === 'menu' || entering || closingMenu) return;
+  cancelAim();
   overlay.classList.remove('show');
   closingMenu = true;
   refreshBestLine();
@@ -2794,7 +3050,7 @@ var diffDesc = document.getElementById('diffDesc');
 var DIFF_DESCS = {
   facil: 'Toros más lentos y el jalón perdona más.',
   normal: 'El rodeo como debe ser.',
-  dificil: 'Toros rápidos, mira chica y jalón bravo.'
+  dificil: 'Toros rápidos, círculo chico y jalón bravo.'
 };
 diffBtns.forEach(function(btn){
   btn.addEventListener('click', function(){
@@ -2872,6 +3128,7 @@ function renderFarm(){
 }
 function openSheet(which){
   if (phase === 'loading' || phase === 'menu' || entering || closingMenu || sheetOpen) return;
+  cancelAim();
   sheetOpen = which;
   if (which === 'farm'){
     renderFarm();
@@ -2967,18 +3224,22 @@ function warmDraw(fn){
 }
 function warmSideBulls(){
   var savedBulls = bulls, savedParticles = particles, savedPopups = popups;
-  var savedPhase = phase, savedAim = aimReady;
+  var savedPhase = phase, savedAim = aimReady, savedAiming = aiming;
+  var savedAimTarget = aimTargetBull;
   bulls = []; particles = []; popups = [];
   try {
     VALUES.forEach(function(v, i){
       spawnBull(i % 3, W * (0.16 + (i % 4) * 0.21), v);
     });
-    if (bulls[3]) bulls[3].x = zoneX();   /* mira encendida */
+    if (bulls[3]) bulls[3].x = W * 0.50;   /* toro bajo el círculo */
     warmDraw(function(){
       for (var r = 0; r < 3; r++){
-        phase = 'aim'; aimReady = (r % 2 === 0);
+        phase = 'aim'; aiming = (r % 2 === 0); aimReady = aiming;
+        aimPerfect = (r === 0);
+        aimX = aimTX = W * 0.50; aimY = aimTY = H * 0.57;
+        aimTargetBull = aiming ? bulls[3] : null;
         drawBackground();
-        drawZone();
+        drawAim();
         bulls.forEach(function(b){ drawBullSide(b); });
         drawForeground();
         drawParticles();
@@ -2987,7 +3248,8 @@ function warmSideBulls(){
     });
   } finally {
     bulls = savedBulls; particles = savedParticles; popups = savedPopups;
-    phase = savedPhase; aimReady = savedAim;
+    phase = savedPhase; aimReady = savedAim; aiming = savedAiming;
+    aimTargetBull = savedAimTarget; aimPerfect = false;
   }
 }
 function warmFrontAndRope(){
@@ -3055,9 +3317,9 @@ function warmEffects(){
         drawPopups();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.font = '32px "Rye", serif'; ctx.fillStyle = '#fff';
-        ctx.fillText('¡LAZA! ¡JALA! 0123456789', W / 2, H * 0.2);
+        ctx.fillText('MANTÉN ¡SUELTA! ¡JALA! 0123456789', W / 2, H * 0.2);
         ctx.font = '800 20px "Baloo 2", sans-serif';
-        ctx.fillText('PUNTOS NIVEL LAZOS ¡AHORA!', W / 2, H * 0.65);
+        ctx.fillText('PUNTOS NIVEL LAZOS APUNTA', W / 2, H * 0.65);
       }
     });
   } finally {
