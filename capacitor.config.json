@@ -1,0 +1,7 @@
+{
+  "appId": "com.daniel.maquinita.torito",
+  "appName": "Maquinita Torito",
+  "webDir": "www",
+  "backgroundColor": "#2a1608",
+  "android": { "allowMixedContent": false }
+}
