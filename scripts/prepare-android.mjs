@@ -31,7 +31,7 @@ if (!gradle.includes("maquinitaSigning")) {
         }
     }
     buildTypes {`);
-  gradle = gradle.replace(/(release\s*\{)/, `$1
+  gradle = gradle.replace(/(buildTypes\s*\{\s*release\s*\{)/, `$1
             signingConfig signingConfigs.release`);
 }
 writeFileSync("android/app/build.gradle", gradle);
