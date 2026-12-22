@@ -14,6 +14,26 @@ const versionCode = maj * 10000 + min * 100 + pat;
 let gradle = readFileSync("android/app/build.gradle", "utf8");
 gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`)
                .replace(/versionName\s+"[^"]*"/, `versionName "${pkg.version}"`);
+
+// Firma de release estable, sin secretos de GitHub: la llave de desarrollo
+// viaja en el repo como resources/signing-key.b64 y el workflow la decodifica
+// a MAQUINITA_KEYSTORE_PATH. Contraseña de desarrollo conocida solo para este
+// juego gratuito; variables de entorno la pueden sobreescribir.
+if (!gradle.includes("maquinitaSigning")) {
+  gradle = gradle.replace(/buildTypes\s*\{/, `signingConfigs {
+        // maquinitaSigning
+        release {
+            storeFile file(System.getenv("MAQUINITA_KEYSTORE_PATH") ?: "maquinita.keystore")
+            storePassword System.getenv("MAQUINITA_KEYSTORE_PASSWORD") ?: "maquinita-torito"
+            keyAlias System.getenv("MAQUINITA_KEY_ALIAS") ?: "maquinita"
+            keyPassword System.getenv("MAQUINITA_KEY_PASSWORD") ?: "maquinita-torito"
+            storeType "PKCS12"
+        }
+    }
+    buildTypes {`);
+  gradle = gradle.replace(/(release\s*\{)/, `$1
+            signingConfig signingConfigs.release`);
+}
 writeFileSync("android/app/build.gradle", gradle);
 
 // Manifiesto: vertical + tema pantalla completa

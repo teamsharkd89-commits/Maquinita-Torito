@@ -5,3 +5,8 @@ android/.gradle/
 *.apk
 *.aab
 .DS_Store
+signing/
+*.keystore
+*.jks
+# Llave de firma de desarrollo del juego: SÍ va en el repo (sin secretos)
+!resources/signing-key.b64

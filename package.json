@@ -1,6 +1,6 @@
 {
   "name": "maquinita-torito",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Maquinita Torito — juego de un botón, laza toros y jala rápido. Solo puntos.",
   "scripts": {
