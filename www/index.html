@@ -63,13 +63,9 @@
   }
   .plaque .lbl{ font-size:11px; font-weight:800; letter-spacing:2px; color:var(--gold-soft); line-height:1.1; }
   .plaque .val{ font-size:22px; font-weight:800; line-height:1.05; color:#fff; font-variant-numeric:tabular-nums; }
-  #lazosDots{ display:flex; gap:1.5px; justify-content:center; margin-top:5px; flex-wrap:nowrap; }
-  #lazosDots i{
-    width:8.5px; height:8.5px; border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #fff3c4, var(--gold) 60%, #c47f00);
-    box-shadow:0 0 6px rgba(255,200,60,.8); display:block;
-  }
-  #lazosDots i.spent{ background:#4a3220; box-shadow:none; }
+  .plaque .val.small{ font-size:16.5px; padding-top:4px; letter-spacing:.4px; white-space:nowrap; }
+  .plaque.boss-plaque{ border-color:#e8a812; box-shadow:inset 0 0 0 2px rgba(0,0,0,.5), 0 0 12px rgba(255,190,60,.35); }
+  .plaque.boss-plaque .val{ color:var(--gold); }
 
   /* ---------- Scene ---------- */
   .stage{ position:relative; flex:1 1 auto; min-height:0; margin:0; overflow:hidden; background:#f7b267; }
@@ -398,6 +394,69 @@
   #updateFill{ height:100%; width:100%; transform:scaleX(0); transform-origin:left center; background:linear-gradient(90deg,#3fae4a,#8ee63f); }
   .update-status{ margin:7px 0 0; font-size:13.5px; font-weight:700; color:var(--cream); min-height:17px; }
 
+  /* ---------- Mapa de granjas ---------- */
+  .farm-map{ width:min(560px,100%); display:flex; flex-direction:column; gap:18px; }
+  .farm-section{ border-radius:18px; padding:12px; background:rgba(0,0,0,.26); border:2px solid rgba(160,106,44,.65); }
+  .farm-section.current{ border-color:var(--gold); box-shadow:0 0 16px rgba(255,190,60,.35); }
+  .farm-head{
+    position:relative; overflow:hidden; border-radius:13px; padding:12px 14px 11px;
+    border:3px solid #3c2110; color:#fff; text-align:left;
+    box-shadow:inset 0 0 0 2px rgba(255,243,214,.35);
+  }
+  .farm-head::after{ content:""; position:absolute; inset:auto 0 0 0; height:46%;
+    background:linear-gradient(180deg, transparent, rgba(30,14,4,.55)); pointer-events:none; }
+  .farm-head.locked{ filter:grayscale(.85) brightness(.62); }
+  .farm-head h3{ position:relative; z-index:1; margin:0; font-family:"Rye",serif; font-weight:400;
+    font-size:23px; letter-spacing:.6px; text-shadow:0 2px 0 rgba(0,0,0,.55); }
+  .farm-head .farm-desc{ position:relative; z-index:1; margin:3px 0 0; font-size:14.5px; font-weight:700;
+    text-shadow:0 1px 3px rgba(0,0,0,.7); max-width:92%; }
+  .farm-head .farm-boss{ position:relative; z-index:1; margin:7px 0 0; font-size:14px; font-weight:800; color:#ffe29a;
+    text-shadow:0 1px 3px rgba(0,0,0,.8); }
+  .farm-status{ position:absolute; z-index:2; top:10px; right:10px; padding:3px 10px; border-radius:999px;
+    background:rgba(30,14,4,.72); border:2px solid rgba(255,226,154,.8); color:#ffe29a;
+    font-size:11.5px; font-weight:800; letter-spacing:.8px; }
+  .farm-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:11px; }
+  .farm-cards .bull-card{ padding:8px 5px 9px; }
+  .farm-cards .bull-card .bull-name{ font-size:13.5px; }
+  .farm-cards .bull-card .bull-pts{ font-size:13px; padding:1px 9px; }
+  .farm-cards .bull-card .bull-state{ font-size:10.5px; }
+  .bull-card.boss-card{ border-color:#a86e00; box-shadow:inset 0 0 0 2px rgba(255,240,179,.8), 0 0 14px rgba(255,190,60,.45); }
+  .bull-card .boss-pill{ position:absolute; top:20px; left:6px; padding:1px 8px; border-radius:999px;
+    background:linear-gradient(180deg,#ff5a4e,#9c130e); border:2px solid #ffc93c; color:#fff3d6;
+    font-size:10.5px; font-weight:800; letter-spacing:.6px; z-index:1; }
+  .travel-btn{
+    width:100%; margin-top:11px; font-family:inherit; font-size:16.5px; font-weight:800; letter-spacing:.5px;
+    color:#fff; background:linear-gradient(180deg,#57b84f,#2e8b3a 58%,#1f6b2a);
+    border:3px solid #14501e; border-radius:999px; padding:10px 16px; cursor:pointer; min-height:50px;
+    box-shadow:0 4px 0 #14501e, 0 7px 14px rgba(0,0,0,.35);
+  }
+  .travel-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #14501e; }
+  .travel-btn:disabled{ background:linear-gradient(180deg,#9a8a76,#7a6a56); border-color:#57493a;
+    box-shadow:0 4px 0 #57493a; cursor:default; opacity:.9; }
+  .travel-btn.here{ background:linear-gradient(180deg,#ffe29a,var(--gold) 60%,#e8a812);
+    border-color:#8a5a00; color:#4a2400; box-shadow:0 4px 0 #8a5a00; }
+
+  /* ---------- Celebración: puertas de la nueva granja ---------- */
+  .celeb-doors{
+    position:relative; height:118px; margin:10px auto 4px; width:min(280px,88%);
+    border:4px solid #3c2110; border-radius:12px; overflow:hidden; perspective:700px;
+    background:linear-gradient(180deg,#7ec8e3,#ffd98a 60%,#ff9e5e);
+  }
+  .celeb-doors .celeb-sun{ position:absolute; left:50%; top:34%; width:44px; height:44px; margin:-22px 0 0 -22px;
+    border-radius:50%; background:#fff3b0; box-shadow:0 0 30px 14px rgba(255,220,130,.8); }
+  .celeb-door{ position:absolute; top:0; bottom:0; width:50.5%; z-index:2;
+    background:repeating-linear-gradient(90deg,#7a4a22 0 30px,#5a3418 30px 33px,#8a5527 33px 63px,#3c2110 63px 66px);
+    box-shadow:inset 0 0 34px rgba(0,0,0,.45); }
+  .celeb-door.left{ left:0; transform-origin:left center; border-right:4px solid #2a1608; }
+  .celeb-door.right{ right:0; transform-origin:right center; border-left:4px solid #2a1608; }
+  .overlay.show .celeb-door.left{ animation:celebOpenL 1.1s cubic-bezier(.72,0,.24,1) .25s both; }
+  .overlay.show .celeb-door.right{ animation:celebOpenR 1.1s cubic-bezier(.72,0,.24,1) .25s both; }
+  @keyframes celebOpenL{ to{ transform:rotateY(-78deg); filter:brightness(.72); } }
+  @keyframes celebOpenR{ to{ transform:rotateY(78deg); filter:brightness(.72); } }
+  @media (prefers-reduced-motion: reduce){
+    .overlay.show .celeb-door.left, .overlay.show .celeb-door.right{ animation-duration:.01s; animation-delay:0s; }
+  }
+
   /* ---------- Loading screen & main menu ---------- */
   /* Pantallas completas, fuera de la maquinita: primero cargas,
      luego llegas a la puerta del corral y al jugar entras. */
@@ -723,27 +782,26 @@
     <h1>TORO MANIA</h1>
     <div class="hud">
       <div class="plaque"><div class="lbl">DINERO</div><div class="val" id="scoreVal">$0</div></div>
-      <div class="plaque"><div class="lbl">NIVEL</div><div class="val" id="levelVal">1</div></div>
-      <div class="plaque"><div class="lbl">LAZOS</div><div id="lazosDots" aria-hidden="true"></div></div>
+      <div class="plaque"><div class="lbl">GRANJA</div><div class="val small" id="farmVal">EL SOL</div></div>
+      <div class="plaque boss-plaque"><div class="lbl">★ JEFE</div><div class="val small" id="bossVal">JADE</div></div>
     </div>
   </header>
 
   <div class="stage" id="stage">
     <canvas id="game" aria-label="Vista en primera persona de un corral: tus manos y tu lazo abajo, toros corriendo enfrente. Mantén el botón rojo como joystick para mover el círculo de mira sobre los toros y suéltalo para lanzar el lazo."></canvas>
     <div class="overlay" id="overlay">
-      <div class="sign" role="dialog" aria-labelledby="overTitle">
-        <h2 id="overTitle">¡FIN DE LA PARTIDA!</h2>
-        <div class="final"><span id="finalScore">$0</span> <small>ganados</small></div>
-        <p class="phrase" id="finalPhrase"></p>
-        <div class="stats">
-          <div><b id="statCaught">0</b><span>TOROS</span></div>
-          <div><b id="statBest">0</b><span>MEJOR TORO</span></div>
-          <div><b id="statStreak">0</b><span>RACHA MÁX</span></div>
+      <div class="sign" role="dialog" aria-labelledby="celebTitle">
+        <h2 id="celebTitle">¡GRANJA DESBLOQUEADA!</h2>
+        <div class="celeb-doors" aria-hidden="true">
+          <div class="celeb-sun"></div>
+          <div class="celeb-door left"></div>
+          <div class="celeb-door right"></div>
         </div>
+        <div class="final" id="celebFarm" style="font-size:34px">Granja La Bruma</div>
+        <p class="phrase" id="celebPhrase"></p>
         <div class="sign-btns">
-          <button class="again" id="againBtn" type="button">¡JUGAR OTRA VEZ!</button>
-          <button class="menu-btn" id="overShopBtn" type="button">TIENDA</button>
-          <button class="menu-btn" id="menuReturnBtn" type="button">MENÚ</button>
+          <button class="again" id="celebGoBtn" type="button">¡IR AHORA!</button>
+          <button class="menu-btn" id="celebStayBtn" type="button">SEGUIR AQUÍ</button>
         </div>
       </div>
     </div>
@@ -773,7 +831,7 @@
 
   <div class="controls">
     <div class="side">
-      <button class="sidebtn" id="farmBtn" type="button" aria-label="Abrir la granja: toros coleccionados">
+      <button class="sidebtn" id="farmBtn" type="button" aria-label="Abrir el mapa de granjas y tu colección">
         <svg viewBox="0 0 96 72" aria-hidden="true">
           <circle cx="80" cy="13" r="8" fill="#fff3b0"/>
           <path d="M10 66 L10 34 L48 10 L86 34 L86 66 Z" fill="#b13a2e" stroke="#5c130d" stroke-width="3" stroke-linejoin="round"/>
@@ -810,16 +868,16 @@
   </div>
 
 
-  <!-- Granja: un toro de cada tipo, separado por puntaje -->
+  <!-- Mapa de granjas: viaja entre las desbloqueadas y mira tu colección -->
   <div class="sheet" id="farmSheet" role="dialog" aria-modal="true" aria-labelledby="farmTitle">
     <div class="sheet-head">
       <span class="spacer" aria-hidden="true"></span>
-      <h2 class="sheet-title" id="farmTitle">LA GRANJA</h2>
-      <button class="sheet-close" id="farmClose" type="button" aria-label="Cerrar la granja">✕</button>
+      <h2 class="sheet-title" id="farmTitle">LAS GRANJAS</h2>
+      <button class="sheet-close" id="farmClose" type="button" aria-label="Cerrar el mapa de granjas">✕</button>
     </div>
     <p class="sheet-sub" id="farmSub"></p>
-    <div class="barn-grid" id="barnGrid"></div>
-    <button class="sheet-back" id="farmBack" type="button">VOLVER AL CORRAL</button>
+    <div class="farm-map" id="farmMap"></div>
+    <button class="sheet-back" id="farmBack" type="button">VOLVER</button>
   </div>
 
   <!-- Tienda: cuerda, sniper y balas -->
@@ -838,7 +896,7 @@
   <div class="scrn" id="loadingScreen" role="status" aria-label="Cargando el juego">
     <div class="bulbs load-bulbs" aria-hidden="true"></div>
     <h2 class="load-title">TORO<br>MANIA</h2>
-    <p class="load-sub">Caza toros, gana dinero y mejora tu cuerda</p>
+    <p class="load-sub">4 granjas, 4 jefes: caza al jefe y abre la siguiente</p>
     <div class="load-lasso" aria-hidden="true"><span>★</span></div>
     <div class="load-bar" aria-hidden="true"><div id="loadFill"></div></div>
     <div id="loadPct">0%</div>
@@ -883,9 +941,9 @@
         <circle cx="60" cy="76" r="7" fill="none" stroke="#ffc93c" stroke-width="3.5"/>
       </svg>
       <h2 class="menu-title" id="menuTitle">TORO MANIA</h2>
-      <p class="menu-sub">Caza toros por <b>dinero</b>, mejora tu <b>cuerda</b> en la tienda y duerme a los bravos con el <b>sniper</b>. El botón rojo es tu joystick de mira: mantén, apunta y suelta.</p>
+      <p class="menu-sub"><b>4 granjas</b>, cada una con su <b>toro jefe</b>. Caza toros por <b>dinero</b>, mejora tu <b>cuerda</b> y caza al jefe para abrir la siguiente granja. Sin límite de lazos: juega lo que quieras.</p>
       <button class="play-btn" id="playBtn" type="button">¡JUGAR!</button>
-      <p class="play-sub">10 LAZOS · GANA DINERO · 12 TOROS</p>
+      <p class="play-sub" id="playSub">RANCHO EL SOL · JEFE: EL TORO DE JADE</p>
 
       <p class="diff-lbl" id="diffLbl">DIFICULTAD</p>
       <div class="diff-row" role="group" aria-labelledby="diffLbl">
@@ -898,21 +956,23 @@
       <div class="menu-row">
         <button class="menu-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="howPanel">CÓMO JUGAR</button>
         <button class="menu-btn" id="menuSoundBtn" type="button" aria-pressed="false">SONIDO: SÍ</button>
+        <button class="menu-btn" id="menuFarmBtn" type="button">GRANJAS</button>
         <button class="menu-btn" id="menuShopBtn" type="button">TIENDA</button>
       </div>
 
       <div class="howto-panel" id="howPanel">
         <ol>
-          <li><b>Mantén</b> el botón rojo y muévelo como <b>joystick</b>: lleva el círculo sobre un toro y <b>suelta</b> para lazar. Cada toro paga su valor en <b>dinero</b>.</li>
+          <li><b>Mantén</b> el botón rojo y muévelo como <b>joystick</b>: lleva el círculo sobre un toro y <b>suelta</b> para lazar. Cada toro paga su valor en <b>dinero</b>. No hay límite de lazos ni fin de partida: si fallas, solo pierdes tiempo.</li>
           <li>Lazado el toro, pica el botón <b>muy rápido</b> para jalarlo. Ojo: puede dar <b>tirones en cualquier momento</b> y cada tanto <b>muerde la cuerda</b> para romperla y escaparse solo. Vigila la barra <b>CUERDA</b>.</li>
-          <li>Si el toro es <b>demasiado grande</b> para tu cuerda, se rompe al instante. En la <b>TIENDA</b> mejoras la dureza de la cuerda (cambia de aspecto) y compras el <b>sniper dormilón</b> y sus balas: un disparo duerme al toro unos segundos según su tamaño, y dormido no jala ni muerde.</li>
+          <li>Cada granja tiene un <b>toro jefe</b> con corona que aparece de vez en cuando. <b>Cázalo para desbloquear la siguiente granja.</b> Si se te escapa, tendrás que esperar a que vuelva.</li>
+          <li>El jefe es <b>demasiado grande</b> para la cuerda débil: se rompe. Farmea dinero, mejora la <b>cuerda</b> en la <b>TIENDA</b> y compra el <b>sniper dormilón</b> y sus balas para dormirlo mientras jalas.</li>
         </ol>
-        <p>Los toros grandes <b>corren más rápido</b> y pagan mucho más. El dinero se queda contigo entre partidas: gástalo en cuerda y balas para cazar a los de <b>$450</b> y <b>$600</b>.</p>
+        <p>En la <b>casita GRANJA</b> está el mapa: viaja entre las granjas desbloqueadas y mira tu colección. Cada granja paga más… y su jefe pelea más.</p>
       </div>
 
       <p class="best-line" id="bestLine"></p>
       <div class="update-box">
-        <span class="version-line" id="versionLine">TORO MANIA v2.0</span>
+        <span class="version-line" id="versionLine">TORO MANIA v2.1.0</span>
         <button class="update-btn" id="updateBtn" type="button">BUSCAR ACTUALIZACIÓN</button>
         <div class="update-bar" id="updateBar"><div id="updateFill"></div></div>
         <p class="update-status" id="updateStatus"></p>
@@ -934,15 +994,15 @@ var bigBtn = document.getElementById('bigBtn');
 var btnBase = document.getElementById('btnBase');
 var overlay = document.getElementById('overlay');
 var scoreVal = document.getElementById('scoreVal');
-var levelVal = document.getElementById('levelVal');
+var farmVal = document.getElementById('farmVal');
+var bossVal = document.getElementById('bossVal');
 var farmBtn = document.getElementById('farmBtn');
 var farmBadge = document.getElementById('farmBadge');
 var shopBtn = document.getElementById('shopBtn');
 var farmSheet = document.getElementById('farmSheet');
 var shopSheet = document.getElementById('shopSheet');
-var barnGrid = document.getElementById('barnGrid');
+var farmMap = document.getElementById('farmMap');
 var farmSub = document.getElementById('farmSub');
-var lazosDots = document.getElementById('lazosDots');
 var pullWrap = document.getElementById('pullWrap');
 var pullLabel = document.getElementById('pullLabel');
 var pullFill = document.getElementById('pullFill');
@@ -1057,7 +1117,8 @@ var sfx = {
   shot:    function(){ noiseBurst(0.28, 0.34, 2600, 240); tone(120, 0.30, 'sine', 0.26, 45); },
   sleep:   function(){ [660, 520, 392].forEach(function(f,i){ tone(f, 0.22, 'sine', 0.13, null, i*0.11); }); },
   buy:     function(){ [880, 1175, 1568].forEach(function(f,i){ tone(f, 0.14, 'triangle', 0.16, null, i*0.06); }); },
-  over:    function(){ [659,523,392,523].forEach(function(f,i){ tone(f, 0.26, 'triangle', 0.18, null, i*0.14); }); }
+  boss:    function(){ [196,196,262,196].forEach(function(f,i){ tone(f, 0.24, 'sawtooth', 0.10, f*0.94, i*0.16); }); noiseBurst(0.5, 0.10, 500, 180); },
+  unlock:  function(){ [392,523,659,784,1047].forEach(function(f,i){ tone(f, 0.30, 'triangle', 0.20, null, i*0.11); }); }
 };
 function buzz(p){ if (navigator.vibrate) { try { navigator.vibrate(p); } catch(e){} } }
 
@@ -1099,15 +1160,15 @@ var MAX_STR = 12;
    Si intentas lazar un toro de fuerza mayor, se rompe al instante. */
 var ROPE_LEVELS = [
   { name:'Cuerda de ixtle',      maxStr:4,  price:0,    color:'#e3c288', dark:'#c9a45e', width:1.00 },
-  { name:'Cuero trenzado',       maxStr:6,  price:150,  color:'#b07a45', dark:'#7d4f2e', width:1.12 },
-  { name:'Cuero reforzado',      maxStr:7,  price:300,  color:'#8a5a34', dark:'#5f3a1e', width:1.22 },
-  { name:'Cuerda con alambre',   maxStr:8,  price:500,  color:'#c8b490', dark:'#8a7a5a', width:1.30 },
-  { name:'Cadena ligera',        maxStr:9,  price:800,  color:'#aab4c0', dark:'#6e7a88', width:1.38 },
-  { name:'Cadena de acero',      maxStr:10, price:1200, color:'#d5dde6', dark:'#8b98a8', width:1.48 },
-  { name:'Cable de titanio',     maxStr:11, price:1750, color:'#9fd8e8', dark:'#4a8aa0', width:1.56 },
-  { name:'Cuerda legendaria',    maxStr:12, price:2500, color:'#ffd964', dark:'#c47f00', width:1.68 }
+  { name:'Cuero trenzado',       maxStr:6,  price:60,  color:'#b07a45', dark:'#7d4f2e', width:1.12 },
+  { name:'Cuero reforzado',      maxStr:7,  price:90,  color:'#8a5a34', dark:'#5f3a1e', width:1.22 },
+  { name:'Cuerda con alambre',   maxStr:8,  price:120,  color:'#c8b490', dark:'#8a7a5a', width:1.30 },
+  { name:'Cadena ligera',        maxStr:9,  price:160,  color:'#aab4c0', dark:'#6e7a88', width:1.38 },
+  { name:'Cadena de acero',      maxStr:10, price:350, color:'#d5dde6', dark:'#8b98a8', width:1.48 },
+  { name:'Cable de titanio',     maxStr:11, price:550, color:'#9fd8e8', dark:'#4a8aa0', width:1.56 },
+  { name:'Cuerda legendaria',    maxStr:12, price:900, color:'#ffd964', dark:'#c47f00', width:1.68 }
 ];
-var SNIPER_PRICE = 400, BULLET_PRICE = 25, BULLET_PACK_PRICE = 100, BULLET_PACK = 5;
+var SNIPER_PRICE = 250, BULLET_PRICE = 25, BULLET_PACK_PRICE = 100, BULLET_PACK = 5;
 function ropeStyle(){ return ROPE_LEVELS[ropeLevel]; }
 function ropeColor(){ return ropeStyle().color; }
 function ropeDark(){ return ropeStyle().dark; }
@@ -1124,13 +1185,72 @@ var LANES = [
   { y: 0.63, scale: 0.74, dir: -1 },
   { y: 0.80, scale: 1.02, dir: 1 }
 ];
-var MAX_ATTEMPTS = 10;
+/* ---------------- Las 4 granjas ----------------
+   Sin lazos y sin game over: el progreso son las granjas. Cada una
+   tiene su cielo, su clima, sus toros y su jefe con corona. El jefe
+   aparece de vez en cuando; cazarlo abre la siguiente granja. Su
+   fuerza exige mejorar la cuerda: farmear es el camino. La
+   colección se reparte 3 por granja: dos toros de la casa y el jefe.
+   Los toros de granjas vecinas también se pasean por aquí, así el
+   dinero crece conforme avanzas. */
+var FARMS = [
+  { name:'Rancho El Sol', short:'EL SOL', bossShort:'JADE',
+    desc:'Atardecer de desierto. Toros chicos de $10 a $50 para calentar el brazo.',
+    normals:[10, 20], pool:[[10,34],[20,30],[30,22],[50,14]], boss:260, speed:1.00,
+    sky:['#7ec8e3','#ffd98a','#ff9e5e'], sun:'#fff3b0', sunX:0.82, sunY:0.15, sunR:0.085,
+    sierra:'rgba(146,96,110,.55)', mesa1:'#b0613f', mesa2:'#9c4f33',
+    ground:['#eec27f','#d99a52'], path:'rgba(196,138,74,.55)',
+    lane:['rgba(146,90,44,.46)','rgba(160,102,52,.42)'],
+    fence:'rgba(102,60,28,.92)', plant:'#3e7d46', grass:'rgba(122,138,62,.8)',
+    cloud:'rgba(255,250,240,.72)', bird:'rgba(70,44,40,.65)', weather:'none' },
+  { name:'Granja La Bruma', short:'LA BRUMA', bossShort:'VOLCÁN',
+    desc:'Amanecer con niebla: los toros medianos se esconden entre la bruma y aparecen de golpe.',
+    normals:[30, 50], pool:[[50,32],[80,30],[120,24],[150,14]], boss:340, speed:1.05,
+    sky:['#9fc3d4','#d9e6e2','#f2d8b8'], sun:'#fff8e0', sunX:0.16, sunY:0.17, sunR:0.07,
+    sierra:'rgba(100,122,138,.50)', mesa1:'#7d8f9a', mesa2:'#667b88',
+    ground:['#c9c19a','#a99a72'], path:'rgba(162,152,112,.50)',
+    lane:['rgba(118,114,80,.42)','rgba(130,124,88,.40)'],
+    fence:'rgba(78,68,54,.92)', plant:'#4a7a5a', grass:'rgba(90,128,78,.85)',
+    cloud:'rgba(242,246,246,.85)', bird:'rgba(70,84,90,.6)', weather:'fog' },
+  { name:'Hacienda La Luna', short:'LA LUNA', bossShort:'PLATA',
+    desc:'Noche de luciérnagas. Toros rápidos que brillan cuando pasan bajo la luna.',
+    normals:[80, 120], pool:[[120,32],[150,30],[200,24],[260,14]], boss:450, speed:1.18,
+    sky:['#0d1836','#24365e','#4a3a6e'], sun:'#f4f0dc', sunX:0.80, sunY:0.14, sunR:0.075, moon:true, stars:true,
+    sierra:'rgba(62,56,104,.60)', mesa1:'#2e2b4e', mesa2:'#232040',
+    ground:['#5d5d76','#3f3f55'], path:'rgba(128,128,170,.32)',
+    lane:['rgba(38,38,68,.52)','rgba(48,46,80,.48)'],
+    fence:'rgba(28,26,50,.95)', plant:'#2a5a4a', grass:'rgba(90,150,130,.7)',
+    cloud:'rgba(180,190,224,.22)', bird:null, weather:'fireflies' },
+  { name:'Rancho El Diamante', short:'EL DIAMANTE', bossShort:'DIAMANTE',
+    desc:'Amanecer dorado y los gigantes. Aquí manda el jefe final.',
+    normals:[150, 200], pool:[[200,32],[260,30],[340,24],[450,14]], boss:600, speed:1.10,
+    sky:['#aee2f0','#ffe29a','#ffb52e'], sun:'#fff8c8', sunX:0.50, sunY:0.19, sunR:0.11,
+    sierra:'rgba(190,120,80,.50)', mesa1:'#c47a3a', mesa2:'#a85f2c',
+    ground:['#f2d488','#dfa94f'], path:'rgba(222,172,82,.55)',
+    lane:['rgba(190,128,52,.44)','rgba(202,142,62,.42)'],
+    fence:'rgba(110,64,26,.92)', plant:'#3e8d46', grass:'rgba(110,150,60,.85)',
+    cloud:'rgba(255,248,224,.78)', bird:'rgba(90,58,30,.6)', weather:'sparkles' }
+];
+var currentFarm = 0;        /* granja donde estás */
+var unlockedFarms = 1;      /* granjas abiertas: caza al jefe para abrir la siguiente */
+var champion = false;       /* ya cazaste al Diamante */
+var bossTimer = 20;         /* cuánto falta para que aparezca el jefe */
+var pendingCelebration = null;
+function farm(){ return FARMS[currentFarm]; }
+function bossTier(){ return tierOf(farm().boss); }
+function bossDefeated(i){
+  return i < unlockedFarms - 1 || (i === 3 && champion);
+}
+function ropeLevelForStr(str){
+  for (var i = 0; i < ROPE_LEVELS.length; i++)
+    if (ROPE_LEVELS[i].maxStr >= str) return i + 1;
+  return ROPE_LEVELS.length;
+}
 
 var bulls = [], particles = [], popups = [];
-var phase = 'loading';       // loading | menu | aim | throw | pull | capture | escape | over
+var phase = 'loading';       // loading | menu | aim | throw | pull | capture | escape | celebrate
 var entering = false;        // las puertas se están abriendo: aún no se juega
 var closingMenu = false;     // las puertas se están cerrando sobre el juego
-var bestScore = 0;
 var DIFFS = {
   facil:   { speed: 0.78, decay: 0.75, gain: 1.18, radius: 1.20 },
   normal:  { speed: 1.00, decay: 1.00, gain: 1.00, radius: 1.00 },
@@ -1157,7 +1277,7 @@ function rageStageOf(r){ return r < 0.38 ? 0 : r < 0.62 ? 1 : r < 0.82 ? 2 : 3; 
 var RAGE_NAMES = ['', '¡MOLESTO!', '¡FURIOSO!', '¡DESESPERADO!'];
 var RAGE_AT = [0, 0.38, 0.62, 0.82];
 var phaseT = 0;
-var score = 0, scoreShown = 0, attempts = MAX_ATTEMPTS;
+var score = 0;   /* ganado desde que entraste a jugar */
 var captures = 0, bestCapture = 0, level = 1;
 var streak = 0, bestStreak = 0, perfects = 0;
 /* Colección de la granja: cuántos de cada tipo (por puntaje) van.
@@ -1167,11 +1287,13 @@ VALUES.forEach(function(v){ collection[v] = 0; });
 /* Dinero, cuerda, sniper y balas: se quedan contigo entre partidas. */
 var money = 0, moneyShown = 0;
 var ropeLevel = 0, hasSniper = false, bullets = 0;
-/* Persistencia en el teléfono (app): colección, récord, dinero,
-   nivel de cuerda, sniper y balas sobreviven al cerrar la app.
-   Migra el guardado anterior de Maquinita Torito si existe. */
+/* Persistencia en el teléfono (app): dinero, cuerda, sniper, balas,
+   colección, récord y granjas sobreviven al cerrar la app.
+   Compatible con el guardado v2.0.0 (misma llave): migra sin borrar
+   el progreso; las granjas nuevas arrancan en 1 si no venían. */
 var SAVE_KEY = 'toro-mania-save-v2';
 var OLD_SAVE_KEY = 'maquinita-torito-save-v1';
+var bestScoreSaved = 0;
 function loadSave(){
   try {
     var raw = window.localStorage.getItem(SAVE_KEY) || window.localStorage.getItem(OLD_SAVE_KEY);
@@ -1179,7 +1301,9 @@ function loadSave(){
     var data = JSON.parse(raw);
     if (!data || typeof data !== 'object') return;
     if (typeof data.bestScore === 'number' && data.bestScore > 0)
-      bestScore = Math.floor(data.bestScore);
+      bestScoreSaved = Math.floor(data.bestScore);
+    if (typeof data.bestCapture === 'number' && data.bestCapture > 0)
+      bestCapture = Math.floor(data.bestCapture);
     if (data.collection && typeof data.collection === 'object'){
       VALUES.forEach(function(v){
         var n = data.collection[v];
@@ -1191,14 +1315,22 @@ function loadSave(){
       ropeLevel = Math.min(ROPE_LEVELS.length - 1, Math.floor(data.ropeLevel));
     hasSniper = data.hasSniper === true;
     if (typeof data.bullets === 'number' && data.bullets > 0) bullets = Math.floor(data.bullets);
+    if (typeof data.unlockedFarms === 'number' && data.unlockedFarms > 1)
+      unlockedFarms = Math.min(4, Math.floor(data.unlockedFarms));
+    if (typeof data.currentFarm === 'number' && data.currentFarm > 0)
+      currentFarm = Math.min(unlockedFarms - 1, Math.floor(data.currentFarm));
+    champion = data.champion === true;
     moneyShown = money;
   } catch (e) { /* sin guardado: sesión normal */ }
 }
 function saveGame(){
   try {
     window.localStorage.setItem(SAVE_KEY, JSON.stringify({
-      bestScore: bestScore, collection: collection, money: money,
-      ropeLevel: ropeLevel, hasSniper: hasSniper, bullets: bullets
+      bestScore: bestScoreSaved, bestCapture: bestCapture,
+      collection: collection, money: money,
+      ropeLevel: ropeLevel, hasSniper: hasSniper, bullets: bullets,
+      unlockedFarms: unlockedFarms, currentFarm: currentFarm,
+      champion: champion
     }));
   } catch (e) { /* almacenamiento lleno o bloqueado: no estorbar */ }
 }
@@ -1208,7 +1340,6 @@ window.addEventListener('beforeunload', saveGame);
 document.addEventListener('visibilitychange', function(){
   if (document.visibilityState === 'hidden') saveGame();
 });
-
 function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('es-MX'); }
 function updateMoneyHUD(){ scoreVal.textContent = fmtMoney(moneyShown); }
 var sheetOpen = null;   /* 'farm' | 'shop' | null: el juego se pausa detrás */
@@ -1269,28 +1400,28 @@ function findAimTarget(){
   });
   return best ? { bull: best, dist: bestD, perfect: bestD <= r * 0.36 } : null;
 }
-function bullW(b){ return Math.min(W * 0.40, 205) * LANES[b.lane].scale * tierOf(b.value).size; }
-function levelMult(){ return 1 + (level - 1) * 0.13; }
-
+function bullW(b){ return Math.min(W * 0.40, 205) * LANES[b.lane].scale * tierOf(b.value).size * (b.sizeMult || 1); }
 function pickValue(){
-  var weights = [24, 22, 18, 13, 8.5, 5.5, 3.6, 2.2, 1.4, 0.9, 0.55, 0.35];
-  var shift = Math.min(level - 1, 4);
-  for (var i = 0; i < weights.length; i++) weights[i] = Math.max(1.2, weights[i] + (i - 2) * shift * 1.6);
-  var sum = weights.reduce(function(a,b){ return a+b; }, 0), r = Math.random() * sum;
-  for (var j = 0; j < VALUES.length; j++){ r -= weights[j]; if (r <= 0) return VALUES[j]; }
-  return 10;
+  var pool = farm().pool, sum = 0, i;
+  for (i = 0; i < pool.length; i++) sum += pool[i][1];
+  var r = Math.random() * sum;
+  for (i = 0; i < pool.length; i++){ r -= pool[i][1]; if (r <= 0) return pool[i][0]; }
+  return pool[0][0];
 }
-function spawnBull(lane, startX, forcedValue){
+function spawnBull(lane, startX, forcedValue, isBoss){
   var value = forcedValue || pickValue();
   var dir = LANES[lane].dir;
-  var speed = W * (0.115 + tierOf(value).str * 0.016 + value * 0.00012) * (0.9 + Math.random() * 0.2) * levelMult() * diff().speed;
+  var speed = W * (0.115 + tierOf(value).str * 0.016 + value * 0.00012)
+    * (0.9 + Math.random() * 0.2) * farm().speed * diff().speed
+    * (isBoss ? 0.92 : 1);   /* el jefe impone: grande, no escurridizo */
   var b = {
     lane: lane, dir: dir, value: value, speed: speed,
     x: (startX !== undefined) ? startX : (dir > 0 ? -W * 0.24 : W * 1.24),
     tier: tierOf(value), jerkT: 0, steamT: Math.random() * 0.5,
     legPhase: Math.random() * 6.28, state: 'run',
     wobble: Math.random() * 6.28, dustT: 0,
-    frontT: 0, drawX: 0, drawY: 0, drawW: 0, capT: 0, alpha: 1
+    frontT: 0, drawX: 0, drawY: 0, drawW: 0, capT: 0, alpha: 1,
+    boss: !!isBoss, sizeMult: isBoss ? 1.22 : 1
   };
   b.drawX = b.x; b.drawY = H * LANES[lane].y; b.drawW = bullW(b);
   bulls.push(b);
@@ -1299,25 +1430,61 @@ function spawnBull(lane, startX, forcedValue){
 function laneBusy(lane){
   return bulls.some(function(b){ return b.lane === lane && b.state !== 'gone'; });
 }
+function bossOnField(){
+  return bulls.some(function(b){ return b.boss && b.state !== 'gone'; });
+}
+/* El jefe aparece de vez en cuando, más grande y con corona.
+   Si escapa, hay que esperar a que vuelva: ese es el momento. */
+function spawnBoss(){
+  var lanes = Math.random() < 0.55 ? [1, 2, 0] : [2, 1, 0];
+  var lane = -1;
+  for (var li = 0; li < 3; li++) if (!laneBusy(lanes[li])){ lane = lanes[li]; break; }
+  if (lane < 0){ bossTimer = 2; return null; }   /* espera un carril libre */
+  var b = spawnBull(lane, undefined, farm().boss, true);
+  var tier = bossTier();
+  popup(W / 2, H * 0.20, '★ ¡EL JEFE! ★', '#ffc93c', 38, 1.5);
+  popup(W / 2, H * 0.20 + 40,
+    tier.type + ' · ' + fmtMoney(farm().boss) +
+    (tier.str > ropeMaxStr()
+      ? ' · tu cuerda aguanta ' + ropeMaxStr() + ': ¡se rompe!'
+      : ' · ¡es tu momento, vaquero!'),
+    tier.str > ropeMaxStr() ? '#ff8a7a' : '#8ee63f', 19, 1.7);
+  sfx.boss(); buzz([60, 40, 60]);
+  shake = Math.max(shake, 2.4);
+  live.textContent = '¡Apareció el jefe de ' + farm().name + ': ' + tier.type +
+    ', fuerza ' + tier.str + ' de 12, paga ' + fmtMoney(farm().boss) + '.' +
+    (tier.str > ropeMaxStr()
+      ? ' Tu cuerda aguanta ' + ropeMaxStr() + ': se rompería. Mejora la cuerda en la tienda.'
+      : ' Tu cuerda lo aguanta: ¡cázalo para abrir la siguiente granja!');
+  return b;
+}
+function scheduleBossReturn(caughtIt){
+  bossTimer = caughtIt ? 45 + Math.random() * 25 : 26 + Math.random() * 18;
+}
 
+/* Entrar a la granja actual: corral nuevo, su cielo y su jefe
+   en camino. No hay partida que se acabe: juegas lo que quieras. */
 function resetGame(){
   bulls = []; particles = []; popups = [];
-  score = 0; moneyShown = money; updateMoneyHUD();
+  moneyShown = money; updateMoneyHUD();
   update._shownInt = 0; update._readyShown = false;
-  attempts = MAX_ATTEMPTS;
-  captures = 0; bestCapture = 0; level = 1;
-  streak = 0; bestStreak = 0; perfects = 0;
+  level = currentFarm + 1;
+  streak = 0;
   caught = null; ropeTarget = null; phase = 'aim'; phaseT = 0;
+  pendingCelebration = null;
+  bossTimer = 16 + Math.random() * 10;
   cancelAim(); resetAimPoint();
   spawnTimers = [0, 0, 0];
   overlay.classList.remove('show');
-  spawnBull(2, W * 0.14, 10);
-  spawnBull(0, W * 0.04, 20);
-  spawnBull(1, W * 0.96, 30);
+  var pool = farm().pool;
+  spawnBull(2, W * 0.14, pool[0][0]);
+  spawnBull(0, W * 0.04, pool[1][0]);
+  spawnBull(1, W * 0.96, pool[2][0]);
   updateHUD(); updateFarmBadge();
   setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
   pullWrap.classList.add('idle'); pullLabel.textContent = 'JALÓN'; pullFill.style.transform = 'scaleX(0)';
-  live.textContent = 'Partida nueva. Tienes 10 lazos y ' + fmtMoney(money) + ': mantén el botón como joystick, apunta el círculo y suelta para lazar.';
+  live.textContent = farm().name + '. Jefe: ' + bossTier().type + '. Tienes ' + fmtMoney(money) +
+    ': mantén el botón como joystick, apunta el círculo y suelta para lazar. Sin límite de lazos.';
 }
 
 function updatePullLabel(){
@@ -1339,15 +1506,9 @@ function setButton(label, aria){
     bigBtn.classList.toggle('mashing', mashing);
   }
 }
-var hudCache = '';
 function updateHUD(){
-  levelVal.textContent = level;
-  if (hudCache !== String(attempts)){
-    hudCache = String(attempts);
-    var html = '';
-    for (var i = 0; i < MAX_ATTEMPTS; i++) html += '<i class="' + (i < attempts ? '' : 'spent') + '"></i>';
-    lazosDots.innerHTML = html;
-  }
+  farmVal.textContent = farm().short;
+  bossVal.textContent = (bossDefeated(currentFarm) ? '✓ ' : '★ ') + farm().bossShort;
 }
 function collectionTypes(){
   var n = 0;
@@ -1358,7 +1519,8 @@ function updateFarmBadge(){
   var n = collectionTypes();
   farmBadge.textContent = n + '/' + VALUES.length;
   farmBtn.setAttribute('aria-label',
-    'Abrir la granja: ' + n + ' de ' + VALUES.length + ' tipos de toro coleccionados');
+    'Abrir el mapa de granjas: ' + unlockedFarms + ' de 4 granjas desbloqueadas, ' +
+    n + ' de ' + VALUES.length + ' tipos de toro coleccionados');
 }
 function popup(x, y, text, color, size, life){
   popups.push({ x: x, y: y, text: text, color: color || '#fff', size: size || 30,
@@ -1478,7 +1640,7 @@ function cancelAim(){
     setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
 }
 function startAim(source, pointerId, clientX, clientY){
-  if (aiming || phase !== 'aim' || attempts <= 0) return false;
+  if (aiming || phase !== 'aim') return false;
   if (entering || closingMenu || sheetOpen) return false;
   audio();
   aiming = true; aimSource = source;
@@ -1535,8 +1697,6 @@ function releaseAim(){
   throwLasso(info);
 }
 function throwLasso(info){
-  if (attempts <= 0){ endAimVisual(); return; }
-  attempts--; updateHUD();
   var best = info ? info.bull : null;
   throwFrom = rightHand();
   ropeTarget = best;
@@ -1576,9 +1736,8 @@ function mashPull(){
 }
 /* Pulsación simple: solo jala y reinicia. Apuntar es mantener. */
 function press(){
-  if (phase === 'loading' || phase === 'menu' || entering || closingMenu || sheetOpen) return;
+  if (phase === 'loading' || phase === 'menu' || phase === 'celebrate' || entering || closingMenu || sheetOpen) return;
   audio();
-  if (phase === 'over'){ resetGame(); return; }
   if (phase === 'pull') mashPull();
 }
 function resolveThrow(){
@@ -1659,6 +1818,21 @@ function captureBull(){
     farmBtn.classList.add('pop');
   }
   bestCapture = Math.max(bestCapture, b.value);
+  /* ¿Era el jefe? Cazarlo abre la siguiente granja (o corona la campaña). */
+  if (b.boss){
+    b.bossCaught = true;
+    scheduleBossReturn(true);
+    if (currentFarm === unlockedFarms - 1 && currentFarm < 3){
+      unlockedFarms++;
+      pendingCelebration = { type:'unlock', farm: currentFarm + 1, boss: b.value };
+    } else if (currentFarm === 3 && !champion){
+      champion = true;
+      pendingCelebration = { type:'champion', farm: 3, boss: b.value };
+    } else {
+      popup(W / 2, H * 0.20, '★ ¡JEFE CAZADO! ★', '#ffc93c', 34, 1.4);
+    }
+    updateHUD();
+  }
   sfx.win(); buzz([40, 30, 70]);
   shake = Math.max(shake, 3);
   popup(W / 2, H * 0.30, '+' + fmtMoney(gained), '#ffc93c', 46);
@@ -1672,14 +1846,8 @@ function captureBull(){
   pullLabel.textContent = '¡TUYO!';
   setButton('¡SÍ!', 'Toro capturado');
   updateHUD();
-  live.textContent = '¡Capturaste el toro! +' + fmtMoney(gained) + '. Tu dinero: ' + fmtMoney(money) + '.';
-  if (captures % 3 === 0){
-    level++;
-    setTimeout(function(){
-      popup(W / 2, H * 0.20, '¡NIVEL ' + level + '!', '#8ee63f', 38);
-      sfx.level(); updateHUD();
-    }, 650);
-  }
+  live.textContent = (b.boss ? '¡Cazaste al jefe, ' + tierOf(b.value).type + '! ' : '¡Capturaste el toro! ') +
+    '+' + fmtMoney(gained) + '. Tu dinero: ' + fmtMoney(money) + '.';
 }
 function escapeBull(){
   var b = caught; if (!b) return;
@@ -1689,10 +1857,15 @@ function escapeBull(){
   sfx.escape(); buzz(90);
   var hd = bullHead(b);
   burst(hd.x, hd.y, 'rope', 10);
-  popup(b.drawX, b.drawY - b.drawW * 0.95, '¡SE ESCAPÓ!', '#ff8a7a', 30);
+  popup(b.drawX, b.drawY - b.drawW * 0.95, b.boss ? '¡EL JEFE SE ESCAPÓ!' : '¡SE ESCAPÓ!', '#ff8a7a', 30);
+  if (b.boss){
+    b.bossEscaped = true;
+    scheduleBossReturn(false);
+    popup(W / 2, H * 0.20, 'Volverá… prepárate', '#ffb3a7', 20, 1.4);
+  }
   pullLabel.textContent = '¡UY!';
   setButton('···', 'El toro se escapó');
-  live.textContent = 'El toro se escapó.';
+  live.textContent = b.boss ? 'El jefe se escapó. Volverá en un rato: prepárate.' : 'El toro se escapó.';
 }
 /* Toro demasiado grande: la cuerda se parte en cuanto aprieta el aro. */
 function snapRope(b){
@@ -1708,7 +1881,8 @@ function snapRope(b){
         '#ffb3a7', 19, 1.4);
   setButton('···', 'La cuerda se rompió: ese toro era demasiado grande');
   live.textContent = '¡Cuerda rota! Ese toro es fuerza ' + b.tier.str +
-    ' y tu cuerda aguanta ' + ropeMaxStr() + '. Mejora la cuerda en la tienda.';
+    ' y tu cuerda aguanta ' + ropeMaxStr() + '. Mejora la cuerda en la tienda' +
+    (b.boss ? ': para el jefe necesitas la cuerda nivel ' + ropeLevelForStr(b.tier.str) + '.' : '.');
 }
 /* La mordida acabó con la cuerda: el toro se saca solo. */
 function biteBreak(){
@@ -1760,33 +1934,47 @@ function endTurn(){
   pullLabel.textContent = 'JALÓN';
   pullFill.style.transform = 'scaleX(0)';
   pullFill.style.background = '';
-  if (attempts <= 0){ gameOver(); }
-  else { phase = 'aim'; setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo'); }
+  if (pendingCelebration){ showCelebration(); return; }
+  phase = 'aim';
+  setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
 }
-function gameOver(){
-  cancelAim();
-  phase = 'over';
+/* Cazaste al jefe: las puertas de la nueva granja se abren. */
+function showCelebration(){
+  var c = pendingCelebration;
+  phase = 'celebrate';
   btnBase.classList.remove('ready');
-  var newRecord = score > bestScore && score > 0;
-  if (score > bestScore) bestScore = score;
-  setButton('OTRA VEZ', 'Jugar otra vez con el botón');
-  document.getElementById('finalScore').textContent = fmtMoney(score);
-  document.getElementById('statCaught').textContent = captures;
-  document.getElementById('statBest').textContent = fmtMoney(bestCapture);
-  document.getElementById('statStreak').textContent = bestStreak;
-  var phrase =
-    score >= 700 ? '¡Leyenda de Toro Mania! La tienda te espera.' :
-    score >= 450 ? '¡Vaquero de primera! Qué buena puntería.' :
-    score >= 280 ? '¡Muy bien! El corral quedó contento.' :
-    score >= 140 ? 'Nada mal… pero esos toros corren rápido.' :
-    captures > 0 ? 'Al menos uno cayó. ¡A la revancha!' :
-                   'Los toros te ganaron esta vez. ¡Otra vez!';
-  if (perfects > 0) phrase += ' (' + perfects + (perfects === 1 ? ' lazo perfecto' : ' lazos perfectos') + ')';
-  document.getElementById('finalPhrase').textContent = (newRecord ? '¡Nuevo récord! ' : '') + phrase;
+  var title = document.getElementById('celebTitle');
+  var farmEl = document.getElementById('celebFarm');
+  var phrase = document.getElementById('celebPhrase');
+  var goBtn = document.getElementById('celebGoBtn');
+  var stayBtn = document.getElementById('celebStayBtn');
+  if (c.type === 'unlock'){
+    var nf = FARMS[c.farm];
+    title.textContent = '¡GRANJA DESBLOQUEADA!';
+    farmEl.textContent = nf.name;
+    phrase.textContent = 'Cazaste a ' + tierOf(c.boss).type + '. ' + nf.desc +
+      ' Su jefe: ' + tierOf(nf.boss).type + ' (' + fmtMoney(nf.boss) + ').';
+    goBtn.textContent = '¡IR A ' + nf.short + '!';
+    stayBtn.textContent = 'SEGUIR AQUÍ';
+    live.textContent = '¡Granja desbloqueada: ' + nf.name + '! Su jefe es ' + tierOf(nf.boss).type + '.';
+  } else {
+    title.textContent = '★ ¡CAMPEÓN! ★';
+    farmEl.textContent = 'Toro Mania';
+    phrase.textContent = 'Cazaste a El Diamante, el jefe final. Las 4 granjas son tuyas, vaquero. Sigue cazando por dinero y completa la colección de 12 toros.';
+    goBtn.textContent = 'VER EL MAPA';
+    stayBtn.textContent = 'SEGUIR JUGANDO';
+    live.textContent = '¡Campeón de Toro Mania! Cazaste a El Diamante, el jefe final.';
+  }
   overlay.classList.add('show');
-  sfx.over();
-  burst(W / 2, H * 0.35, 'star', 30);
-  live.textContent = 'Fin de la partida. Ganaste ' + fmtMoney(score) + '. Tu dinero: ' + fmtMoney(money) + '.';
+  sfx.unlock(); buzz([50, 40, 50, 40, 90]);
+  burst(W / 2, H * 0.32, 'star', 36);
+  goBtn.focus({ preventScroll: true });
+}
+function hideCelebration(){
+  overlay.classList.remove('show');
+  pendingCelebration = null;
+  phase = 'aim';
+  setButton('MANTÉN', 'Mantén y mueve el botón como joystick para apuntar el círculo; suelta para lanzar el lazo');
 }
 
 /* ---------------- Update ---------------- */
@@ -1852,10 +2040,17 @@ function update(dt){
   /* Tu lazo gira más rápido apuntando, y más con el toro en el círculo. */
   spinAngle += dt * (aimReady ? 13 : (aiming ? 9.5 : 7));
 
+  /* El jefe llega cuando estás apuntando, no a media pelea:
+     su entrada es un momento, no una emboscada. */
+  if (phase === 'aim' && !bossOnField()){
+    bossTimer -= dt;
+    if (bossTimer <= 0) spawnBoss();
+  }
+
   for (var lane = 0; lane < 3; lane++){
     if (!laneBusy(lane)){
       spawnTimers[lane] -= dt;
-      if (spawnTimers[lane] <= 0 && phase !== 'over'){
+      if (spawnTimers[lane] <= 0 && phase !== 'celebrate'){
         spawnBull(lane);
         spawnTimers[lane] = 0.5 + Math.random() * 1.3;
       }
@@ -1943,8 +2138,20 @@ function update(dt){
       }
     }
   });
-  for (var bi2 = bulls.length - 1; bi2 >= 0; bi2--)
-    if (bulls[bi2].state === 'gone') bulls.splice(bi2, 1);
+  for (var bi2 = bulls.length - 1; bi2 >= 0; bi2--){
+    if (bulls[bi2].state === 'gone'){
+      var goneBull = bulls[bi2];
+      bulls.splice(bi2, 1);
+      if (goneBull.boss && !goneBull.bossCaught){
+        /* Se fue sin que lo cazaras: volverá en un rato. */
+        if (bossTimer <= 0) scheduleBossReturn(false);
+        if (!goneBull.bossEscaped && (phase === 'aim' || phase === 'snap')){
+          popup(W / 2, H * 0.20, 'El jefe se fue… volverá', '#ffb3a7', 21, 1.4);
+          live.textContent = 'El jefe se fue. Volverá en un rato.';
+        }
+      }
+    }
+  }
 
   if (phase === 'throw'){
     ropeT += dt / throwDur;
@@ -2125,7 +2332,7 @@ function rr(x, y, w, h, r){
 function horizonY(){ return H * 0.40; }
 
 function drawBackground(){
-  var key = Math.round(W) + 'x' + Math.round(H) + 'x' + DPR;
+  var key = currentFarm + ':' + Math.round(W) + 'x' + Math.round(H) + 'x' + DPR;
   if (!bgCache || bgCacheKey !== key) renderBackgroundCache(key);
   ctx.drawImage(bgCache, 0, 0, W, H);
   drawAnimatedBackground();
@@ -2138,13 +2345,13 @@ function renderBackgroundCache(key){
   ctx = bgCache.getContext('2d');
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   try { drawStaticBackground(); } finally { ctx = mainCtx; }
-  bgCacheKey = key || (Math.round(W) + 'x' + Math.round(H) + 'x' + DPR);
+  bgCacheKey = key || (currentFarm + ':' + Math.round(W) + 'x' + Math.round(H) + 'x' + DPR);
 }
 /* Lo único del fondo que se mueve: nubes, pájaros y la línea
    punteada del camino que viene hacia ti. */
 function drawAnimatedBackground(){
-  var hz = horizonY();
-  ctx.fillStyle = 'rgba(255,250,240,.72)';
+  var hz = horizonY(), th = farm();
+  ctx.fillStyle = th.cloud;
   for (var i = 0; i < clouds.length; i++){
     var c = clouds[i], cx = c.x * W, cy = c.y * H, sc = c.s * Math.min(W, 460) / 15;
     ctx.beginPath();
@@ -2153,7 +2360,8 @@ function drawAnimatedBackground(){
     ctx.ellipse(cx + sc * 0.85, cy + sc * 0.1, sc * 0.95, sc * 0.4, 0, 0, 6.29);
     ctx.fill();
   }
-  ctx.strokeStyle = 'rgba(70,44,40,.65)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  if (th.bird){
+  ctx.strokeStyle = th.bird; ctx.lineWidth = 2; ctx.lineCap = 'round';
   for (var bi = 0; bi < 3; bi++){
     var bx2 = (((bi * 0.37 + time * 0.008) % 1.25) - 0.12) * W;
     var by2 = H * (0.09 + bi * 0.04) + Math.sin(time * 1.4 + bi * 2) * 4;
@@ -2164,26 +2372,101 @@ function drawAnimatedBackground(){
     ctx.quadraticCurveTo(bx2 + 3, by2 - 4, bx2 + 9, by2 + flap);
     ctx.stroke();
   }
+  }
+  /* Clima de cada granja, detrás de los toros. */
+  if (th.weather === 'fireflies'){
+    for (var fi = 0; fi < 20; fi++){
+      var fx = ((fi * 0.173 + Math.sin(time * 0.35 + fi * 2.4) * 0.03 + 1) % 1) * W;
+      var fy = H * (0.42 + ((fi * 0.271) % 0.5)) + Math.sin(time * 0.9 + fi * 1.7) * 9;
+      var fa = 0.25 + 0.65 * Math.abs(Math.sin(time * 1.3 + fi * 2.1));
+      ctx.fillStyle = 'rgba(255,240,150,' + fa.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(fx, fy, 2.1, 0, 6.29); ctx.fill();
+      ctx.fillStyle = 'rgba(255,240,150,' + (fa * 0.22).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(fx, fy, 6, 0, 6.29); ctx.fill();
+    }
+  } else if (th.weather === 'sparkles'){
+    for (var si2 = 0; si2 < 16; si2++){
+      var sx2 = (((si2 * 0.211 + time * 0.012) % 1.1) - 0.05) * W;
+      var sy2 = H * (0.36 + ((si2 * 0.317) % 0.55)) + Math.sin(time * 1.1 + si2 * 2.2) * 7;
+      var sa = 0.2 + 0.6 * Math.abs(Math.sin(time * 1.8 + si2 * 1.9));
+      ctx.strokeStyle = 'rgba(255,230,140,' + sa.toFixed(3) + ')';
+      ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(sx2 - 5, sy2); ctx.lineTo(sx2 + 5, sy2);
+      ctx.moveTo(sx2, sy2 - 5); ctx.lineTo(sx2, sy2 + 5);
+      ctx.stroke();
+    }
+  }
   ctx.strokeStyle = 'rgba(255,240,210,.35)'; ctx.lineWidth = 2; ctx.setLineDash([8, 14]);
   ctx.lineDashOffset = -time * 30;
   ctx.beginPath(); ctx.moveTo(W * 0.50, hz); ctx.lineTo(W * 0.50, H); ctx.stroke();
   ctx.setLineDash([]);
 }
+/* La bruma va DELANTE de los toros: se esconden y aparecen de golpe.
+   La corona del jefe, en cambio, siempre se ve: es tu meta. */
+function drawWeatherFront(){
+  var th = farm();
+  if (th.weather === 'fog'){
+    for (var i = 0; i < 6; i++){
+      var fy = H * (0.44 + i * 0.085);
+      var fx = (((i * 0.37 + time * (0.016 + i * 0.004)) % 1.5) - 0.25) * W;
+      var fw = W * (0.42 + (i % 3) * 0.13), fh = H * (0.045 + (i % 2) * 0.02);
+      ctx.fillStyle = 'rgba(238,244,244,' + (0.20 + (i % 3) * 0.06).toFixed(2) + ')';
+      ctx.beginPath(); ctx.ellipse(fx, fy, fw, fh, 0, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(fx + fw * 0.5, fy + fh * 0.5, fw * 0.7, fh * 0.8, 0, 0, 6.29); ctx.fill();
+    }
+  }
+  bulls.forEach(function(b){
+    if (!b.boss || b.state !== 'run') return;
+    var w = bullW(b), x = b.x + b.dir * w * 0.30;
+    var y = H * LANES[b.lane].y - w * 0.78 + Math.sin(time * 5 + b.wobble) * 3;
+    var pulse = 1 + Math.sin(time * 6) * 0.12;
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(pulse, pulse);
+    ctx.fillStyle = 'rgba(255,201,60,.28)';
+    ctx.beginPath(); ctx.arc(0, 0, 17, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#ffc93c'; ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-13, 7); ctx.lineTo(-13, -6); ctx.lineTo(-6, 1); ctx.lineTo(0, -11);
+    ctx.lineTo(6, 1); ctx.lineTo(13, -6); ctx.lineTo(13, 7); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e0231c';
+    ctx.beginPath(); ctx.arc(0, 2, 3, 0, 6.29); ctx.fill();
+    ctx.restore();
+  });
+}
 function drawStaticBackground(){
-  var hz = horizonY();
+  var hz = horizonY(), th = farm();
   var sky = ctx.createLinearGradient(0, 0, 0, hz * 1.25);
-  sky.addColorStop(0, '#7ec8e3'); sky.addColorStop(0.5, '#ffd98a'); sky.addColorStop(1, '#ff9e5e');
+  sky.addColorStop(0, th.sky[0]); sky.addColorStop(0.5, th.sky[1]); sky.addColorStop(1, th.sky[2]);
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
 
-  var sx = W * 0.82, sy = H * 0.15, sr = Math.min(W, H) * 0.085;
+  if (th.stars){
+    for (var sti = 0; sti < 70; sti++){
+      var stx = ((sti * 0.618) % 1) * W;
+      var sty = ((sti * 0.377) % 1) * hz * 0.92;
+      ctx.fillStyle = 'rgba(255,250,230,' + (0.35 + ((sti * 37) % 60) / 100).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(stx, sty, sti % 5 === 0 ? 1.9 : 1.1, 0, 6.29); ctx.fill();
+    }
+  }
+  var sx = W * th.sunX, sy = H * th.sunY, sr = Math.min(W, H) * th.sunR;
   var glow = ctx.createRadialGradient(sx, sy, sr * 0.4, sx, sy, sr * 3.2);
-  glow.addColorStop(0, 'rgba(255,240,180,.95)'); glow.addColorStop(1, 'rgba(255,200,90,0)');
+  glow.addColorStop(0, th.moon ? 'rgba(220,228,255,.55)' : 'rgba(255,240,180,.95)');
+  glow.addColorStop(1, 'rgba(255,200,90,0)');
   ctx.fillStyle = glow; ctx.fillRect(sx - sr * 3.2, sy - sr * 3.2, sr * 6.4, sr * 6.4);
-  ctx.fillStyle = '#fff3b0';
+  ctx.fillStyle = th.sun;
   ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 6.29); ctx.fill();
+  if (th.moon){
+    /* Luna creciente: se recorta con el color del cielo. */
+    ctx.fillStyle = th.sky[0];
+    ctx.beginPath(); ctx.arc(sx + sr * 0.42, sy - sr * 0.18, sr * 0.86, 0, 6.29); ctx.fill();
+    ctx.fillStyle = 'rgba(190,198,220,.5)';
+    ctx.beginPath(); ctx.arc(sx - sr * 0.34, sy + sr * 0.30, sr * 0.13, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx - sr * 0.12, sy - sr * 0.42, sr * 0.09, 0, 6.29); ctx.fill();
+  }
 
   /* Sierra lejana: profundidad detrás de las mesas. */
-  ctx.fillStyle = 'rgba(146,96,110,.55)';
+  ctx.fillStyle = th.sierra;
   ctx.beginPath();
   ctx.moveTo(0, hz + 2);
   ctx.lineTo(W * 0.16, hz - H * 0.16); ctx.lineTo(W * 0.30, hz - H * 0.07);
@@ -2191,19 +2474,19 @@ function drawStaticBackground(){
   ctx.lineTo(W * 0.78, hz - H * 0.15); ctx.lineTo(W, hz - H * 0.06);
   ctx.lineTo(W, hz + 2); ctx.closePath(); ctx.fill();
 
-  ctx.fillStyle = '#b0613f';
+  ctx.fillStyle = th.mesa1;
   mesa(W * -0.05, hz + 2, W * 0.34, H * 0.15);
-  ctx.fillStyle = '#9c4f33';
+  ctx.fillStyle = th.mesa2;
   mesa(W * 0.62, hz + 2, W * 0.44, H * 0.19);
   ctx.fillStyle = 'rgba(255,220,170,.35)';
   ctx.fillRect(W * 0.66, hz - H * 0.185, W * 0.30, 4);
 
   var gnd = ctx.createLinearGradient(0, hz, 0, H);
-  gnd.addColorStop(0, '#eec27f'); gnd.addColorStop(1, '#d99a52');
+  gnd.addColorStop(0, th.ground[0]); gnd.addColorStop(1, th.ground[1]);
   ctx.fillStyle = gnd; ctx.fillRect(0, hz, W, H - hz);
 
   /* Camino de tierra que viene hacia ti: por ahí arrastras al toro. */
-  ctx.fillStyle = 'rgba(196,138,74,.55)';
+  ctx.fillStyle = th.path;
   ctx.beginPath();
   ctx.moveTo(W * 0.44, hz); ctx.lineTo(W * 0.56, hz);
   ctx.lineTo(W * 0.86, H); ctx.lineTo(W * 0.14, H);
@@ -2217,7 +2500,7 @@ function drawStaticBackground(){
       ctx.fillStyle = 'rgba(255,236,200,.35)';
       ctx.beginPath(); ctx.ellipse(g.x * W - 1.5 * gs, gy - 1.2 * gs, 2.4 * gs, 1.3 * gs, g.lean, 0, 6.29); ctx.fill();
     } else if (g.kind === 1){
-      ctx.strokeStyle = 'rgba(122,138,62,.8)'; ctx.lineWidth = Math.max(1, 1.6 * gs); ctx.lineCap = 'round';
+      ctx.strokeStyle = th.grass; ctx.lineWidth = Math.max(1, 1.6 * gs); ctx.lineCap = 'round';
       for (var bl = -1; bl <= 1; bl++){
         ctx.beginPath();
         ctx.moveTo(g.x * W + bl * 2.4 * gs, gy);
@@ -2239,10 +2522,15 @@ function drawStaticBackground(){
   fenceSide(-1); fenceSide(1);
   fenceBack(hz + H * 0.015);
 
+  if (th.weather === 'fog'){
+    ctx.fillStyle = 'rgba(238,244,244,.34)';
+    ctx.beginPath(); ctx.ellipse(W * 0.3, hz + H * 0.03, W * 0.55, H * 0.045, 0, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W * 0.75, hz + H * 0.07, W * 0.5, H * 0.04, 0, 0, 6.29); ctx.fill();
+  }
   /* Carriles de los toros, con profundidad. */
   LANES.forEach(function(l, i){
     var y = H * l.y, bh = H * 0.10 * (0.65 + l.scale * 0.5);
-    ctx.fillStyle = i % 2 ? 'rgba(160,102,52,.42)' : 'rgba(146,90,44,.46)';
+    ctx.fillStyle = i % 2 ? th.lane[1] : th.lane[0];
     ctx.beginPath(); ctx.ellipse(W / 2, y + bh * 0.16, W * 0.74, bh * 0.60, 0, 0, 6.29); ctx.fill();
     ctx.strokeStyle = 'rgba(255,240,210,.45)';
     ctx.lineWidth = 2; ctx.setLineDash([10, 12]);
@@ -2266,12 +2554,12 @@ function mesa(x, baseY, w, h){
 function cactus(x, baseY, h){
   ctx.fillStyle = 'rgba(90,50,20,.28)';
   ctx.beginPath(); ctx.ellipse(x + h * 0.16, baseY + 3, h * 0.34, h * 0.07, 0, 0, 6.29); ctx.fill();
-  ctx.strokeStyle = '#3e7d46'; ctx.lineCap = 'round';
+  ctx.strokeStyle = farm().plant; ctx.lineCap = 'round';
   ctx.lineWidth = h * 0.20;
   ctx.beginPath(); ctx.moveTo(x, baseY); ctx.lineTo(x, baseY - h); ctx.stroke();
   ctx.strokeStyle = 'rgba(140,210,140,.45)'; ctx.lineWidth = h * 0.06;
   ctx.beginPath(); ctx.moveTo(x - h * 0.05, baseY - h * 0.08); ctx.lineTo(x - h * 0.05, baseY - h * 0.92); ctx.stroke();
-  ctx.strokeStyle = '#3e7d46'; ctx.lineWidth = h * 0.14;
+  ctx.strokeStyle = farm().plant; ctx.lineWidth = h * 0.14;
   ctx.beginPath();
   ctx.moveTo(x, baseY - h * 0.55); ctx.lineTo(x - h * 0.30, baseY - h * 0.55); ctx.lineTo(x - h * 0.30, baseY - h * 0.82);
   ctx.moveTo(x, baseY - h * 0.70); ctx.lineTo(x + h * 0.30, baseY - h * 0.70); ctx.lineTo(x + h * 0.30, baseY - h * 0.95);
@@ -2282,7 +2570,7 @@ function cactus(x, baseY, h){
   });
 }
 function fenceBack(y){
-  ctx.strokeStyle = 'rgba(110,66,32,.85)'; ctx.lineCap = 'round'; ctx.lineWidth = 3.5;
+  ctx.strokeStyle = farm().fence; ctx.lineCap = 'round'; ctx.lineWidth = 3.5;
   ctx.beginPath();
   ctx.moveTo(0, y - 12); ctx.lineTo(W, y - 12);
   ctx.moveTo(0, y - 2); ctx.lineTo(W, y - 2);
@@ -2298,7 +2586,7 @@ function fenceSide(side){
   var hz = horizonY();
   var farX = W * 0.50 + side * W * 0.17, farY = hz + H * 0.02;
   var nearX = W * 0.50 + side * W * 0.62, nearY = H * 1.02;
-  ctx.strokeStyle = 'rgba(102,60,28,.92)'; ctx.lineCap = 'round';
+  ctx.strokeStyle = farm().fence; ctx.lineCap = 'round';
   [0.30, 0.62].forEach(function(hf){
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -2314,7 +2602,7 @@ function fenceSide(side){
     ctx.strokeStyle = 'rgba(60,34,14,.35)';
     ctx.lineWidth = 3 + t * 9;
     ctx.beginPath(); ctx.moveTo(x + 3 + t * 7, y + ph * 0.05); ctx.lineTo(x + ph * 0.55, y + ph * 0.14); ctx.stroke();
-    ctx.strokeStyle = 'rgba(102,60,28,.95)';
+    ctx.strokeStyle = farm().fence;
     ctx.beginPath(); ctx.moveTo(x, y - ph); ctx.lineTo(x, y + ph * 0.06); ctx.stroke();
     ctx.fillStyle = 'rgba(140,92,48,.95)';
     ctx.beginPath(); ctx.ellipse(x, y - ph, (3 + t * 9) * 0.62, (3 + t * 9) * 0.34, 0, 0, 6.29); ctx.fill();
@@ -2670,6 +2958,22 @@ function drawBullFront(b){
     ctx.stroke();
   });
   ctx.restore();
+  if (b.boss){
+    /* La corona del jefe, también de frente. */
+    ctx.save();
+    ctx.translate(0, -w * 1.06 + rage * w * 0.05);
+    ctx.rotate(headShake * 0.6);
+    var cw = w * 0.16;
+    ctx.fillStyle = '#ffc93c'; ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = Math.max(2, w * 0.008);
+    ctx.beginPath();
+    ctx.moveTo(-cw, cw * 0.55); ctx.lineTo(-cw, -cw * 0.45); ctx.lineTo(-cw * 0.45, cw * 0.05);
+    ctx.lineTo(0, -cw * 0.85); ctx.lineTo(cw * 0.45, cw * 0.05); ctx.lineTo(cw, -cw * 0.45);
+    ctx.lineTo(cw, cw * 0.55); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e0231c';
+    ctx.beginPath(); ctx.arc(0, cw * 0.18, cw * 0.20, 0, 6.29); ctx.fill();
+    ctx.restore();
+  }
   ctx.restore();
 
   if (b.state === 'caught'){
@@ -2694,7 +2998,7 @@ function drawBadge(b, x, y, scale){
   var tooBig = b.tier.str > ropeMaxStr();
   var s = 0.72 + scale * 0.45;
   var pulse = inZone ? 1 + Math.sin(time * 14) * 0.10 : 1;
-  var bw = 62 * s * pulse, bh = 40 * s * pulse;
+  var bw = (b.boss ? 92 : 62) * s * pulse, bh = 40 * s * pulse;
   var tier = b.value >= 450 ? ['#e8fbff', '#6fb6c9', '#14505e'] :
              b.value >= 260 ? ['#b8f2cd', '#17634c', '#0d3d2c'] :
              b.value >= 200 ? ['#ffe964', '#c47f00', '#5c3a00'] :
@@ -2707,14 +3011,14 @@ function drawBadge(b, x, y, scale){
   rr(-bw / 2, -bh / 2 + 3, bw, bh, bh / 2); ctx.fill();
   ctx.fillStyle = tier[0];
   rr(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill();
-  ctx.strokeStyle = (inZone && tooBig) ? '#ff3b30' : tier[1];
-  ctx.lineWidth = (inZone && tooBig) ? 3.5 : 2.5; ctx.stroke();
+  ctx.strokeStyle = (inZone && tooBig) ? '#ff3b30' : (b.boss ? '#e8a812' : tier[1]);
+  ctx.lineWidth = (inZone && tooBig) ? 3.5 : (b.boss ? 3.5 : 2.5); ctx.stroke();
   ctx.fillStyle = tier[0];
   ctx.beginPath(); ctx.moveTo(-6, bh / 2 - 2); ctx.lineTo(6, bh / 2 - 2); ctx.lineTo(0, bh / 2 + 8 * s); ctx.closePath(); ctx.fill();
   ctx.fillStyle = tier[2];
   ctx.font = '800 ' + Math.round(18 * s * pulse) + 'px "Baloo 2", sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('$' + b.value, 0, -6 * s * pulse);
+  ctx.fillText(b.boss ? '★ JEFE $' + b.value : '$' + b.value, 0, -6 * s * pulse);
   var segH = 6 * s * pulse, gap = 1.2 * s * pulse;
   var segW = (bw - 12 * s * pulse - gap * (MAX_STR - 1)) / MAX_STR;
   var totalW = segW * MAX_STR + gap * (MAX_STR - 1), sx0 = -totalW / 2, sy0 = bh / 2 - segH - 4.5 * s * pulse;
@@ -3102,6 +3406,7 @@ function draw(){
     if (cb.state === 'caught' || cb.state === 'captured') drawBullFront(cb);
   }
 
+  drawWeatherFront();
   drawAim();
   drawParticles();
   drawRope();
@@ -3187,7 +3492,7 @@ bigBtn.addEventListener('pointerdown', function(e){
     if (startAim('pointer', e.pointerId, e.clientX, e.clientY)){
       try { bigBtn.setPointerCapture(e.pointerId); } catch(err){}
     }
-  } else if (phase === 'pull' || phase === 'over'){
+  } else if (phase === 'pull'){
     pressVisual(); press();
   }
 });
@@ -3223,7 +3528,7 @@ bigBtn.addEventListener('click', function(){
   if (phase === 'aim'){
     if (aiming && aimSource === 'toggle') releaseAim();
     else if (!aiming) startAim('toggle', null);
-  } else if (phase === 'pull' || phase === 'over'){
+  } else if (phase === 'pull'){
     pressVisual(); press();
   }
 });
@@ -3269,7 +3574,7 @@ document.addEventListener('keydown', function(e){
     if (phase === 'aim'){
       if (aiming && aimSource === 'toggle') releaseAim();
       else if (!aiming) startAim('toggle', null);
-    } else if (phase === 'pull' || phase === 'over'){ pressVisual(); press(); }
+    } else if (phase === 'pull'){ pressVisual(); press(); }
     return;
   }
   if (isSpace){
@@ -3277,7 +3582,7 @@ document.addEventListener('keydown', function(e){
     if (e.repeat) return;
     lastButtonPointer = performance.now();
     if (phase === 'aim') startAim('keyboard', null);
-    else if (phase === 'pull' || phase === 'over'){ pressVisual(); press(); }
+    else if (phase === 'pull'){ pressVisual(); press(); }
   }
 });
 document.addEventListener('keyup', function(e){
@@ -3288,8 +3593,20 @@ document.addEventListener('keyup', function(e){
     releaseAim();
   }
 });
-document.getElementById('againBtn').addEventListener('click', function(){
-  audio(); resetGame();
+document.getElementById('celebStayBtn').addEventListener('click', function(){
+  audio(); hideCelebration();
+  live.textContent = 'Sigues en ' + farm().name + '.';
+  bigBtn.focus({ preventScroll: true });
+});
+document.getElementById('celebGoBtn').addEventListener('click', function(){
+  audio();
+  var c = pendingCelebration;
+  hideCelebration();
+  if (c && c.type === 'unlock'){
+    travelToFarm(c.farm);
+  } else {
+    openSheet('farm', farmBtn);
+  }
 });
 
 /* ---------------- Loading screen & main menu ---------------- */
@@ -3303,7 +3620,14 @@ var bestLine = document.getElementById('bestLine');
 
 function refreshBestLine(){
   bestLine.textContent = 'Tu dinero: ' + fmtMoney(money) + ' · Cuerda nv ' + (ropeLevel + 1) +
-    (bestScore > 0 ? ' · Récord: ' + fmtMoney(bestScore) + ' en una partida' : '');
+    ' · Granjas: ' + unlockedFarms + '/4 · Colección: ' + collectionTypes() + '/12' +
+    (champion ? ' · ★ Campeón' : '');
+}
+function refreshMenuFarm(){
+  var el = document.getElementById('playSub');
+  if (el) el.textContent = farm().name.toUpperCase() + ' · JEFE: ' +
+    bossTier().type.toUpperCase() + ' ' + fmtMoney(farm().boss);
+  refreshBestLine();
 }
 var menuBtnEl = document.getElementById('menuBtn');
 var DOOR_MS = reduced ? 60 : 920;
@@ -3322,7 +3646,7 @@ function startGame(){
     mainMenu.classList.add('hidden');
     mainMenu.classList.remove('entering');
     entering = false;
-    live.textContent = '¡A lazar! Mantén el botón rojo como joystick, lleva el círculo sobre un toro y suelta para lanzar el lazo.';
+    live.textContent = '¡A lazar en ' + farm().name + '! Mantén el botón rojo como joystick, lleva el círculo sobre un toro y suelta. El jefe ' + bossTier().type + ' aparecerá de vez en cuando.';
     bigBtn.focus({ preventScroll: true });
   }, DOOR_MS);
 }
@@ -3331,7 +3655,7 @@ function toMenu(){
   cancelAim();
   overlay.classList.remove('show');
   closingMenu = true;
-  refreshBestLine();
+  refreshMenuFarm();
   menuBtnEl.style.display = 'none';
   /* Las puertas aparecen abiertas y se cierran sobre el juego. */
   mainMenu.classList.add('entering');
@@ -3349,7 +3673,6 @@ function toMenu(){
 }
 playBtn.addEventListener('click', startGame);
 document.getElementById('menuBtn').addEventListener('click', toMenu);
-document.getElementById('menuReturnBtn').addEventListener('click', toMenu);
 
 var howBtn = document.getElementById('howBtn');
 var howPanel = document.getElementById('howPanel');
@@ -3392,7 +3715,7 @@ menuSoundBtn.addEventListener('click', toggleSound);
 /* ---------------- Actualización desde el juego ----------------
    Revisa los releases del repo y, si hay versión nueva, la descarga
    aquí mismo con barra de progreso, sin salir del juego. */
-var GAME_VERSION = '2.0.0';
+var GAME_VERSION = '2.1.0';
 var UPDATE_API = 'https://api.github.com/repos/teamsharkd89-commits/Maquinita-Torito/releases/latest';
 var updateInfo = null, updateBusy = false;
 var updateBtn = document.getElementById('updateBtn');
@@ -3461,7 +3784,7 @@ function downloadUpdate(){
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
       updateFill.style.transform = 'scaleX(1)';
-      updateStatus.textContent = 'Descargada. Ábrela para instalar: tu dinero y tu granja se quedan.';
+      updateStatus.textContent = 'Descargada. Ábrela para instalar: tu dinero y tus granjas se quedan.';
     });
   }).catch(function(){
     /* Si la descarga directa no se puede, se abre el enlace del APK. */
@@ -3508,24 +3831,93 @@ function bullCardSVG(value){
     '<circle cx="128" cy="48" r="5.5" fill="#fff"/><circle cx="130" cy="48" r="2.8" fill="#1c1208"/>' +
     '</svg>';
 }
-function renderFarm(){
-  var types = collectionTypes(), total = 0, html = '';
-  for (var i = 0; i < VALUES.length; i++){
-    var v = VALUES[i], n = collection[v] || 0, tier = tierOf(v);
-    total += n;
-    html += '<div class="bull-card' + (n ? '' : ' locked') + (v === 200 && n ? ' gold' : '') + '">' +
-      (n > 1 ? '<span class="bull-count">×' + n + '</span>' : '') +
-      bullCardSVG(v) +
-      '<div class="bull-name">' + tier.type + '</div>' +
-      '<div><span class="bull-pts">' + fmtMoney(v) + '</span></div>' +
-      '<div class="bull-state">' + (n ? 'FUERZA ' + tier.str + '/12 · EN TU GRANJA' : 'SIN CAPTURAR') + '</div>' +
-      '</div>';
-  }
-  barnGrid.innerHTML = html;
-  farmSub.innerHTML = total === 0
-    ? 'Todavía no capturas ningún toro. <b>¡A lazar!</b>'
-    : 'Tipos coleccionados: <b>' + types + ' de ' + VALUES.length + '</b> · Toros capturados: <b>' + total + '</b>';
+function bullCardHTML(v, isBoss){
+  var n = collection[v] || 0, tier = tierOf(v);
+  return '<div class="bull-card' + (n ? '' : ' locked') + (isBoss ? ' boss-card' : '') +
+    (v === 200 && n ? ' gold' : '') + '">' +
+    (isBoss ? '<span class="boss-pill">★ JEFE</span>' : '') +
+    (n > 1 ? '<span class="bull-count">×' + n + '</span>' : '') +
+    bullCardSVG(v) +
+    '<div class="bull-name">' + tier.type + '</div>' +
+    '<div><span class="bull-pts">' + fmtMoney(v) + '</span></div>' +
+    '<div class="bull-state">' + (n ? 'FUERZA ' + tier.str + '/12 · CAZADO'
+                                    : 'FUERZA ' + tier.str + '/12 · SIN CAZAR') + '</div>' +
+    '</div>';
 }
+/* El mapa: las 4 granjas, las desbloqueadas para viajar y las
+   bloqueadas en silueta con su jefe esperándote. La colección se
+   reparte 3 por granja: dos toros de la casa y el jefe. */
+function renderFarm(){
+  var types = collectionTypes();
+  var canTravel = phase === 'aim' || phase === 'menu';
+  var html = '';
+  FARMS.forEach(function(f, i){
+    var unlocked = i < unlockedFarms;
+    var isCurrent = i === currentFarm;
+    var boss = tierOf(f.boss);
+    var status = isCurrent ? 'ESTÁS AQUÍ'
+               : unlocked ? 'DESBLOQUEADA'
+               : 'BLOQUEADA';
+    html += '<section class="farm-section' + (isCurrent ? ' current' : '') + '">' +
+      '<div class="farm-head' + (unlocked ? '' : ' locked') + '" style="background:linear-gradient(180deg,' +
+        f.sky[0] + ',' + f.sky[1] + ' 58%,' + f.sky[2] + ')">' +
+        '<span class="farm-status">' + status + '</span>' +
+        '<h3>' + (i + 1) + '. ' + f.name + '</h3>' +
+        '<p class="farm-desc">' + f.desc + '</p>' +
+        '<p class="farm-boss">★ Jefe: ' + boss.type + ' · ' + fmtMoney(f.boss) +
+          ' · fuerza ' + boss.str + '/12' +
+          (bossDefeated(i) ? ' · ✓ cazado' : '') + '</p>' +
+      '</div>' +
+      '<div class="farm-cards">' +
+        bullCardHTML(f.normals[0], false) +
+        bullCardHTML(f.normals[1], false) +
+        bullCardHTML(f.boss, true) +
+      '</div>';
+    if (isCurrent){
+      html += '<button class="travel-btn here" type="button" disabled>ESTÁS EN ESTA GRANJA</button>';
+    } else if (unlocked){
+      html += '<button class="travel-btn" type="button" data-travel="' + i + '"' +
+        (canTravel ? '' : ' disabled') + '>VIAJAR A ' + f.short +
+        (canTravel ? '' : ' · termina el jalón primero') + '</button>';
+    } else {
+      var prev = FARMS[i - 1];
+      html += '<button class="travel-btn" type="button" disabled>CAZA A ' +
+        tierOf(prev.boss).type.toUpperCase() + ' EN ' + prev.short + ' PARA ABRIRLA</button>';
+    }
+    html += '</section>';
+  });
+  farmMap.innerHTML = html;
+  farmSub.innerHTML = 'Granjas abiertas: <b>' + unlockedFarms + ' de 4</b> · Colección: <b>' +
+    types + ' de ' + VALUES.length + '</b>' +
+    (champion ? ' · <b>★ Campeón de Toro Mania</b>' : '') +
+    '<br>Estás en <b>' + farm().name + '</b>. Caza a su jefe para abrir la siguiente.';
+}
+/* Viajar entre granjas desbloqueadas: cambia el cielo, los toros
+   y el jefe. Tu dinero, cuerda y colección van contigo. */
+function travelToFarm(i){
+  if (i < 0 || i >= unlockedFarms || i === currentFarm) return;
+  if (phase !== 'aim' && phase !== 'menu' && phase !== 'celebrate') return;
+  var wasMenu = phase === 'menu';
+  currentFarm = i;
+  resetGame();
+  if (wasMenu) phase = 'menu';
+  if (sheetOpen) closeSheet();
+  refreshMenuFarm();
+  audio(); sfx.level(); buzz(35);
+  if (!wasMenu){
+    popup(W / 2, H * 0.24, farm().name.toUpperCase(), '#ffc93c', 34, 1.6);
+    popup(W / 2, H * 0.24 + 38, 'Jefe: ' + bossTier().type + ' · ' + fmtMoney(farm().boss),
+          '#ffe29a', 19, 1.6);
+    draw();
+    bigBtn.focus({ preventScroll: true });
+  }
+  live.textContent = 'Llegaste a ' + farm().name + '. ' + farm().desc +
+    ' Jefe: ' + bossTier().type + ', fuerza ' + bossTier().str + ' de 12.';
+}
+farmMap.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('[data-travel]') : null;
+  if (btn && !btn.disabled) travelToFarm(Number(btn.getAttribute('data-travel')));
+});
 function renderShop(){
   document.getElementById('shopMoney').textContent = fmtMoney(money);
   var cur = ropeStyle(), next = ROPE_LEVELS[ropeLevel + 1] || null;
@@ -3535,7 +3927,13 @@ function renderShop(){
       '; box-shadow:0 2px 0 ' + cur.dark + '"></div>' +
     '<p class="shop-desc">Tu cuerda: <b>' + cur.name + '</b>. Aguanta toros de fuerza hasta <b>' +
       cur.maxStr + '/12</b>. Si lazas uno más grande, se rompe; y ojo, muerden.</p>' +
-    '<span class="shop-now">AHORA: ' + cur.name.toUpperCase() + '</span>';
+    '<span class="shop-now">AHORA: ' + cur.name.toUpperCase() + '</span>' +
+    '<p class="shop-desc">' + (bossTier().str > cur.maxStr
+      ? 'Para cazar al jefe de <b>' + farm().name + '</b> (' + bossTier().type +
+        ', fuerza <b>' + bossTier().str + '/12</b>) necesitas la cuerda <b>nivel ' +
+        ropeLevelForStr(bossTier().str) + '</b>.'
+      : 'Tu cuerda ya aguanta al jefe de <b>' + farm().name + '</b>: ¡a por ' +
+        bossTier().type + '!') + '</p>';
   if (next){
     html += '<div class="rope-swatch" style="border-top:' + Math.round(5 * next.width) + 'px solid ' + next.color +
       '; box-shadow:0 2px 0 ' + next.dark + '"></div>' +
@@ -3600,14 +3998,14 @@ document.getElementById('shopItems').addEventListener('click', function(e){
 var sheetOpener = null;
 function openSheet(which, opener){
   if (phase === 'loading' || entering || closingMenu || sheetOpen) return;
-  if (which === 'farm' && phase === 'menu') return;
   cancelAim();
   sheetOpen = which;
   sheetOpener = opener || (which === 'farm' ? farmBtn : shopBtn);
   if (which === 'farm'){
     renderFarm();
     farmSheet.classList.add('show');
-    live.textContent = 'La granja: ' + collectionTypes() + ' de ' + VALUES.length + ' tipos de toro coleccionados.';
+    live.textContent = 'Mapa de granjas: ' + unlockedFarms + ' de 4 desbloqueadas. Estás en ' +
+      farm().name + '; su jefe es ' + bossTier().type + '.';
     document.getElementById('farmClose').focus({ preventScroll: true });
   } else {
     renderShop();
@@ -3624,14 +4022,14 @@ function closeSheet(){
   farmSheet.classList.remove('show');
   shopSheet.classList.remove('show');
   accumulator = 0; last = performance.now();
-  live.textContent = phase === 'menu' ? 'Menú principal.' : 'De vuelta en el corral.';
+  live.textContent = phase === 'menu' ? 'Menú principal.' : 'De vuelta en ' + farm().name + '.';
   if (sheetOpener) sheetOpener.focus({ preventScroll: true });
   sheetOpener = null;
 }
 farmBtn.addEventListener('click', function(){ openSheet('farm', farmBtn); });
 shopBtn.addEventListener('click', function(){ openSheet('shop', shopBtn); });
 document.getElementById('menuShopBtn').addEventListener('click', function(){ openSheet('shop', this); });
-document.getElementById('overShopBtn').addEventListener('click', function(){ openSheet('shop', this); });
+document.getElementById('menuFarmBtn').addEventListener('click', function(){ openSheet('farm', this); });
 sniperBtn.addEventListener('click', shootSniper);
 document.getElementById('farmClose').addEventListener('click', closeSheet);
 document.getElementById('farmBack').addEventListener('click', closeSheet);
@@ -3798,7 +4196,7 @@ function warmEffects(){
         ctx.font = '32px "Rye", serif'; ctx.fillStyle = '#fff';
         ctx.fillText('MANTÉN ¡SUELTA! ¡JALA! 0123456789', W / 2, H * 0.2);
         ctx.font = '800 20px "Baloo 2", sans-serif';
-        ctx.fillText('DINERO NIVEL LAZOS APUNTA', W / 2, H * 0.65);
+        ctx.fillText('DINERO GRANJA JEFE APUNTA', W / 2, H * 0.65);
       }
     });
   } finally {
@@ -3869,7 +4267,7 @@ function finishLoad(){
   loadStatus.textContent = '¡Listo, vaquero!';
   loadSteps.forEach(function(li){ li.classList.remove('active'); li.classList.add('done'); });
   /* El menú ya espera detrás; la carga se levanta y lo revela. */
-  refreshBestLine();
+  refreshMenuFarm();
   mainMenu.classList.remove('hidden');
   phase = 'menu';
   live.textContent = 'Menú principal. Toca JUGAR para entrar al corral.';
